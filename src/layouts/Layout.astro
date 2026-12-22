@@ -247,11 +247,11 @@ const papers = (site as any).papers ?? [];
       }
 
       @media (max-width: 540px) {
-        nav {height: 100px}
-        .nav-links {display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:0}
-        .nav-links a {display:block;line-height:34px}
-        body main {padding-top:100px}
-        .launch [role=tab], .launch details, .launch .explorer {scroll-margin-top:110px}
+        nav {height: 76px}
+        .nav-links {display:grid;grid-template-columns:repeat(5,auto);text-align:center;gap:0}
+        .nav-links a {display:block;line-height:34px;font-size:clamp(.73rem,3.4vw,.87rem)}
+        body main {padding-top:76px}
+        .launch [role=tab], .launch details, .launch .explorer {scroll-margin-top:85px}
       }
       /* ── MAIN ── */
       main { flex: 1; padding-top: 68px; }

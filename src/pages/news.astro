@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {news} from '../config/launch.json';
+---
+<Layout title="Drydock news and releases | Web Cloud Studio" description="Drydock release announcements and development milestones.">
+  <div class="news">
+    <a href="/">← Drydock</a>
+    <h1>News and releases</h1>
+    <p><a href="/news.xml">Subscribe via RSS</a> · Estimated milestones describe development work without a confirmed release date.</p>
+    {news.map(item => <article id={item.id}>
+      <div><time datetime={item.date}>{item.date}</time>{'estimated' in item && item.estimated && <small>Estimated milestone</small>}</div>
+      <div><h2><a href={item.href}>{item.title}</a></h2><p>{item.text}</p></div>
+    </article>)}
+  </div>
+  <style>
+    .news {max-width:58rem;margin:auto;padding:2rem 1.2rem}
+    h1 {margin:1rem 0 .5rem}
+    h2 {font-size:1.13rem;margin-bottom:4px}
+    p {color:#cbd5e1}
+    article {display:grid;grid-template-columns:10rem 1fr;gap:18px;border-top:1px solid #354156;padding:20px 0;scroll-margin-top:110px}
+    article:first-of-type {margin-top:24px}
+    time {color:#77dfc1;font: .95rem monospace}
+    small {display:block;color:#ffcd88}
+    @media(max-width:600px){article{grid-template-columns:1fr;gap:6px}small{display:inline;margin-left:10px}}
+  </style>
+</Layout>

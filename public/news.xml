@@ -2,12 +2,12 @@
 <rss version="2.0">
   <channel>
     <title>Drydock news</title>
-    <link>https://webcloudstudio.com/#news</link>
+    <link>https://webcloudstudio.com/news/</link>
     <description>Drydock releases and announcements</description>
     <item>
       <title>Drydock test results are online</title>
-      <link>https://webcloudstudio.com/testing/</link>
-      <description>Explore ten project registers and see how release testing caught a defect after all twelve story checks passed.</description>
+      <link>https://webcloudstudio.com/#testing</link>
+      <description>Browse published runs for ten projects, compare historical coverage and download the evidence index.</description>
       <guid isPermaLink="false">drydock-test-evidence</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -24,6 +24,57 @@
       <description>Submit changes to a working application and use the dependency graph to limit what needs rebuilding.</description>
       <guid isPermaLink="false">drydock-drydock-0-9</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Drydock 0.8 · Specification history</title>
+      <link>https://webcloudstudio.com/#refit</link>
+      <description>Track revisions to a specification and identify which parts of the application a change affects.</description>
+      <guid isPermaLink="false">drydock-drydock-0-8</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>0.7 milestone · Acceptance criteria</title>
+      <link>https://webcloudstudio.com/#workflow</link>
+      <description>Estimated development milestone. Verify acceptance checks before building and repair malformed checks.</description>
+      <guid isPermaLink="false">drydock-drydock-0-7</guid>
+    </item>
+    <item>
+      <title>0.6 milestone · Build recovery</title>
+      <link>https://webcloudstudio.com/#build</link>
+      <description>Estimated development milestone. Use failed checks to guide repairs and diagnose stalled builds.</description>
+      <guid isPermaLink="false">drydock-drydock-0-6</guid>
+    </item>
+    <item>
+      <title>0.5 milestone · Database access</title>
+      <link>https://webcloudstudio.com/#plan</link>
+      <description>Estimated development milestone. Define named database operations in DATABASE.md to isolate application code from changes in storage.</description>
+      <guid isPermaLink="false">drydock-drydock-0-5</guid>
+    </item>
+    <item>
+      <title>0.4 milestone · Acceptance testing</title>
+      <link>https://webcloudstudio.com/#testing</link>
+      <description>Estimated development milestone. Test complete projects with fixed inputs and compare the results against expected outcomes.</description>
+      <guid isPermaLink="false">drydock-drydock-0-4</guid>
+    </item>
+    <item>
+      <title>0.3 milestone · Diagnostics</title>
+      <link>https://webcloudstudio.com/#build</link>
+      <description>Estimated development milestone. Inspect a failed build with drydock diagnose and review the incident report.</description>
+      <guid isPermaLink="false">drydock-drydock-0-3</guid>
+    </item>
+    <item>
+      <title>Drydock 0.2.0 beta</title>
+      <link>https://webcloudstudio.com/#setup</link>
+      <description>The first tagged beta followed seven alpha versions.</description>
+      <guid isPermaLink="false">drydock-drydock-0-2</guid>
+      <pubDate>Sun, 23 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Drydock 0.1 alpha series</title>
+      <link>https://webcloudstudio.com/#setup</link>
+      <description>Versions 0.1.1 and 0.1.2 were tagged on July 8, 0.1.3 on July 12, 0.1.4 on July 16, 0.1.5 on July 29, and 0.1.6 and 0.1.7 on August 7.</description>
+      <guid isPermaLink="false">drydock-drydock-alpha</guid>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

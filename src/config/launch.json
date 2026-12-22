@@ -5,16 +5,8 @@
       "href": "/"
     },
     {
-      "label": "Features",
-      "href": "/#features"
-    },
-    {
-      "label": "Workflow",
-      "href": "/#workflow"
-    },
-    {
       "label": "News",
-      "href": "/#news"
+      "href": "/news/"
     },
     {
       "label": "Projects",
@@ -47,8 +39,8 @@
       "id": "test-evidence",
       "date": "2026-12-22",
       "title": "Drydock test results are online",
-      "text": "Explore ten project registers and see how release testing caught a defect after all twelve story checks passed.",
-      "href": "/testing/"
+      "text": "Browse published runs for ten projects, compare historical coverage and download the evidence index.",
+      "href": "/#testing"
     },
     {
       "id": "drydock-1-0",
@@ -63,6 +55,67 @@
       "title": "Drydock 0.9 and Refit",
       "text": "Submit changes to a working application and use the dependency graph to limit what needs rebuilding.",
       "href": "/#refit"
+    },
+    {
+      "id": "drydock-0-8",
+      "date": "2026-10-28",
+      "title": "Drydock 0.8 · Specification history",
+      "text": "Track revisions to a specification and identify which parts of the application a change affects.",
+      "href": "/#refit"
+    },
+    {
+      "id": "drydock-0-7",
+      "date": "2026-10-12",
+      "estimated": true,
+      "title": "0.7 milestone · Acceptance criteria",
+      "text": "Verify acceptance checks before building and repair malformed checks.",
+      "href": "/#workflow"
+    },
+    {
+      "id": "drydock-0-6",
+      "date": "2026-09-21",
+      "estimated": true,
+      "title": "0.6 milestone · Build recovery",
+      "text": "Use failed checks to guide repairs and diagnose stalled builds.",
+      "href": "/#build"
+    },
+    {
+      "id": "drydock-0-5",
+      "date": "2026-09-19",
+      "estimated": true,
+      "title": "0.5 milestone · Database access",
+      "text": "Define named database operations in DATABASE.md to isolate application code from changes in storage.",
+      "href": "/#plan"
+    },
+    {
+      "id": "drydock-0-4",
+      "date": "2026-09-10",
+      "estimated": true,
+      "title": "0.4 milestone · Acceptance testing",
+      "text": "Test complete projects with fixed inputs and compare the results against expected outcomes.",
+      "href": "/#testing"
+    },
+    {
+      "id": "drydock-0-3",
+      "date": "2026-08-30",
+      "estimated": true,
+      "title": "0.3 milestone · Diagnostics",
+      "text": "Inspect a failed build with drydock diagnose and review the incident report.",
+      "href": "/#build"
+    },
+    {
+      "id": "drydock-0-2",
+      "date": "2026-08-23",
+      "title": "Drydock 0.2.0 beta",
+      "text": "The first tagged beta followed seven alpha versions.",
+      "href": "/#setup"
+    },
+    {
+      "id": "drydock-alpha",
+      "date": "2026-07-08",
+      "title": "Drydock 0.1 alpha series",
+      "text": "Versions 0.1.1 and 0.1.2 were tagged on July 8, 0.1.3 on July 12, 0.1.4 on July 16, 0.1.5 on July 29, and 0.1.6 and 0.1.7 on August 7.",
+      "href": "/#setup"
     }
   ],
   "workflow": "#!/usr/bin/env bash\n# Run with a configured Drydock CLI and a new target.\n# Example: bash workflow.sh ./specs MyApp\nset -euo pipefail\ninputs=${1:?Supply the directory containing your specifications}\napp=${2:-MyApp}\n\n# Create the workspace and import notes, images and specifications.\ndrydock init \"$app\"\ndrydock import \"$app\" \"$inputs\"\n\n# Identify stories and blockers. Resolve open questions before planning.\ndrydock analyze \"$app\"\ndrydock plan \"$app\"\n\n# Check the acceptance criteria. Repair once and verify again if needed.\nif ! drydock plan verify \"$app\"; then\n    drydock plan repair \"$app\"\n    drydock plan verify \"$app\"\nfi\n\n# Build ready work. Diagnose a failed attempt before retrying.\nattempt=0\nwhile drydock status \"$app\" --ready; do\n    if (( attempt >= 3 )); then\n        echo \"Build stopped after three attempts.\" >&2\n        exit 1\n    fi\n    (( ++attempt ))\n    drydock build \"$app\" || drydock diagnose \"$app\" --apply\ndone\n\n# No ready work can also mean a blocker. Require completion first.\ndrydock status \"$app\" --check\n\n# Run the release gate, including the model's review of the requirements.\ndrydock score release \"$app\""

@@ -1,4 +1,11 @@
 {
+  "sections": {
+    "workflow": "Annotated Bash Workflow",
+    "setup": "Installation and Model Selection",
+    "refit": "Refit",
+    "commands": "CLI Reference",
+    "testing": "Published UAT Results"
+  },
   "nav": [
     {
       "label": "Drydock",

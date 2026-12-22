@@ -1,0 +1,8 @@
+---
+import Drydock from '../../layouts/Drydock.astro';
+import {sections} from '../../config/launch.json';
+export function getStaticPaths() {
+  return Object.keys(sections).map(section => ({params:{section}}));
+}
+---
+<Drydock section={Astro.params.section as keyof typeof sections} />

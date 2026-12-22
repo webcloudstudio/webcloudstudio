@@ -1,0 +1,28 @@
+kit,model_family,run_folder,run_id,drydock_version,recorded_models,release_verdict
+CommonMark,Claude,20261119.215715,20261119.215715,0.9.0,"claude-sonnet-5-5, claude-haiku-5-5",PASSED
+CommonMark,Codex,20261027.211306,20261027.211306,0.8.0,"gpt-6-luna, gpt-6.1-terra",PASSED
+CsvStat,Codex,20261023.222823,20261023.222823,0.2.0,gpt-5.6-luna,PASSED
+CsvStat,Claude,20261025.051314,20261025.051314,0.8.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+CsvStat_speckit,Codex,20261205.030505,20261205.030505,0.9.0,gpt-6-luna,PASSED
+DrydockStats,Codex,20261024.141859,20261024.141859,0.8.0,gpt-6-luna,PASSED
+DrydockStats,Claude,20261026.152123,20261026.152123,0.8.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+DupFind,Codex,20261024.140514,20261024.140514,0.8.0,gpt-6-luna,PASSED
+DupFind,Claude,20261025.174005,20261025.174005,0.8.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+DupFind_speckit,Codex,20261205.022219,20261205.022219,0.9.0,gpt-6-luna,PASSED
+FxRates,Claude,20261105.003933,20261105.003933,0.8.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+FxRates,Codex,20261105.034406,20261105.034406,0.8.0,gpt-6-luna,PASSED
+FxRates_RefitSuite,Claude,20261105.034406,20261105.034406,0.9.0,claude-haiku-5-5,PASSED
+FxRates_RefitSuite,Codex,20261105.034406_b,20261105.034406,0.8.0,gpt-5.6-luna,PASSED
+FxRates_RefitTest,Codex,20261105.034406,20261105.034406,0.8.0,gpt-5.6-luna,PASSED
+FxRates_speckit,Claude,20261204.134718,20261204.134718,0.9.0,claude-haiku-5-5,PASSED
+LayersTesting,Codex,20261020.191708,20261020.191708,0.2.0,gpt-5.6-luna,PASSED
+LayersTesting,Claude,20261027.135355,20261027.135355,0.8.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+Quakes,Codex,20261024.065111,20261024.065111,0.8.0,gpt-6-luna,PASSED
+Quakes,Claude,20261025.010423,20261025.010423,0.8.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+ReadingList,Claude,20261023.174350,20261023.174350,0.2.0,"claude-haiku-5-5, claude-sonnet-5-5",PASSED
+ReadingList,Codex,20261023.210132,20261023.210132,0.2.0,gpt-5.6-luna,PASSED
+ReadingList_speckit,Codex,20261204.215621,20261204.215621,0.9.0,gpt-6-luna,PASSED
+Toml,Claude,20261121.074125,20261121.074125,0.9.0,claude-haiku-5-5,PASSED
+Toml,Codex,20261021.013141,20261021.013141,0.2.0,gpt-5.6-luna,PASSED
+WordCount_speckit,Claude,20261204.214135,20261204.214135,0.9.0,claude-haiku-5-5,PASSED
+jq,Codex,20261028.145919,20261028.145919,0.8.0,"gpt-6-luna, gpt-6.1-terra, gpt-5.6-luna",PASSED

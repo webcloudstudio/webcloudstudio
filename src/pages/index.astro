@@ -1,403 +1,135 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Web Cloud Studio">
-  <section class="home-hero">
-    <div class="home-inner">
-      <div class="home-body">
-<div class="drydock-feature">
-  <div class="drydock-copy">
-    <p class="feature-kicker">Featured Presentation</p>
-    <h2>Drydock: Specification Driven Software Delivery</h2>
-    <ul>
-      <li>Based an Agile </li>
-      <li>Based on Test Driven Development.</li>
-      <li>Dependency Graph of Stories.</li>
-      <li>Web Interface</li>
-      <li>Context Compression, Context Optimization.</li>
-      <li>Drydock turns messy specifications into tested working software.</li>
-      <li>A repeatable method to build from the specification and evolve with it.</li>
-    </ul>
-    <div class="feature-actions">
-      <a class="feature-action--primary" href="/project-docs/drydock/QUICK_START.html" target="_blank" rel="noopener">Quick Start</a>
-      <a href="/project-docs/drydock/index.html" target="_blank" rel="noopener">Documentation</a>
-      <a href="/project-docs/drydock/USER_INSTALLATION.pdf" target="_blank" rel="noopener">Installation</a>
+<Layout title="Drydock 1.0 — Build software from scratch with low-end models | Web Cloud Studio" description="Drydock is an open-source, MIT-licensed command-line tool that builds tested software with models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
+  <div class="launch">
+<div class="intro">
+  <div class="copy">
+    <h1>Drydock 1.0 — Build software from scratch with low-end models</h1>
+    <div class="actions">
+      <a href="/project-docs/drydock/QUICK_START.html">Build your first app</a>
+      <a href="/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4">▶ Demo · 14:52</a>
     </div>
-    <div class="feature-actions feature-actions--three">
-      <a href="https://github.com/webcloudstudio/Drydock" target="_blank" rel="noopener">GitHub</a>
-      <a href="/project-docs/drydock/drydock_process_long.svg" target="_blank" rel="noopener">CLI</a>
-      <a href="/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4" target="_blank" rel="noopener">15M Video</a>
-    </div>
-    <div class="feature-actions feature-actions--three">
-      <a href="/project-docs/drydock/papers/Product_Comparison_Matrix.html" target="_blank" rel="noopener">Comparison</a>
-    </div>
+    <p>Drydock is an open-source, MIT-licensed command-line tool that builds tested software with models such as Haiku and Luna. Start with rough notes, screenshots, written specifications, or a GitHub Spec Kit project. Drydock uses questionnaires to fill gaps in your requirements, organizes the work into Agile features and stories, and gives your coding agent the context for each step. Drydock diagnoses failures and repairs recoverable issues. Its test-driven approach guarantees that a step cannot pass with a failing required acceptance test. Use QuarterDeck, the web interface, to answer questions, control builds, view Markdown with templates, apply technology standards, and review progress. Refit turns notes, revised specifications, and tickets into conformed change tickets for the normal build process.</p>
   </div>
-
-  <div class="drydock-media">
-    <div class="drydock-window">
-      <div class="window-bar">
-        <span></span><span></span><span></span>
-      </div>
-      <img class="drydock-process" src="/project-docs/drydock/drydock_process.svg" alt="Drydock specification-driven delivery process" />
-    </div>
-    <div class="evidence-footer">
-      <h2>Drydock Build Evidence</h2>
-      <div class="evidence-links">
-        <a href="https://webcloudstudio.github.io/drydock-example-readinglist/" target="_blank" rel="noopener">Reading List</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-commonmark/" target="_blank" rel="noopener">CommonMark</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-toml/" target="_blank" rel="noopener">TOML</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-jq/" target="_blank" rel="noopener">jq</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-csvstat/" target="_blank" rel="noopener">CsvStat</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-drydockstats/" target="_blank" rel="noopener">DrydockStats</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-dupfind/" target="_blank" rel="noopener">DupFind</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-fxrates/" target="_blank" rel="noopener">FxRates</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-layerstesting/" target="_blank" rel="noopener">LayersTesting</a>
-        <a href="https://webcloudstudio.github.io/drydock-example-quakes/" target="_blank" rel="noopener">Quakes</a>
-      </div>
+  <div class="visual">
+    <a href="/project-docs/drydock/drydock_process.svg"><img src="/project-docs/drydock/drydock_process.svg" width="990" height="650" alt="Open the complete Drydock command workflow at full size" /></a>
+    <div class="resources">
+      <a href="https://github.com/webcloudstudio/Drydock">GitHub</a>
+      <a href="/project-docs/drydock/USER_INSTALLATION.pdf">Installation</a>
+      <a href="/project-docs/drydock/index.html">Documentation</a>
+      <a href="/project-docs/drydock/drydock_process_long.svg">CLI</a>
+      <a href="/project-docs/drydock/papers/Product_Comparison_Matrix.html">Comparison</a>
     </div>
   </div>
 </div>
+<div class="panels">
+  <details name="drydock">
+    <summary>How Drydock works</summary>
+    <div class="inside split">
+      <div>
+        <p><strong>Design.</strong> Import your notes or specification. If you are building a reading list, should two editions count as the same book? Answer questions like this in QuarterDeck before the build begins.</p>
+        <p><strong>Plan.</strong> Drydock maps dependencies between stories, prepares acceptance tests and checks them before implementation.</p>
+        <p><strong>Build.</strong> Each step receives the parts of the design it needs. Drydock runs tests, uses failures to guide repairs and records progress so you can resume the build.</p>
+        <p><strong>Verify.</strong> Release checks compare the complete application with the original requirements. A story can pass its tests while the application still misses a requirement.</p>
+      </div>
+      <a href="/project-docs/drydock/QuickStart_Analysis_Screen.png"><img loading="lazy" src="/project-docs/drydock/QuickStart_Analysis_Screen.png" alt="Enlarge the ReadingList analysis screen in QuarterDeck" /></a>
+    </div>
+  </details>
+  <details name="drydock">
+    <summary>Technology standards and model selection</summary>
+    <div class="inside">
+      <p>Specify the language, frameworks, database, coding conventions and branding your project requires. Review the technology stack in QuarterDeck before planning. For example, a team can specify Python and PostgreSQL and supply its existing interface guidelines.</p>
+      <p>Choose your coding agent and model for each phase. You can use one model to plan dependencies and another to implement individual stories. <a href="/project-docs/drydock/Quickstart_TechStack.png">View the technology stack screen</a>.</p>
+    </div>
+  </details>
+  <details name="drydock">
+    <summary>Change working software with Refit</summary>
+    <div class="inside">
+      <p><strong>Example change.</strong> Your reading list tracks books and reading status. Now you want to lend books to friends and record returns.</p>
+      <p>Give Refit the new requirement as a note, revised specification or ticket. It traces the affected stories and prepares a change ticket. Review what must change, resolve open questions and send the ready ticket through the normal build.</p>
+      <p>Check that a returned book is available again and that recording a loan preserves its reading status. The dependency graph limits the work that needs rebuilding.</p>
+    </div>
+  </details>
+  <details name="drydock" id="testing">
+    <summary>Drydock test suite <small>10 core projects</small></summary>
+    <div class="inside">
+      <p>Each project tests Drydock against known requirements and independent checks. Open a box to inspect recorded runs, including failures, and follow a run to its commands, prompts and results.</p>
+      <div class="kits">
+        <a href="https://webcloudstudio.github.io/drydock-example-readinglist/"><strong>Reading List</strong><span>Track books and reading status.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-commonmark/"><strong>CommonMark</strong><span>Convert Markdown to HTML against reference cases.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-toml/"><strong>TOML</strong><span>Parse configuration files and reject invalid input.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-jq/"><strong>jq</strong><span>Filter and transform JSON data.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-csvstat/"><strong>CsvStat</strong><span>Profile CSV files and report column statistics.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-drydockstats/"><strong>DrydockStats</strong><span>Summarize model usage from Drydock logs.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-dupfind/"><strong>DupFind</strong><span>Find duplicate files and handle symbolic links.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-fxrates/"><strong>FxRates</strong><span>Load ECB rates and convert currencies.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-layerstesting/"><strong>LayersTesting</strong><span>Reconcile cash balances and reports across application layers.</span></a>
+        <a href="https://webcloudstudio.github.io/drydock-example-quakes/"><strong>Quakes</strong><span>Query and summarize USGS earthquake data.</span></a>
+      </div>
+      <div class="split">
+        <div>
+          <p><strong>Historical coverage · Drydock 0.2.0–0.9.0</strong></p>
+          <p>The matrix covers the ten core projects, five Spec Kit variants and two Refit kits. It shows recorded passes, including earlier successes when a later run failed. It does not measure success rates or certify version 1.0.</p>
+          <p><a href="/testing/">How testing caught a defect after 12 passing checks</a></p>
+          <p><a href="/testing/uat.svg">Full-size matrix</a> · <a href="/testing/evidence.csv" download>Download run index (CSV)</a></p>
+        </div>
+        <a href="/testing/uat.svg"><img loading="lazy" src="/testing/uat.svg" alt="Historical passes for core, Spec Kit and Refit kits. Codex 10, 3, 2. Claude 9, 2, 1." /></a>
       </div>
     </div>
-  </section>
-
+  </details>
+  <details name="drydock">
+    <summary>Get started</summary>
+    <div class="inside">
+      <p>Install Drydock with <code>uv tool install drydock-sdd</code>. Configure your coding CLI and model, then follow the ReadingList walkthrough from the first specification to a working application.</p>
+      <p><a href="/project-docs/drydock/USER_INSTALLATION.pdf">Installation guide (PDF)</a> · <a href="/project-docs/drydock/QUICK_START.html">Quick Start</a> · <a href="https://github.com/webcloudstudio/Drydock">Source code</a></p>
+    </div>
+  </details>
+</div>
+  </div>
   <style>
-    .home-hero { padding: 3rem 0 4rem; }
-
-    .home-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    .launch {max-width:1280px;margin:auto;padding:clamp(12px,2vw,28px);color:#ced8e6}
+    .intro,details {border:1px solid #29374c;border-radius:13px;background:#0e101d}
+    .intro,.split {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px);align-items:center}
+    .intro {padding:clamp(16px,1.75vw,26px);border-color:#245e54;background:linear-gradient(115deg,#0e1c25,#0d0e1a 65%)}
+    .launch h1 {font-size:clamp(1.7rem,2.35vw,2.1rem);letter-spacing:-.035em;line-height:1.14;color:var(--text);margin:0}
+    .actions,.resources {display:flex;flex-wrap:wrap;gap:10px}
+    .actions {margin:20px 0}
+    .resources {justify-content:center;margin-top:12px;gap:6px}
+    .actions a,.resources a {display:grid;place-items:center;min-height:44px;border-radius:7px;border:1px solid #486783;font-weight:600;color:#aed5ff;padding:7px 15px;font-size:.91rem}
+    .resources a {padding:5px 9px;font-size:.84rem}
+    .actions a:first-child {background:#66e2bf;color:#06221f;border-color:transparent}
+    .actions a:hover,.resources a:hover,.kits a:hover {border-color:#66e2bf;text-decoration:none;filter:brightness(1.14)}
+    .launch img {display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+    .launch p {font-size:1rem;line-height:1.54;max-width:82ch}
+    .launch p+p {margin-top:12px}
+    .panels {margin-top:16px;display:grid;gap:9px}
+    details {min-width:0;scroll-margin-top:85px}
+    summary {display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:1.05rem;font-weight:600;color:#eff5ff;padding:14px 22px}
+    summary::-webkit-details-marker {display:none}
+    summary::after {content:'+';font-size:1.5rem;color:#66e2bf;margin-left:auto;line-height:1}
+    summary small {color:#89eace;font-weight:500}
+    details[open] summary::after {content:'−'}
+    details[open],details:hover {border-color:#448775}
+    .inside {padding:8px 22px 22px;overflow-wrap:anywhere}
+    .kits {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:20px 0 28px}
+    .kits a {display:block;border:1px solid #357564;padding:14px;border-radius:9px;background:#102329;color:#77e9c9}
+    .kits span {display:block;color:#d0d9e7;font-size:.9rem;margin-top:5px}
+    .launch :focus-visible {outline:3px solid #ffc767;outline-offset:2px}
+    @media(max-width:950px) {
+      .intro,.split {grid-template-columns:minmax(0,1fr)}
+      .visual {max-width:640px;margin:auto}
     }
-
-    .home-body > div {
-      margin: 0 0 2.25rem;
-      min-width: 0;
+    @media(max-width:540px) {
+      .actions {gap:6px;margin:14px 0}
+      .actions a {flex:1;text-align:center;padding:6px;font-size:.85rem}
+      .resources a {flex:auto}
+      summary {padding:14px;gap:7px;font-size:1rem}
+      .inside {padding:4px 14px 16px}
+      .kits {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .kits a {padding:10px;font-size:.9rem}
+      .kits span {font-size:.84rem}
     }
-
-    .drydock-feature {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
-      gap: 1.75rem;
-      align-items: stretch;
-      padding: 1.75rem 1.9rem;
-      background: #0e0e1a;
-      border: 1px solid #2cb67d66;
-      border-radius: 12px;
-      box-shadow: 0 18px 60px #2cb67d14;
-    }
-
-    .feature-kicker {
-      margin: 0 0 0.6rem;
-      color: #2cb67d;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .home-body .drydock-copy h2,
-    .home-body .marina-note h2 {
-      margin: 0 0 0.9rem;
-      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: #f1f5f9;
-    }
-
-    .drydock-copy p {
-      color: #cbd5e1;
-      font-size: 1rem;
-      line-height: 1.65;
-      margin: 0 0 1.1rem;
-    }
-
-    .drydock-copy ul {
-      list-style: none;
-      padding: 0;
-      margin: 1.15rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      line-height: 1.55;
-    }
-
-    .feature-actions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem;
-      align-items: center;
-      margin-top: 1.25rem;
-    }
-
-    /* Second action row — three equal-width buttons. */
-    .feature-actions--three {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 0.65rem;
-    }
-
-    .feature-actions a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      border: 1px solid #4f9cf9;
-      color: #4f9cf9;
-      padding: 0.58rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      min-height: 40px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .feature-actions a:hover {
-      background: #4f9cf9;
-      color: #080810;
-      text-decoration: none;
-    }
-
-    /* Standout primary action — the Quick Start link. */
-    .feature-actions a.feature-action--primary {
-      background: #4f9cf9;
-      color: #080810;
-      box-shadow: 0 0 0 3px #4f9cf933;
-    }
-
-    .feature-actions a.feature-action--primary:hover {
-      background: #7fb8ff;
-      border-color: #7fb8ff;
-      color: #080810;
-    }
-
-    /* Right column of the feature — process image on top, build evidence below,
-       pinned to the bottom so it lines up with the blue action rows on the left. */
-    .drydock-media {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    /* Build-evidence block — centered header plus green link row. */
-    .evidence-footer {
-      margin: auto 0 0;
-      padding-top: 1.25rem;
-    }
-
-    .evidence-footer hr,
-    .home-body .evidence-footer hr {
-      border: 0;
-      border-top: 1px solid #252540;
-      margin: 0 0 1.5rem;
-    }
-
-    .evidence-footer h2,
-    .home-body .evidence-footer h2 {
-      margin: 0 0 1rem;
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-
-    .evidence-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
-    }
-
-    .evidence-links a,
-    .home-body .evidence-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      border: 1px solid #4ade80;
-      color: #4ade80;
-      padding: 0.58rem 1.1rem;
-      border-radius: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      min-height: 40px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .evidence-links a:hover,
-    .home-body .evidence-links a:hover {
-      background: #4ade80;
-      color: #080810;
-      text-decoration: none;
-    }
-
-    .drydock-window {
-      min-width: 0;
-      background: #05070c;
-      border: 1px solid #252540;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 14px 42px #0000004d;
-    }
-
-    .window-bar {
-      height: 32px;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0 0.85rem;
-      background: #151522;
-      border-bottom: 1px solid #252540;
-    }
-
-    .window-bar span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #64748b;
-      display: block;
-    }
-
-    .window-bar span:nth-child(1) { background: #f87171; }
-    .window-bar span:nth-child(2) { background: #fb923c; }
-    .window-bar span:nth-child(3) { background: #4ade80; }
-
-    .drydock-process {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .marina-note {
-      margin: 2.25rem 0;
-      padding: 1.5rem 1.75rem;
-      background: #0e0e1a;
-      border: 1px solid #252540;
-      border-radius: 12px;
-    }
-
-    .marina-note p {
-      margin: 0 0 1.1rem;
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    .marina-note a {
-      color: #4f9cf9;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .marina-note ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .marina-note li {
-      padding-left: 0;
-      color: #f1f5f9;
-      font-weight: 600;
-    }
-
-    .marina-note li::before {
-      content: none;
-    }
-
-    .marina-note li span {
-      display: block;
-      color: #94a3b8;
-      font-size: 0.88rem;
-      font-weight: 400;
-      line-height: 1.5;
-    }
-
-    .drydock-video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      background: #05070c;
-    }
-
-    @media (max-width: 960px) {
-      .drydock-feature {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-    }
-
-    @media (max-width: 560px) {
-      .feature-actions {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .feature-actions a { grid-column: span 1; }
-    }
-
-    .home-body p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.75;
-      margin: 0 0 1.25rem;
-    }
-
-    .home-body h2 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 2rem 0 0.75rem;
-      letter-spacing: 0.01em;
-    }
-
-    .home-body h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 1.75rem 0 0.6rem;
-    }
-
-    .home-body ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .home-body li {
-      font-size: 0.95rem;
-      color: var(--muted);
-      padding-left: 1.2rem;
-      position: relative;
-    }
-
-    .home-body li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    .home-body strong { color: var(--text); font-weight: 600; }
-
-    .home-body a { color: var(--accent); }
-    .home-body a:hover { text-decoration: underline; }
-
-    .home-body em {
-      color: var(--muted);
-      font-style: italic;
-      font-size: 0.92rem;
-    }
-
+    @media(max-width:360px) {.kits {grid-template-columns:1fr}}
   </style>
 </Layout>

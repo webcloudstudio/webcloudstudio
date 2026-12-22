@@ -3,7 +3,7 @@
 # Name: Preview Server
 # Port: 4173
 
-# My_Github preview server
+# webcloudstudio.stage preview server
 # Runs Vite in preview mode on port 4173
 # Builds and serves the production preview locally
 

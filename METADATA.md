@@ -1,8 +1,8 @@
-# My_Github
+# webcloudstudio.stage
 
-name: My_Github
-display_name: My GitHub Portfolio
-title: My GitHub Portfolio
+name: webcloudstudio.stage
+display_name: Web Cloud Studio Staging
+title: Web Cloud Studio Staging
 git_repo: https://github.com/webcloudstudio/webcloudstudio
 short_description: Personal projects and portfolio site
 status: ACTIVE
@@ -20,4 +20,4 @@ description: Personal projects and portfolio site
 
 | Name | URL | Notes |
 |------|-----|-------|
-| Production | https://webcloudstudio.github.io/webcloudstudio/ |  |
+| Production | https://webcloudstudio.com/ |  |

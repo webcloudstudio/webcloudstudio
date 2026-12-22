@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+<title id="title">Drydock • Historical UAT coverage</title><desc id="desc">Codex has recorded passes for ten core projects and Claude for nine. Five Spec Kit and two Refit configurations extend the suite. See evidence.csv for versions and models.</desc>
+<rect x="0" y="0" width="1600" height="1100" rx="0" fill="#0b1c31"/>
+<text x="64" y="66" font-family="Lato, sans-serif" font-size="24" font-weight="700" fill="#62e4cb">DRYDOCK    /    AUTOMATED ACCEPTANCE TESTING</text>
+<text x="64" y="144" font-family="Lato, sans-serif" font-size="55" font-weight="700" fill="white">Which projects have passed with each model family?</text>
+<text x="64" y="199" font-family="Lato, sans-serif" font-size="29" font-weight="400" fill="#a6c5ec">Historical builds   •   Drydock 0.2.0 through 0.9.0   •   Evidence snapshot, 20 December 2026</text>
+<text x="64" y="277" font-family="Lato, sans-serif" font-size="24" font-weight="700" fill="#62e4cb">10   CORE PROJECTS</text>
+<text x="454" y="277" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#a6c5ec">Codex</text>
+<text x="612" y="277" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#a6c5ec">Claude</text>
+<rect x="64" y="296" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="82" y="331" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">CommonMark</text>
+<text x="454" y="331" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<text x="612" y="331" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="351" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="82" y="386" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">CsvStat</text>
+<text x="454" y="386" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="386" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="406" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="82" y="441" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">DrydockStats</text>
+<text x="454" y="441" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="441" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="461" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="82" y="496" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">DupFind</text>
+<text x="454" y="496" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="496" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="516" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="82" y="551" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">FxRates</text>
+<text x="454" y="551" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="551" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="571" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="82" y="606" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">LayersTesting</text>
+<text x="454" y="606" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="606" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="626" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="82" y="661" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">Quakes</text>
+<text x="454" y="661" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="661" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="681" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="82" y="716" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">ReadingList</text>
+<text x="454" y="716" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="716" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<rect x="64" y="736" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="82" y="771" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">Toml</text>
+<text x="454" y="771" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="612" y="771" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<rect x="64" y="791" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="82" y="826" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">jq</text>
+<text x="454" y="826" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass*</text>
+<text x="612" y="826" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<text x="820" y="277" font-family="Lato, sans-serif" font-size="24" font-weight="700" fill="#62e4cb">05   SPEC KIT BUILDS</text>
+<text x="1210" y="277" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#a6c5ec">Codex</text>
+<text x="1368" y="277" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#a6c5ec">Claude</text>
+<rect x="820" y="296" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="838" y="331" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">CsvStat</text>
+<text x="1210" y="331" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="1368" y="331" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<rect x="820" y="351" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="838" y="386" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">DupFind</text>
+<text x="1210" y="386" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="1368" y="386" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<rect x="820" y="406" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="838" y="441" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">FxRates</text>
+<text x="1210" y="441" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<text x="1368" y="441" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<rect x="820" y="461" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="838" y="496" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">ReadingList</text>
+<text x="1210" y="496" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="1368" y="496" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<rect x="820" y="516" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="838" y="551" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">WordCount</text>
+<text x="1210" y="551" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<text x="1368" y="551" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="820" y="667" font-family="Lato, sans-serif" font-size="24" font-weight="700" fill="#62e4cb">02   REFIT KITS</text>
+<text x="1210" y="667" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#a6c5ec">Codex</text>
+<text x="1368" y="667" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#a6c5ec">Claude</text>
+<rect x="820" y="686" width="710" height="51" rx="6" fill="#152e48"/>
+<text x="838" y="721" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">FxRates_RefitSuite</text>
+<text x="1210" y="721" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="1368" y="721" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<rect x="820" y="741" width="710" height="51" rx="6" fill="#11273e"/>
+<text x="838" y="776" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">FxRates_RefitTest</text>
+<text x="1210" y="776" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#62e4cb">Pass</text>
+<text x="1368" y="776" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#92a8bb">—</text>
+<rect x="64" y="849" width="1466" height="2" rx="0" fill="#345472"/>
+<text x="64" y="906" font-family="Lato, sans-serif" font-size="26" font-weight="700" fill="#62e4cb">Pass   One or more archived release passes</text>
+<text x="640" y="906" font-family="Lato, sans-serif" font-size="26" font-weight="700" fill="#fff">Pass*   Multiple models in the selected run</text>
+<text x="1210" y="906" font-family="Lato, sans-serif" font-size="25" font-weight="400" fill="#a6c5ec">—   No qualifying record</text>
+<text x="64" y="964" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">Each cell uses the latest qualifying run folder for that kit and family. Versions and model selections vary.</text>
+<text x="64" y="1009" font-family="Lato, sans-serif" font-size="26" font-weight="400" fill="#eff6ff">Coverage does not measure success rates or establish a Drydock 1.0 result.</text>
+<text x="64" y="1067" font-family="Lato, sans-serif" font-size="24" font-weight="700" fill="#a6c5ec">webcloudstudio.com</text>
+</svg>

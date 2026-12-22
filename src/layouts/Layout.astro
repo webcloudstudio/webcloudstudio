@@ -3,8 +3,9 @@ import site from '../config/site.json';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
 }
-const { title, description = `${site.logo} — Software Portfolio` } = Astro.props;
+const { title, image, description = `${site.logo} — Software Portfolio` } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const papers = (site as any).papers ?? [];
 ---
@@ -15,6 +16,15 @@ const papers = (site as any).papers ?? [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    {image && <>
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={new URL(image, Astro.site)} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
@@ -199,8 +209,10 @@ const papers = (site as any).papers ?? [];
 
       @media (max-width: 720px) {
         nav {
-          gap: 0.75rem;
-          padding: 0 0.75rem;
+          flex-direction: column;
+          justify-content: center;
+          gap: 0;
+          padding: 0 0.5rem;
         }
 
         .logo {
@@ -211,14 +223,14 @@ const papers = (site as any).papers ?? [];
         }
 
         .nav-links {
-          flex: 1;
-          min-width: 0;
-          gap: 0.7rem;
-          overflow-x: auto;
+          justify-content: space-evenly;
+          width: 100%;
+          gap: 0.2rem;
+          min-height: 36px;
           scrollbar-width: none;
         }
 
-        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-links .nav-dropdown-card { display: none; }
 
         .nav-links > .contact-trigger:not(.nav-dropdown) {
           display: none;

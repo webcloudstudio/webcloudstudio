@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="How Drydock is tested | Web Cloud Studio" description="Review test results, build repairs and the historical coverage matrix for Drydock." image="/testing/uat.png">
+  <article>
+    <a href="/">← Drydock</a>
+<h1>How I test a software builder</h1>
+<p>DupFind passed <strong>12 out of 12 story checks</strong>. It still failed release testing.</p>
+<p>The specification said to find every regular file under the supplied directories and ignore symbolic links. The generated application ignored each link <strong>and the regular file it pointed to</strong>. One link could make a genuine duplicate disappear from the results.</p>
+<p>That is why I run complete projects through Drydock. I want to know whether the software meets the original requirements, even when it passes every test generated during development.</p>
+<h2>One command runs and scores a project</h2>
+<p>I package each project as a user acceptance test (UAT) kit. Its <code>uat.json</code> identifies the inputs, the checks to run and the expected verdict. I can change the model and repeat the experiment with the same specification, data and grading programs.</p>
+<p>For example, these are two separate builds from a checkout with the kits installed.</p>
+<pre><code class="language-bash">drydock uat CsvStat --uat-root &quot;$PWD/uat&quot; --model haiku
+drydock uat CsvStat --uat-root &quot;$PWD/uat&quot; --model luna
+</code></pre>
+<p>Each fresh run gets a separate workspace. The command invokes the same build process I use for an application of my own.</p>
+<table>
+<thead>
+<tr>
+<th>Starting point</th>
+<th>What Drydock does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10 core projects</strong></td>
+<td>Imports the supplied material, analyzes requirements, plans the work, checks that the acceptance criteria can run and builds. Inputs range from CSV files with bad records to the jq manual, grammar and test corpus.</td>
+</tr>
+<tr>
+<td><strong>5 GitHub Spec Kit projects</strong></td>
+<td>Copies the project into the run, derives the build plan directly from the Spec Kit files and builds against a separate grader. A passing baseline can then be used to test a specification change.</td>
+</tr>
+<tr>
+<td><strong>2 dedicated FxRates Refit kits</strong></td>
+<td>Starts from a copy of a passing application. Applies a sequence of changes and checks the result after each one. The longer suite has 12 phases, including conflicting tickets, database changes and a final check that an unchanged specification schedules no work.</td>
+</tr>
+</tbody>
+</table>
+<p>These are 17 configurations. FxRates alone exercises all three paths.</p>
+<h2>How the run scores itself</h2>
+<p>A kit can supply its own test program. That gives me a fixed check outside the tests generated for individual stories. For a completed build, Drydock also runs three scoring commands.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drydock score ac</code></td>
+<td>Which executable story checks passed?</td>
+</tr>
+<tr>
+<td><code>drydock score build</code></td>
+<td>What did the build take in repairs, tokens and cache usage?</td>
+</tr>
+<tr>
+<td><code>drydock score release</code></td>
+<td>Does the delivered application meet the original requirements?</td>
+</tr>
+</tbody>
+</table>
+<p>The release assessment can use model judgment. The kit’s deterministic checks give me repeatable measurements alongside that assessment.</p>
+<p>The receipt separates <strong>execution</strong> from <strong>acceptance</strong>. If a build stops before the application can be tested, acceptance can be <code>NOT_RUN</code>. If the application runs and violates a requirement, acceptance can be <code>FAIL</code>. UAT compares the observed verdict with the kit’s expected verdict.</p>
+<h2>Two places to repair a failure</h2>
+<p><strong>Inside the run, repair the application.</strong> Drydock verifies the plan, repairs unrunnable checks once and verifies again. If a build fails or stalls, it can invoke <code>diagnose --apply</code> and rebuild, with up to three diagnosis attempts by default.</p>
+<p><strong>Around the run, repair Drydock.</strong> I wrap the command in a separate development driver, <code>helpers/uat_repair_loop.sh</code>. It records the failing step and symptom, then gives a Claude Code session the evidence to reproduce the defect in a regression test and correct Drydock. The kit, its scoring rules and the generated application stay out of that edit.</p>
+<p>The driver runs lint and the offline test suite, replays the failing step when available and starts a fresh build. It stops on repeated failures or stalled progress. A repair that moves the failure to an earlier stage is reverted.</p>
+<p>For DupFind, the failure surfaced at <strong>step 16</strong>, during release scoring. The correction belonged much earlier, where Drydock turns a Spec Kit requirement into acceptance criteria. Replaying step 16 could only grade the old application. The fresh build picked up the correction.</p>
+<table>
+<thead>
+<tr>
+<th>DupFind Spec Kit run</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20261205.015717</code></td>
+<td>All 12 story checks passed. Release requirement FR-002 failed.</td>
+</tr>
+<tr>
+<td><code>20261205.022219</code></td>
+<td>Fresh build with the corrected interpretation. Execution and acceptance both passed.</td>
+</tr>
+</tbody>
+</table>
+<h2>How I test a change</h2>
+<p>The CsvStat Spec Kit driver starts with a working CSV profiler. Before adding <code>--range</code>, it checks that the original cases pass and that the new case fails for the expected reason. It edits the specification in the run’s copy, invokes Refit and checks which stories were scheduled.</p>
+<p>After rebuilding, both the original and new cases must pass. The driver runs Refit again without changing anything. This time it expects <strong>zero work</strong>.</p>
+<h2>What I keep</h2>
+<p>Each run directory holds its own <code>result.json</code>, workspace and command evidence. The receipt records which models actually ran, so a planning override remains visible. A completed run gets a browsable report and a <code>SHA256SUMS</code> inventory. An execution error leaves partial evidence without that seal. The outer driver keeps a separate ledger of attempts, fixes and step checks.</p>
+<h2>Recorded results</h2>
+<p><img alt="Historical UAT coverage. Codex has recorded passes for 10 core, 3 Spec Kit and 2 Refit kits. Claude has 9, 2 and 1 respectively." src="uat.png" /></p>
+<p><a href="evidence.csv">Download the run index with exact model names and versions (CSV)</a></p>
+<p>The chart covers retained results from Drydock 0.2.0 through 0.9.0. Each cell selects the last run folder in filename order with both a passed status and a passed release verdict for that kit and model family. An asterisk means the run recorded multiple models. A dash means the archive lacks a qualifying record.</p>
+<p>These results show which builds have succeeded. They cannot establish first-attempt success rates, rank models or certify version 1.0. For a controlled comparison, hold the Drydock version, kit revision, checks and retry limits constant and disclose any planning override.</p>
+<p><a href="/">Explore Drydock</a> · <a href="https://github.com/webcloudstudio/drydock-example-readinglist">Inspect a generated application</a></p>
+  </article>
+  <style>
+    article {max-width:54rem;margin:auto;padding:2rem 1rem;overflow-wrap:anywhere}
+    article h1,article h2 {margin:1.5rem 0 .75rem;line-height:1.2}
+    article p,article table,article pre {margin:1rem 0;color:#cbd5e1}
+    article pre {overflow:auto;background:var(--surface);padding:1rem}
+    article img {width:100%;height:auto}
+    article table {border-collapse:collapse}
+    article td,article th {border:1px solid #425066;text-align:left;padding:.5rem}
+  </style>
+</Layout>

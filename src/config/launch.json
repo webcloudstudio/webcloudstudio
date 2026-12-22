@@ -5,7 +5,7 @@
       "href": "/"
     },
     {
-      "label": "News",
+      "label": "Releases",
       "href": "/news/"
     },
     {
@@ -22,17 +22,50 @@
     }
   ],
   "features": [
-    "Agile planning with features, stories and questionnaires",
-    "Test-driven development with executable acceptance criteria",
-    "QuarterDeck web interface for build control and review",
-    "Low-end model support for Haiku and Luna",
-    "Graph database for story dependencies and build order",
-    "Automated repair of plans, acceptance criteria and builds",
-    "Context optimization for each build step",
-    "GitHub Spec Kit compatibility",
-    "Enterprise technology standards and branding",
-    "Refit change tickets and selective rebuilds",
-    "Resumable builds with a complete audit trail"
+    {
+      "title": "Agile planning with features, stories and questionnaires",
+      "text": "A reading list sounds simple until someone imports the same book twice. Should another edition count as a duplicate? Analyze groups requirements into features and stories, asks questions like this and records decisions that affect the build."
+    },
+    {
+      "title": "Test-driven development with executable acceptance criteria",
+      "text": "A story describes what the application should do. Its acceptance criteria specify how to test that behavior. For a reading list, a check might import the same file twice and verify that the second import adds no duplicates."
+    },
+    {
+      "title": "QuarterDeck web interface for build control and review",
+      "text": "QuarterDeck lets you answer design questions, review the technology stack and follow each build step in your browser. When a step stops, you can inspect the failed checks and the work that remains."
+    },
+    {
+      "title": "Low-end model support for Haiku and Luna",
+      "text": "Drydock divides a large specification into smaller jobs. Each job gets the instructions and files for its step. You can use Haiku or Luna for implementation and select a different model for planning. The default Haiku profile routes large requests to Sonnet."
+    },
+    {
+      "title": "Graph database for story dependencies and build order",
+      "text": "The Manifest records which stories depend on one another. A page that displays reading history may need a storage interface first. The graph establishes build order and helps identify which stories a later change affects."
+    },
+    {
+      "title": "Automated repair of plans, acceptance criteria and builds",
+      "text": "Plan verification checks whether the acceptance criteria can run. During a build, a failing check gives the coding agent evidence for a repair. If progress stalls, Diagnose can investigate whether the problem lies in the code, the check or the environment."
+    },
+    {
+      "title": "Context optimization for each build step",
+      "text": "A step that imports books needs the file format, the duplicate policy and the storage interface. Drydock selects relevant design material for that step so the agent can work without rereading unrelated screen designs."
+    },
+    {
+      "title": "GitHub Spec Kit compatibility",
+      "text": "Start with an existing GitHub Spec Kit project. Drydock uses its specifications, plans and tasks to organize the build. Changes to the source tree can enter the same project through Refit."
+    },
+    {
+      "title": "Enterprise technology standards and branding",
+      "text": "Define the language, framework, database, coding conventions and branding for your project. Review these choices before implementation so the individual stories follow the same technical decisions."
+    },
+    {
+      "title": "Refit change tickets and selective rebuilds",
+      "text": "When a requirement changes, Refit identifies the affected Blueprint and prepares the work for a normal build. The Refit section below follows a request to add book loans from a freeform note through a verified change ticket."
+    },
+    {
+      "title": "Resumable builds with a complete audit trail",
+      "text": "Drydock records the build state, commands and test evidence as work progresses. After an interruption, inspect the last completed step and resume the remaining work. The records let you trace a failed check back to the story that introduced it."
+    }
   ],
   "news": [
     {
@@ -45,14 +78,14 @@
     {
       "id": "drydock-1-0",
       "date": "2026-12-07",
-      "title": "Drydock 1.0 is generally available",
+      "title": "Drydock 1.0 · General availability",
       "text": "Build from notes, specifications or a GitHub Spec Kit project. Follow the ReadingList Quick Start to try your first build.",
       "href": "/project-docs/drydock/QUICK_START.html"
     },
     {
       "id": "drydock-0-9",
       "date": "2026-11-17",
-      "title": "Drydock 0.9 and Refit",
+      "title": "Drydock 0.9 · Refit",
       "text": "Submit changes to a working application and use the dependency graph to limit what needs rebuilding.",
       "href": "/#refit"
     },
@@ -67,7 +100,7 @@
       "id": "drydock-0-7",
       "date": "2026-10-12",
       "estimated": true,
-      "title": "0.7 milestone · Acceptance criteria",
+      "title": "Drydock 0.7 · Acceptance criteria",
       "text": "Verify acceptance checks before building and repair malformed checks.",
       "href": "/#workflow"
     },
@@ -75,23 +108,23 @@
       "id": "drydock-0-6",
       "date": "2026-09-21",
       "estimated": true,
-      "title": "0.6 milestone · Build recovery",
+      "title": "Drydock 0.6 · Build recovery",
       "text": "Use failed checks to guide repairs and diagnose stalled builds.",
-      "href": "/#build"
+      "href": "/#workflow"
     },
     {
       "id": "drydock-0-5",
       "date": "2026-09-19",
       "estimated": true,
-      "title": "0.5 milestone · Database access",
+      "title": "Drydock 0.5 · Database access",
       "text": "Define named database operations in DATABASE.md to isolate application code from changes in storage.",
-      "href": "/#plan"
+      "href": "/#workflow"
     },
     {
       "id": "drydock-0-4",
       "date": "2026-09-10",
       "estimated": true,
-      "title": "0.4 milestone · Acceptance testing",
+      "title": "Drydock 0.4 · Acceptance testing",
       "text": "Test complete projects with fixed inputs and compare the results against expected outcomes.",
       "href": "/#testing"
     },
@@ -99,21 +132,21 @@
       "id": "drydock-0-3",
       "date": "2026-08-30",
       "estimated": true,
-      "title": "0.3 milestone · Diagnostics",
+      "title": "Drydock 0.3 · Diagnostics",
       "text": "Inspect a failed build with drydock diagnose and review the incident report.",
-      "href": "/#build"
+      "href": "/#workflow"
     },
     {
       "id": "drydock-0-2",
       "date": "2026-08-23",
-      "title": "Drydock 0.2.0 beta",
+      "title": "Drydock 0.2.0 · Beta",
       "text": "The first tagged beta followed seven alpha versions.",
       "href": "/#setup"
     },
     {
       "id": "drydock-alpha",
       "date": "2026-07-08",
-      "title": "Drydock 0.1 alpha series",
+      "title": "Drydock 0.1 · Alpha series",
       "text": "Versions 0.1.1 and 0.1.2 were tagged on July 8, 0.1.3 on July 12, 0.1.4 on July 16, 0.1.5 on July 29, and 0.1.6 and 0.1.7 on August 7.",
       "href": "/#setup"
     }

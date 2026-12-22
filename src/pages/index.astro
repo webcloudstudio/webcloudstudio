@@ -3,11 +3,10 @@ import { Code } from 'astro:components';
 import Layout from '../layouts/Layout.astro';
 import {features, workflow} from '../config/launch.json';
 const images = [
-  ['cli', 'drydock_process.svg', 'CLI overview'],
-  ['commands', 'drydock_process_long.svg', 'Full CLI reference'],
-  ['quarterdeck', 'QuickStart_Analysis_Screen.png', 'QuarterDeck analysis']
+  ['quarterdeck', 'QuickStart_Analysis_Screen.png', 'QuarterDeck analysis'],
+  ['stack', 'Quickstart_TechStack.png', 'Technology stack']
 ];
-const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['quarterdeck','QuarterDeck']];
+const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Tech Stack']];
 ---
 <Layout title="Drydock 1.0 — Software from Scratch Using Haiku/Luna | Web Cloud Studio" description="Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
   <div class="launch">
@@ -28,7 +27,13 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
     ))}
   </div>
   <div role="tabpanel" id="panel-features" aria-labelledby="features" tabindex="0">
-    <ul>{features.map(feature => <li>{feature}</li>)}</ul>
+    <ul id="topics">{features.map((feature,i) => <li><button data-topic={i}>{feature.title}</button></li>)}</ul>
+    {features.map((feature,i) => <div class="reader" hidden>
+      <button class="back">← All features</button>
+      <h2>{feature.title}</h2>
+      <p>{feature.text}</p>
+      <footer><button class="previous">← Previous</button><span>{i+1} / {features.length}</span><button class="next">Next →</button></footer>
+    </div>)}
   </div>
   {images.map(([id, file, caption]) => (
     <div role="tabpanel" id={'panel-'+id} aria-labelledby={id} tabindex="0">
@@ -41,6 +46,24 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
 </div>
 <script>
   const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.explorer [role=tab]'));
+  const list = document.querySelector<HTMLElement>('#topics')!;
+  const readers = Array.from(document.querySelectorAll<HTMLElement>('.reader'));
+  const topics = list.querySelectorAll('button');
+  function showTopic(index: number) {
+    list.hidden = true;
+    readers.forEach((reader,i) => reader.hidden = i !== index);
+    readers[index].querySelector('button')!.focus();
+  }
+  readers.forEach((reader,i) => {
+    topics[i].onclick = () => showTopic(i);
+    reader.querySelector<HTMLButtonElement>('.back')!.onclick = () => {
+      reader.hidden = true;
+      list.hidden = false;
+      topics[i].focus();
+    };
+    reader.querySelector<HTMLButtonElement>('.previous')!.onclick = () => showTopic((i+readers.length-1)%readers.length);
+    reader.querySelector<HTMLButtonElement>('.next')!.onclick = () => showTopic((i+1)%readers.length);
+  });
   function selectTab(active: HTMLAnchorElement) {
     for (const tab of tabs) {
       const selected = tab === active;
@@ -50,7 +73,8 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
     }
   }
   function navigate() {
-    const target = document.getElementById(location.hash.slice(1));
+    const aliases: Record<string,string> = {'#cli':'commands','#plan':'workflow','#build':'workflow'};
+    const target = document.getElementById(aliases[location.hash] || location.hash.slice(1));
     if (location.hash === '#news') {
       location.replace('/news/');
       return;
@@ -117,7 +141,7 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
 </div>
 <div class="panels">
   <details name="drydock" id="workflow">
-    <summary>Annotated Bash workflow <small>View the complete script</small></summary>
+    <summary>Annotated Bash Workflow <small>View the complete script</small></summary>
     <div class="inside script">
   <div class="tools">
     <code>bash workflow.sh ./specs MyApp</code>
@@ -137,9 +161,9 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
 </div>
 
   </details>
-  <h2>How Drydock works</h2>
+
   <details name="drydock" id="setup">
-    <summary>1. Install Drydock and choose a model</summary>
+    <summary>Installation and Model Selection</summary>
     <div class="inside">
       <p>Install with <code>uv tool install drydock-sdd</code> and sign in to your coding CLI. Run <code>drydock config show</code> to check your settings and available models.</p>
       <div class="options">
@@ -151,33 +175,37 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
       <p><a href="/installation/">Installation guide</a> · <a href="/project-docs/drydock/QUICK_START.html">ReadingList Quick Start</a></p>
     </div>
   </details>
-  <details name="drydock" id="plan">
-    <summary>2. Import requirements, set standards and plan</summary>
-    <div class="inside">
-      <p>Create a project with <code>drydock init MyApp</code>. Import your notes, images and specifications with <code>drydock import MyApp ./specs</code>. Run <code>drydock analyze MyApp</code> to identify stories and questions. For a reading list, should two editions count as the same book?</p>
-      <p>Resolve open questions in QuarterDeck. Review the language, frameworks, database, coding conventions and branding in the <a href="/project-docs/drydock/Quickstart_TechStack.png">technology stack screen</a>.</p>
-      <p>Run <code>drydock plan MyApp</code> to prepare Blueprints, map dependencies and define acceptance criteria. Verify the checks before starting the build.</p>
-    </div>
-  </details>
-  <details name="drydock" id="build">
-    <summary>3. Build, repair and verify</summary>
-    <div class="inside">
-      <p>Run <code>drydock build MyApp</code>. Each step receives the relevant specifications, runs its tests and uses failures to guide repairs. If progress stops, <code>drydock diagnose MyApp --apply</code> can repair recoverable problems. Resume the build once the blocker is resolved.</p>
-      <p>Use <code>drydock status MyApp --check</code> to confirm completion. Then run <code>drydock score release MyApp</code> to evaluate the application against the original requirements.</p>
-    </div>
-  </details>
   <details name="drydock" id="refit">
-    <summary>4. Change working software with Refit</summary>
+    <summary>Refit <small>From a change request to a conformed ticket</small></summary>
     <div class="inside">
-      <p><strong>Example change.</strong> Your reading list tracks books and reading status. Now you want to lend books to friends and record returns.</p>
-      <p>Give Refit the new requirement as a note, revised specification or ticket. It traces the affected stories and prepares a change ticket. Review what must change, resolve open questions and send the ready ticket through the normal build.</p>
-      <p>Check that a returned book is available again and that recording a loan preserves its reading status. The dependency graph limits the work that needs rebuilding.</p>
+      <p>Suppose ReadingList already tracks a book’s reading status. The next requirement is “Record who borrowed a book and when it was returned.” Refit maps the change to the existing design before the next build.</p>
+      <ol class="flow" aria-label="Change ticket creation">
+        <li><b>01 · Request</b><strong>Raw change</strong>Save the lending requirement in loan.md.</li>
+        <li><b>02 · Route</b><strong>Owning Blueprint</strong>Identify the Core responsible for the book record.</li>
+        <li><b>03 · Conform</b><strong>Change ticket</strong>Specify the new behavior and checks for loans, returns and reading status.</li>
+        <li><b>04 · Verify</b><strong>Ready to build</strong>Verified acceptance criteria allow the ticket to become a Manifest story.</li>
+        <li><b>05 · Build</b><strong>Updated app</strong>Build the affected work and check that a return preserves reading status.</li>
+      </ol>
+      <p>For an existing Core, check ownership first. This example assumes the matching Blueprint is named Books.</p>
+      <pre>drydock refit route ReadingList "Track book loans and returns"
+drydock refit add ReadingList Books loan.md</pre>
+      <p>A ticket that still needs clarification stays <code>PROPOSED</code>. Resolve the outstanding questions and run <code>drydock refit ReadingList</code> to reconcile the changes. Once the ticket is <code>READY_TO_BUILD</code>, run the normal build.</p>
+      <pre>drydock build ReadingList
+drydock status ReadingList --check
+drydock score release ReadingList</pre>
+    </div>
+  </details>
+  <details name="drydock" id="commands">
+    <summary>CLI Reference <small>Command overview and full reference</small></summary>
+    <div class="inside reference">
+      <a href="/project-docs/drydock/drydock_process.svg"><img loading="lazy" src="/project-docs/drydock/drydock_process.svg" alt="Drydock command overview" /></a>
+      <a href="/project-docs/drydock/drydock_process_long.svg"><img loading="lazy" src="/project-docs/drydock/drydock_process_long.svg" alt="Full Drydock command reference" /></a>
     </div>
   </details>
   <details name="drydock" id="testing">
     <summary><span>Published UAT Results <small>10 projects · 3 models · Deterministic outcomes</small></span></summary>
     <div class="inside">
-      <p>Open a project to inspect its published user acceptance test runs, including failures, commands and results. Haiku, Luna and Sonnet are the three models in our standard setup. Fixed inputs define expected outcomes. The chart shows historical passes for Drydock 0.2.0–0.9.0 across ten core projects, five Spec Kit variants and two Refit kits. The <a href="/testing/evidence.csv" download>run index (CSV)</a> records the actual models and overrides.</p>
+      <p>Haiku, Luna and Sonnet are the three models in our standard setup. Fixed inputs define expected outcomes. The chart shows historical passes for Drydock 0.2.0–0.9.0 across ten core projects, five Spec Kit variants and two Refit kits. The <a href="/testing/evidence.csv" download>run index (CSV)</a> records the actual models and overrides.</p>
       <div class="results">
         <a href="/testing/uat.svg"><img loading="lazy" src="/testing/uat.svg" alt="Open the historical coverage chart at full size. Recorded core, Spec Kit and Refit passes for Codex 10, 3, 2 and Claude 9, 2, 1." /></a>
       <div class="kits">
@@ -227,9 +255,27 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
     .launch .screen img {height:100%;object-fit:contain;min-height:0}
     [role=tabpanel]:not(#panel-features) {height:clamp(230px,50vw,25rem);overflow:hidden}
     #panel-features {height:auto;max-height:none}
-    .explorer ul {list-style:none;display:grid;gap:8px}
+    .flow {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;list-style:none;margin:22px 0}
+    .flow li {position:relative;background:var(--studio-code);border:1px solid var(--border);border-radius:9px;padding:14px;font-size:.9rem}
+    .flow b {color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+    .flow strong {display:block;font-size:1rem;margin:6px 0}
+    .flow li:nth-child(3) {background:#163d3c;border-color:var(--green)}
+    .flow li+li::before {content:'→';position:absolute;left:-21px;top:42%;color:var(--green);font-size:18px}
+    #refit pre {background:var(--studio-code);padding:14px;margin:14px 0;border-radius:8px;color:var(--accent)}
+    .reference img {max-width:990px;margin:0 auto 14px}
+    @media(max-width:950px) {
+      .flow {grid-template-columns:1fr}
+      .flow li+li::before {content:'↓';left:50%;top:-26px}
+    }
+    .explorer button {cursor:pointer;font:inherit;color:inherit;text-align:left;background:none;border:none}
+    .explorer button:hover {color:var(--green)}
+    .reader h2 {font-size:1.2rem;line-height:1.35;margin:16px 0}
+    .reader button {color:var(--green);padding:6px 0}
+    .reader footer {display:flex;justify-content:space-between;padding:10px 0;margin-top:16px}
+    .explorer ul:not([hidden]) {list-style:none;display:grid;gap:8px}
     .explorer li {display:flex;gap:10px;font-size:.93rem;line-height:1.45}
-    .explorer li::before {content:'✓';color:var(--green)}
+    .explorer li button {display:flex;justify-content:space-between;gap:10px;width:100%}
+    .explorer li button::after {content:'›';color:var(--green);font-weight:bold}
     .tools {display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:12px}
     .tools button {border:1px solid #406475;border-radius:6px;padding:8px;background:#163344;color:#89eace;cursor:pointer}
     pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#ebf2fc;font-size:.92rem}

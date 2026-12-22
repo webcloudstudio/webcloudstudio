@@ -20,7 +20,7 @@ const papers = (site as any).papers ?? [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="alternate" type="application/rss+xml" title="Drydock news" href="/news.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Drydock Releases" href="/news.xml" />
     {image && <>
       <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
       <meta property="og:type" content="website" />

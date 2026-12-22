@@ -31,19 +31,19 @@
   "features": [
     {
       "title": "Agile planning with features, stories and questionnaires",
-      "text": "A reading list sounds simple until someone imports the same book twice. Should another edition count as a duplicate? Analyze groups requirements into features and stories, asks questions like this and records decisions that affect the build."
+      "text": "Drydock uses Agile planning to group requirements into features and stories. A story, or Blueprint, is the smallest unit of work Drydock can build. It represents a conformed specification or change ticket. Drydock groups Blueprints into Build Steps."
     },
     {
       "title": "Test-driven development with executable acceptance criteria",
-      "text": "A story describes what the application should do. Its acceptance criteria specify how to test that behavior. For a reading list, a check might import the same file twice and verify that the second import adds no duplicates."
+      "text": "A story describes what the application should do. Its acceptance criteria specify how to test that behavior."
     },
     {
       "title": "QuarterDeck web interface for build control and review",
-      "text": "QuarterDeck lets you answer design questions, review the technology stack and follow each build step in your browser. When a step stops, you can inspect the failed checks and the work that remains."
+      "text": "QuarterDeck lets you answer design questions, review the technology stack and follow each build step in your browser."
     },
     {
       "title": "Low-end model support for Haiku and Luna",
-      "text": "Drydock divides a large specification into smaller jobs. Each job gets the instructions and files for its step. You can use Haiku or Luna for implementation and select a different model for planning. The default Haiku profile routes large requests to Sonnet."
+      "text": "Drydock divides a large specification into smaller jobs that Haiku, Luna or a similar small model can execute. In our Haiku 5.5 workflow, we use Sonnet for Plan. Drydock also routes requests to Sonnet when their estimated size exceeds 98% of the pricing cutoff."
     },
     {
       "title": "Graph database for story dependencies and build order",
@@ -55,7 +55,7 @@
     },
     {
       "title": "Context optimization for each build step",
-      "text": "A step that imports books needs the file format, the duplicate policy and the storage interface. Drydock selects relevant design material for that step so the agent can work without rereading unrelated screen designs."
+      "text": "Drydock uses the dependency graph to assemble the minimum context each Build Step needs. It selects full or compact technology stack guidance based on whether the step creates a component or uses one built earlier."
     },
     {
       "title": "GitHub Spec Kit compatibility",

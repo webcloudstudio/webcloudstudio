@@ -1,5 +1,6 @@
 ---
 import site from '../config/site.json';
+import {nav} from '../config/launch.json';
 interface Props {
   title: string;
   description?: string;
@@ -16,6 +17,7 @@ const papers = (site as any).papers ?? [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="alternate" type="application/rss+xml" title="Drydock news" href="/news.xml" />
     {image && <>
       <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
       <meta property="og:type" content="website" />
@@ -29,7 +31,7 @@ const papers = (site as any).papers ?? [];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
     <script is:inline src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-    <script is:inline>mermaid.initialize({ startOnLoad: false, theme: 'dark', flowchart: { curve: 'linear', nodeSpacing: 40, rankSpacing: 35, padding: 16 }, themeVariables: { darkMode: true, background: '#0f1117', lineColor: '#4a7fa0', fontSize: '14px' } });</script>
+    <script is:inline>window.mermaid?.initialize({ startOnLoad: false, theme: 'dark', flowchart: { curve: 'linear', nodeSpacing: 40, rankSpacing: 35, padding: 16 }, themeVariables: { darkMode: true, background: '#0f1117', lineColor: '#4a7fa0', fontSize: '14px' } });</script>
     <style is:global>
       :root {
         --bg:        #080810;
@@ -191,7 +193,7 @@ const papers = (site as any).papers ?? [];
       .contact-item:hover { color: var(--accent); text-decoration: none; }
       .contact-item svg { flex-shrink: 0; color: var(--accent); }
 
-      /* papers dropdown — reuses .contact-card, left-aligned under its label */
+      /* Keep long paper titles inside the viewport. */
       .nav-dropdown-label {
         color: var(--muted);
         font-size: 0.9rem;
@@ -203,11 +205,11 @@ const papers = (site as any).papers ?? [];
       .nav-dropdown:hover .nav-dropdown-label,
       .nav-dropdown:focus-within .nav-dropdown-label { color: var(--text); text-decoration: none; }
       .nav-dropdown-label .caret { font-size: 0.7rem; opacity: 0.7; }
-      .nav-dropdown-card { left: 0; right: auto; min-width: 210px; }
-      .nav-dropdown-card::before { left: 18px; right: auto; }
+      .nav-dropdown-card { left: auto; right: 0; min-width: 210px; }
+      .nav-dropdown-card::before { left: auto; right: 18px; }
       .nav-dropdown-card .contact-item { font-size: 0.88rem; }
 
-      @media (max-width: 720px) {
+      @media (max-width: 980px) {
         nav {
           flex-direction: column;
           justify-content: center;
@@ -225,8 +227,9 @@ const papers = (site as any).papers ?? [];
         .nav-links {
           justify-content: space-evenly;
           width: 100%;
-          gap: 0.2rem;
+          gap: 0.25rem;
           min-height: 36px;
+          overflow-x:auto;
           scrollbar-width: none;
         }
 
@@ -243,6 +246,13 @@ const papers = (site as any).papers ?? [];
         }
       }
 
+      @media (max-width: 540px) {
+        nav {height: 100px}
+        .nav-links {display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:0}
+        .nav-links a {display:block;line-height:34px}
+        body main {padding-top:100px}
+        .launch [role=tab], .launch details, .launch .explorer {scroll-margin-top:110px}
+      }
       /* ── MAIN ── */
       main { flex: 1; padding-top: 68px; }
 
@@ -671,7 +681,7 @@ const papers = (site as any).papers ?? [];
       <nav>
         <a href={base} class="logo">{site.logo}</a>
         <div class="nav-links">
-          {site.nav.map((item: {label: string; href: string}) => (
+          {nav.map((item: {label: string; href: string}) => (
             item.href === '/papers/' && papers.length ? (
               <div class="contact-trigger nav-dropdown">
                 <a href={item.href} class="nav-dropdown-label">{item.label} <span class="caret">▾</span></a>

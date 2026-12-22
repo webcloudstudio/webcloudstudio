@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Drydock news</title>
+    <link>https://webcloudstudio.com/#news</link>
+    <description>Drydock releases and announcements</description>
+    <item>
+      <title>Drydock test results are online</title>
+      <link>https://webcloudstudio.com/testing/</link>
+      <description>Explore ten project registers and see how release testing caught a defect after all twelve story checks passed.</description>
+      <guid isPermaLink="false">drydock-test-evidence</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Drydock 1.0 is generally available</title>
+      <link>https://webcloudstudio.com/project-docs/drydock/QUICK_START.html</link>
+      <description>Build from notes, specifications or a GitHub Spec Kit project. Follow the ReadingList Quick Start to try your first build.</description>
+      <guid isPermaLink="false">drydock-drydock-1-0</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Drydock 0.9 and Refit</title>
+      <link>https://webcloudstudio.com/#refit</link>
+      <description>Submit changes to a working application and use the dependency graph to limit what needs rebuilding.</description>
+      <guid isPermaLink="false">drydock-drydock-0-9</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

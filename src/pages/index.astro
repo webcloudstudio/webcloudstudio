@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import {features, news, workflow} from '../config/launch.json';
+const tabs = [['features','Features'],['workflow','Workflow'],['quarterdeck','QuarterDeck'],['news','News']];
 ---
 <Layout title="Drydock 1.0 — Build software from scratch with low-end models | Web Cloud Studio" description="Drydock is an open-source, MIT-licensed command-line tool that builds tested software with models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
   <div class="launch">
@@ -13,19 +15,116 @@ import Layout from '../layouts/Layout.astro';
     <p>Drydock is an open-source, MIT-licensed command-line tool that builds tested software with models such as Haiku and Luna. Start with rough notes, screenshots, written specifications, or a GitHub Spec Kit project. Drydock uses questionnaires to fill gaps in your requirements, organizes the work into Agile features and stories, and gives your coding agent the context for each step. Drydock diagnoses failures and repairs recoverable issues. Its test-driven approach guarantees that a step cannot pass with a failing required acceptance test. Use QuarterDeck, the web interface, to answer questions, control builds, view Markdown with templates, apply technology standards, and review progress. Refit turns notes, revised specifications, and tickets into conformed change tickets for the normal build process.</p>
   </div>
   <div class="visual">
-    <a href="/project-docs/drydock/drydock_process.svg"><img src="/project-docs/drydock/drydock_process.svg" width="990" height="650" alt="Open the complete Drydock command workflow at full size" /></a>
+    <div class="explorer">
+  <div role="tablist" aria-label="Explore Drydock">
+    {tabs.map(([id, label], i) => (
+      <a role="tab" id={id} href={'#'+id} aria-controls={'panel-'+id} aria-selected={i===0} tabindex={i===0 ? 0 : -1}>{label}</a>
+    ))}
+  </div>
+  <div role="tabpanel" id="panel-features" aria-labelledby="features" tabindex="0">
+    <ul>{features.map(feature => <li>{feature}</li>)}</ul>
+  </div>
+  <div role="tabpanel" id="panel-workflow" aria-labelledby="workflow" tabindex="0">
+    <div class="tools"><a href="/workflow.sh" download>Download Bash script</a><button type="button" id="copy-script">Copy script</button></div>
+    <pre><code>{workflow.split('\n').map(line => <span class:list={{note:line.startsWith('#')}}>{line+'\n'}</span>)}</code></pre>
+  </div>
+  <div role="tabpanel" id="panel-quarterdeck" aria-labelledby="quarterdeck" tabindex="0">
+    <a href="/project-docs/drydock/QuickStart_Analysis_Screen.png"><img src="/project-docs/drydock/QuickStart_Analysis_Screen.png" alt="Enlarge QuarterDeck analysis for ReadingList" /></a>
+    <p>Review stories, questions and blockers before planning. Select the image to enlarge it.</p>
+  </div>
+  <div role="tabpanel" id="panel-news" aria-labelledby="news" tabindex="0">
+    {news.map(item => <article>
+      <time datetime={item.date}>{item.date}</time>
+      <h2><a href={item.href}>{item.title}</a></h2>
+      <p>{item.text}</p>
+    </article>)}
+    <a href="/news.xml">Subscribe via RSS</a>
+  </div>
+</div>
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.explorer [role=tab]'));
+  function selectTab(active: HTMLAnchorElement) {
+    for (const tab of tabs) {
+      const selected = tab === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById('panel-' + tab.id)!.hidden = !selected;
+    }
+  }
+  function navigate() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({block:'start'});
+    } else if (target instanceof HTMLAnchorElement && tabs.includes(target)) {
+      selectTab(target);
+      target.focus({preventScroll:true});
+      const pane = document.querySelector('.explorer')!;
+      if (window.matchMedia('(max-width:950px)').matches) {
+        pane.scrollIntoView({block:'start'});
+      } else {
+        window.scrollTo(0, 0);
+      }
+    } else {
+      selectTab(tabs[0]);
+    }
+  }
+  tabs.forEach((tab,i) => {
+    tab.addEventListener('click', event => {
+      event.preventDefault();
+      selectTab(tab);
+      history.replaceState(null, '', tab.hash);
+    });
+    tab.addEventListener('keydown', event => {
+      const indexes: Record<string, number> = {
+        ArrowLeft: (i+tabs.length-1)%tabs.length, ArrowRight: (i+1)%tabs.length,
+        Home: 0, End: tabs.length-1
+      };
+      const next = tabs[indexes[event.key]];
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
+      next.click();
+    });
+  });
+  document.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!tabs.some(tab => tab.hash === link.hash)) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      navigate();
+    });
+  });
+  window.addEventListener('hashchange', navigate);
+  navigate();
+  const copy = document.querySelector<HTMLButtonElement>('#copy-script')!;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#panel-workflow code')!.textContent!);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select the script below';
+    }
+    setTimeout(() => copy.textContent = 'Copy script', 2500);
+  });
+</script>
+
     <div class="resources">
       <a href="https://github.com/webcloudstudio/Drydock">GitHub</a>
       <a href="/project-docs/drydock/USER_INSTALLATION.pdf">Installation</a>
       <a href="/project-docs/drydock/index.html">Documentation</a>
       <a href="/project-docs/drydock/drydock_process_long.svg">CLI</a>
-      <a href="/project-docs/drydock/papers/Product_Comparison_Matrix.html">Comparison</a>
     </div>
   </div>
 </div>
 <div class="panels">
   <details name="drydock">
     <summary>How Drydock works</summary>
+    <div class="inside">
+      <p>SAIL describes the development cycle. Set up the project, analyze requirements, implement the stories and loop back through Refit when requirements change.</p>
+      <p><a href="/#workflow">Read the annotated Bash workflow</a></p>
+    </div>
     <div class="inside split">
       <div>
         <p><strong>Design.</strong> Import your notes or specification. If you are building a reading list, should two editions count as the same book? Answer questions like this in QuarterDeck before the build begins.</p>
@@ -33,17 +132,17 @@ import Layout from '../layouts/Layout.astro';
         <p><strong>Build.</strong> Each step receives the parts of the design it needs. Drydock runs tests, uses failures to guide repairs and records progress so you can resume the build.</p>
         <p><strong>Verify.</strong> Release checks compare the complete application with the original requirements. A story can pass its tests while the application still misses a requirement.</p>
       </div>
-      <a href="/project-docs/drydock/QuickStart_Analysis_Screen.png"><img loading="lazy" src="/project-docs/drydock/QuickStart_Analysis_Screen.png" alt="Enlarge the ReadingList analysis screen in QuarterDeck" /></a>
+      <a href="/project-docs/drydock/drydock_process.svg"><img loading="lazy" src="/project-docs/drydock/drydock_process.svg" alt="Enlarge the Drydock command diagram" /></a>
     </div>
   </details>
   <details name="drydock">
     <summary>Technology standards and model selection</summary>
     <div class="inside">
       <p>Specify the language, frameworks, database, coding conventions and branding your project requires. Review the technology stack in QuarterDeck before planning. For example, a team can specify Python and PostgreSQL and supply its existing interface guidelines.</p>
-      <p>Choose your coding agent and model for each phase. You can use one model to plan dependencies and another to implement individual stories. <a href="/project-docs/drydock/Quickstart_TechStack.png">View the technology stack screen</a>.</p>
+      <p>We expect all builds to work with Haiku and Luna. With the default model configuration, Drydock routes large Haiku requests to Sonnet. We expect other small models to perform similarly. <a href="/project-docs/drydock/Quickstart_TechStack.png">View the technology stack screen</a>.</p>
     </div>
   </details>
-  <details name="drydock">
+  <details name="drydock" id="refit">
     <summary>Change working software with Refit</summary>
     <div class="inside">
       <p><strong>Example change.</strong> Your reading list tracks books and reading status. Now you want to lend books to friends and record returns.</p>
@@ -52,9 +151,9 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </details>
   <details name="drydock" id="testing">
-    <summary>Drydock test suite <small>10 core projects</small></summary>
+    <summary><span>Drydock UAT Testing <small>10 projects · 3 models · Deterministic outcomes</small></span></summary>
     <div class="inside">
-      <p>Each project tests Drydock against known requirements and independent checks. Open a box to inspect recorded runs, including failures, and follow a run to its commands, prompts and results.</p>
+      <p>User acceptance testing covers ten core projects. The three models in our standard setup are Haiku, Luna and Sonnet. Fixed inputs and deterministic checks define the expected outcomes. Individual builds can pass or fail. The historical index also records other model overrides. Open a box to inspect recorded runs, including failures, and follow a run to its commands, prompts and results.</p>
       <div class="kits">
         <a href="https://webcloudstudio.github.io/drydock-example-readinglist/"><strong>Reading List</strong><span>Track books and reading status.</span></a>
         <a href="https://webcloudstudio.github.io/drydock-example-commonmark/"><strong>CommonMark</strong><span>Convert Markdown to HTML against reference cases.</span></a>
@@ -100,6 +199,26 @@ import Layout from '../layouts/Layout.astro';
     .resources a {padding:5px 9px;font-size:.84rem}
     .actions a:first-child {background:#66e2bf;color:#06221f;border-color:transparent}
     .actions a:hover,.resources a:hover,.kits a:hover {border-color:#66e2bf;text-decoration:none;filter:brightness(1.14)}
+    .visual {min-width:0;width:100%}
+    .explorer {border:1px solid #31505d;background:#0a111c;border-radius:10px;scroll-margin-top:85px}
+    [role=tablist] {display:flex;background:#132332;border-radius:10px 10px 0 0}
+    [role=tab] {flex:auto;font-size:.91rem;font-weight:600;text-align:center;padding:12px 5px;border-bottom:3px solid transparent;color:#add0df;scroll-margin-top:88px}
+    [role=tab][aria-selected=true] {border-color:#66e2bf;color:#78eccb;background:#1b373a}
+    [role=tabpanel] {padding:16px 20px;max-height:26rem;overflow:auto;scrollbar-color:#406475 #0a111c}
+    @media(min-width:951px) {
+      [role=tabpanel] {height:25rem}
+    }
+    .explorer ul {list-style:none;display:grid;gap:8px}
+    .explorer li {display:flex;gap:10px;font-size:.93rem;line-height:1.45}
+    .explorer li::before {content:'✓';color:#66e2bf}
+    .tools {display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:12px}
+    .tools button {border:1px solid #406475;border-radius:6px;padding:8px;background:#163344;color:#89eace;cursor:pointer}
+    pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#ebf2fc;font-size:.92rem}
+    .note,time {color:#77dfc1}
+    .explorer article {padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #283c50}
+    .explorer h2 {font-size:1rem;margin:2px 0}
+    .explorer time {font: .78rem monospace}
+    .explorer p {font-size:.88rem}
     .launch img {display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
     .launch p {font-size:1rem;line-height:1.54;max-width:82ch}
     .launch p+p {margin-top:12px}
@@ -108,7 +227,7 @@ import Layout from '../layouts/Layout.astro';
     summary {display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:1.05rem;font-weight:600;color:#eff5ff;padding:14px 22px}
     summary::-webkit-details-marker {display:none}
     summary::after {content:'+';font-size:1.5rem;color:#66e2bf;margin-left:auto;line-height:1}
-    summary small {color:#89eace;font-weight:500}
+    summary small {display:inline-block;margin-left:8px;color:#89eace;font-weight:500}
     details[open] summary::after {content:'−'}
     details[open],details:hover {border-color:#448775}
     .inside {padding:8px 22px 22px;overflow-wrap:anywhere}
@@ -124,6 +243,10 @@ import Layout from '../layouts/Layout.astro';
       .actions {gap:6px;margin:14px 0}
       .actions a {flex:1;text-align:center;padding:6px;font-size:.85rem}
       .resources a {flex:auto}
+      [role=tab] {font-size:clamp(.69rem,3.2vw,.82rem);padding:13px 2px}
+      [role=tabpanel] {padding:12px}
+      #panel-features,#panel-news {max-height:none}
+      summary small {display:block;margin:4px 0 0;font-size:.8rem}
       summary {padding:14px;gap:7px;font-size:1rem}
       .inside {padding:4px 14px 16px}
       .kits {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

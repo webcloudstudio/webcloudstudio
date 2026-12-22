@@ -1,0 +1,69 @@
+{
+  "nav": [
+    {
+      "label": "Drydock",
+      "href": "/"
+    },
+    {
+      "label": "Features",
+      "href": "/#features"
+    },
+    {
+      "label": "Workflow",
+      "href": "/#workflow"
+    },
+    {
+      "label": "News",
+      "href": "/#news"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects/"
+    },
+    {
+      "label": "Papers",
+      "href": "/papers/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    }
+  ],
+  "features": [
+    "Agile planning with features, stories and questionnaires",
+    "Test-driven development with executable acceptance criteria",
+    "QuarterDeck web interface for build control and review",
+    "Low-end model support for Haiku and Luna",
+    "Graph database for story dependencies and build order",
+    "Automated repair of plans, acceptance criteria and builds",
+    "Context optimization for each build step",
+    "GitHub Spec Kit compatibility",
+    "Enterprise technology standards and branding",
+    "Refit change tickets and selective rebuilds",
+    "Resumable builds with a complete audit trail"
+  ],
+  "news": [
+    {
+      "id": "test-evidence",
+      "date": "2026-12-22",
+      "title": "Drydock test results are online",
+      "text": "Explore ten project registers and see how release testing caught a defect after all twelve story checks passed.",
+      "href": "/testing/"
+    },
+    {
+      "id": "drydock-1-0",
+      "date": "2026-12-07",
+      "title": "Drydock 1.0 is generally available",
+      "text": "Build from notes, specifications or a GitHub Spec Kit project. Follow the ReadingList Quick Start to try your first build.",
+      "href": "/project-docs/drydock/QUICK_START.html"
+    },
+    {
+      "id": "drydock-0-9",
+      "date": "2026-11-17",
+      "title": "Drydock 0.9 and Refit",
+      "text": "Submit changes to a working application and use the dependency graph to limit what needs rebuilding.",
+      "href": "/#refit"
+    }
+  ],
+  "workflow": "#!/usr/bin/env bash\n# Run with a configured Drydock CLI and a new target.\n# Example: bash workflow.sh ./specs MyApp\nset -euo pipefail\ninputs=${1:?Supply the directory containing your specifications}\napp=${2:-MyApp}\n\n# Create the workspace and import notes, images and specifications.\ndrydock init \"$app\"\ndrydock import \"$app\" \"$inputs\"\n\n# Identify stories and blockers. Resolve open questions before planning.\ndrydock analyze \"$app\"\ndrydock plan \"$app\"\n\n# Check the acceptance criteria. Repair once and verify again if needed.\nif ! drydock plan verify \"$app\"; then\n    drydock plan repair \"$app\"\n    drydock plan verify \"$app\"\nfi\n\n# Build ready work. Diagnose a failed attempt before retrying.\nattempt=0\nwhile drydock status \"$app\" --ready; do\n    if (( attempt >= 3 )); then\n        echo \"Build stopped after three attempts.\" >&2\n        exit 1\n    fi\n    (( ++attempt ))\n    drydock build \"$app\" || drydock diagnose \"$app\" --apply\ndone\n\n# No ready work can also mean a blocker. Require completion first.\ndrydock status \"$app\" --check\n\n# Run the release gate, including the model's review of the requirements.\ndrydock score release \"$app\""
+}

@@ -14,6 +14,9 @@ const papers = (site as any).papers ?? [];
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e1722" />
+    <link rel="stylesheet" href="/studio.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
@@ -34,16 +37,16 @@ const papers = (site as any).papers ?? [];
     <script is:inline>window.mermaid?.initialize({ startOnLoad: false, theme: 'dark', flowchart: { curve: 'linear', nodeSpacing: 40, rankSpacing: 35, padding: 16 }, themeVariables: { darkMode: true, background: '#0f1117', lineColor: '#4a7fa0', fontSize: '14px' } });</script>
     <style is:global>
       :root {
-        --bg:        #080810;
-        --surface:   #0e0e1a;
-        --surface2:  #13132080;
-        --border:    #252540;
-        --accent:    #4f9cf9;
+        --bg:        var(--studio-bg, #0e1722);
+        --surface:   var(--studio-panel, #162331);
+        --surface2:  var(--studio-raised, #1e3041);
+        --border:    var(--studio-line, #364d61);
+        --accent:    var(--studio-link, #90caff);
         --accent2:   #a78bfa;
-        --text:      #f1f5f9;
-        --muted:     #94a3b8;
+        --text:      var(--studio-ink, #e2ebf4);
+        --muted:     var(--studio-muted, #adc1d3);
         --danger:    #f87171;
-        --green:     #4ade80;
+        --green:     var(--studio-teal, #76ddc3);
         --orange:    #fb923c;
       }
 
@@ -74,7 +77,7 @@ const papers = (site as any).papers ?? [];
         left: 0;
         right: 0;
         z-index: 100;
-        background: #080810;
+        background: var(--studio-bg, #0e1722);
         border-bottom: 1px solid var(--border);
       }
 
@@ -380,7 +383,7 @@ const papers = (site as any).papers ?? [];
         display: inline-block;
         padding: 0.65rem 1.5rem;
         background: var(--accent);
-        color: #080810;
+        color: var(--studio-bg, #0e1722);
         font-weight: 600;
         font-size: 0.9rem;
         border-radius: 6px;
@@ -531,7 +534,7 @@ const papers = (site as any).papers ?? [];
       /* ── CARDS ── */
       .card-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
         gap: 1.5rem;
       }
 
@@ -641,20 +644,20 @@ const papers = (site as any).papers ?? [];
         letter-spacing: 0.02em;
       }
 
-      .tag--green   { background: #22c55e18; color: #4ade80; border: 1px solid #22c55e30; }
+      .tag--green   { background: #22c55e18; color: var(--studio-teal, #76ddc3); border: 1px solid #22c55e30; }
       .tag--orange  { background: #fb923c18; color: #fb923c; border: 1px solid #fb923c30; }
-      .tag--blue    { background: #4f9cf918; color: #4f9cf9; border: 1px solid #4f9cf930; }
+      .tag--blue    { background: #4f9cf918; color: var(--studio-link, #90caff); border: 1px solid #4f9cf930; }
       .tag--purple  { background: #a78bfa18; color: #a78bfa; border: 1px solid #a78bfa30; }
       .tag--red     { background: #f8717118; color: #f87171; border: 1px solid #f8717130; }
-      .tag--slate   { background: #64748b18; color: #94a3b8; border: 1px solid #64748b30; }
+      .tag--slate   { background: #64748b18; color: var(--studio-muted, #adc1d3); border: 1px solid #64748b30; }
 
       /* Legacy aliases for backwards compatibility */
-      .tag--py      { background: #22c55e18; color: #4ade80; border: 1px solid #22c55e30; }
+      .tag--py      { background: #22c55e18; color: var(--studio-teal, #76ddc3); border: 1px solid #22c55e30; }
       .tag--db      { background: #fb923c18; color: #fb923c; border: 1px solid #fb923c30; }
-      .tag--ops     { background: #4f9cf918; color: #4f9cf9; border: 1px solid #4f9cf930; }
+      .tag--ops     { background: #4f9cf918; color: var(--studio-link, #90caff); border: 1px solid #4f9cf930; }
       .tag--fe      { background: #a78bfa18; color: #a78bfa; border: 1px solid #a78bfa30; }
       .tag--sec     { background: #f8717118; color: #f87171; border: 1px solid #f8717130; }
-      .tag--neutral { background: #64748b18; color: #94a3b8; border: 1px solid #64748b30; }
+      .tag--neutral { background: #64748b18; color: var(--studio-muted, #adc1d3); border: 1px solid #64748b30; }
 
       /* ── CARD ACTIONS ── */
       .card-actions {

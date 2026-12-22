@@ -1,0 +1,200 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Install Drydock | Web Cloud Studio">
+  <article>
+    <a href="/project-docs/drydock/USER_INSTALLATION.pdf" download>Download the installation guide (PDF)</a>
+<h1>Installing Drydock</h1>
+<p>Drydock is a Python command-line application. The PyPI package is named
+<code>drydock-sdd</code>; the installed command is <code>drydock</code>.</p>
+<p>Installation adds the command, Rigging rules, Blueprint templates, prompts, and
+QuarterDeck runtime. It does not create or own your workspace, Targets, or generated
+applications.</p>
+<h2>Before you begin</h2>
+<p>1) Install Python 3.11 or later.</p>
+<pre><code class="language-bash">python3 --version
+</code></pre>
+<p>2) Install <code>uv</code> (recommended).</p>
+<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh        # macOS and Linux
+brew install uv                                        # macOS with Homebrew
+winget install --id=astral-sh.uv -e                    # Windows with WinGet
+
+# Windows PowerShell:
+powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+</code></pre>
+<p>3) Install and authenticate the <code>claude</code> or <code>codex</code> CLI, then put it in your <code>PATH</code>.
+Drydock uses your subscription-authenticated CLI. It does not use API keys or bill per
+token.</p>
+<h2>1. Install Drydock</h2>
+<pre><code class="language-bash"># Recommended — isolated tool install:
+uv tool install drydock-sdd
+
+# Alternative with pipx:
+pipx install drydock-sdd
+
+# Or install into the active Python environment:
+python -m pip install drydock-sdd
+</code></pre>
+<p><code>uv tool</code> and <code>pipx</code> install Drydock in a dedicated environment and put the command on
+your <code>PATH</code>. A <code>pip</code> installation uses the active Python environment.</p>
+<p>Review the installation:</p>
+<pre><code class="language-bash">drydock --version
+drydock --help
+</code></pre>
+<p>If <code>drydock</code> is not found, run <code>uv tool update-shell</code> or <code>pipx ensurepath</code>, then open a
+new shell.</p>
+<h2>2. Select Your LLM Provider</h2>
+<pre><code class="language-bash">drydock config set llm_provider claude      # or: codex
+claude --version                            # or: codex --version
+</code></pre>
+<p>The provider command must resolve, be authenticated, and match <code>llm_provider</code>.
+Deterministic commands work without it; LLM-assisted commands do not.</p>
+<h2>3. Configure Your Directories</h2>
+<p>Drydock uses two directories:</p>
+<ul>
+<li><code>drydock_workspace</code> holds Targets, Blueprints, evidence, and logs.</li>
+<li><code>drydock_build_directory</code> holds generated applications.</li>
+</ul>
+<p>Create both directories, configure them, and review the result:</p>
+<pre><code class="language-bash">export PROJECTS=&quot;$HOME/projects&quot;
+mkdir -p &quot;$PROJECTS/drydock&quot;
+
+drydock config set drydock_workspace &quot;$PROJECTS/drydock&quot;
+drydock config set drydock_build_directory &quot;$PROJECTS&quot;
+drydock config show
+</code></pre>
+<pre><code class="language-text">$PROJECTS/
+├── drydock/
+│   ├── targets/        # Created by drydock init
+│   └── logs/           # Created when commands run
+└── &lt;Target&gt;/           # Generated application
+</code></pre>
+<p>Do not create <code>targets/</code> by hand. <code>drydock init &lt;Target&gt;</code> creates the Target workspace.</p>
+<p>Configuration is user-scoped:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Configuration file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux and macOS</td>
+<td><code>$XDG_CONFIG_HOME/drydock/.env</code>, or <code>~/.config/drydock/.env</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\drydock\.env</code></td>
+</tr>
+</tbody>
+</table>
+<p>Environment variables override saved configuration for the current process:</p>
+<table>
+<thead>
+<tr>
+<th>Configuration key</th>
+<th>Environment variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drydock_workspace</code></td>
+<td><code>DRYDOCK_WORKSPACE</code></td>
+</tr>
+<tr>
+<td><code>drydock_build_directory</code></td>
+<td><code>DRYDOCK_BUILD_DIRECTORY</code></td>
+</tr>
+<tr>
+<td><code>drydock_model</code></td>
+<td><code>DRYDOCK_MODEL</code></td>
+</tr>
+<tr>
+<td><code>llm_provider</code></td>
+<td><code>LLM_PROVIDER</code></td>
+</tr>
+<tr>
+<td><code>quarterdeck_port</code></td>
+<td><code>QUARTERDECK_PORT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Per-model token settings and each provider's allowed models and aliases live in
+<code>model_config.jsonl</code> beside <code>.env</code>, created on first use from the copy at the repository root
+(packaged with the wheel). <code>drydock config show</code> lists the allowed models. Token settings are: the bytes-per-token ratio, the CLI's fixed request payload, the stacking
+target (<code>prompt_target_tokens</code>), the warning threshold (<code>prompt_warning_tokens</code>), and an optional
+price-tier limit (<code>prompt_limit_tokens</code>) with the model that runs a prompt crossing 98% of it
+(<code>escalate_model</code>). <code>drydock config calibrate</code> compares these values with measured runs, and
+<code>--apply</code> writes the measured values. <code>DRYDOCK_MODEL_CONFIG</code> names another file.</p>
+<p>Your installation is ready. Continue with the <a href="/project-docs/drydock/QUICK_START.html">Quick Start Guide</a>.</p>
+<h2>Optional: PDF Publishing</h2>
+<p><code>drydock publish --pdf</code> and <code>drydock document --pdf</code> require the <code>pdf</code> extra and local
+Chromium:</p>
+<pre><code class="language-bash">uv tool install &quot;drydock-sdd[pdf]&quot;
+playwright install chromium
+</code></pre>
+<h2>Agent Skills</h2>
+<p>Drydock ships the <code>/ddk-refit</code> skill. Every <code>drydock init &lt;Target&gt;</code> installs or upgrades it in the
+workspace's <code>.claude/skills/</code> (Claude Code) and <code>.agents/skills/</code> (Codex and Gemini).
+<code>/ddk-refit &lt;Target&gt; &lt;change request&gt;</code> accepts a page URL, API route, CLI command, error message,
+or plain description. It resolves the owning Blueprints, creates REFIT tickets, and updates the
+Manifest. Run <code>drydock build &lt;Target&gt;</code> to build them.</p>
+<h2>Upgrade or Remove Drydock</h2>
+<pre><code class="language-bash">uv tool upgrade drydock-sdd
+# or: pipx upgrade drydock-sdd
+# or: python -m pip install --upgrade drydock-sdd
+</code></pre>
+<p>Remove the package with the matching installer. Removal does not delete your
+configuration, workspace, Targets, or generated applications.</p>
+<h2>Install from Source</h2>
+<p>For contributors:</p>
+<pre><code class="language-bash">git clone https://github.com/webcloudstudio/Drydock.git
+cd Drydock
+uv venv
+uv pip install -e &quot;.[dev]&quot;
+drydock --help
+</code></pre>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drydock: command not found</code></td>
+<td>Run <code>uv tool update-shell</code> or <code>pipx ensurepath</code>, then open a new shell.</td>
+</tr>
+<tr>
+<td>LLM command fails immediately</td>
+<td>Verify <code>claude --version</code> or <code>codex --version</code>, authentication, and <code>llm_provider</code>.</td>
+</tr>
+<tr>
+<td><code>workspace not configured</code></td>
+<td>Set <code>drydock_workspace</code>, then run <code>drydock config show</code>.</td>
+</tr>
+<tr>
+<td>Wrong workspace used</td>
+<td>Unset the overriding <code>DRYDOCK_WORKSPACE</code> environment variable.</td>
+</tr>
+<tr>
+<td><code>--pdf</code> fails</td>
+<td>Install the <code>pdf</code> extra, then run <code>playwright install chromium</code>.</td>
+</tr>
+</tbody>
+</table>
+  </article>
+  <style>
+    article {max-width:56rem;margin:2rem auto;padding:clamp(1rem,4vw,2.5rem);background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}
+    h1,h2,h3 {margin:1.5rem 0 .6rem;line-height:1.25}
+    h2 {color:var(--green);font-size:1.25rem}
+    p,pre {margin:.8rem 0}
+    pre {background:var(--studio-code);padding:1rem;overflow:auto;border-radius:8px}
+    ul,ol {padding-left:1.3rem}
+    table {display:block;overflow:auto;border-collapse:collapse}
+    th,td {padding:.5rem;border:1px solid var(--border);text-align:left}
+  </style>
+</Layout>

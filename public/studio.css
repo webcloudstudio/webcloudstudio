@@ -1,0 +1,88 @@
+/* Shared screen palette for Astro and the published documentation snapshots. */
+@media screen {
+  :root {
+    color-scheme: dark;
+    --studio-bg: #0e1722;
+    --studio-panel: #162331;
+    --studio-raised: #1e3041;
+    --studio-line: #364d61;
+    --studio-ink: #e2ebf4;
+    --studio-muted: #adc1d3;
+    --studio-link: #90caff;
+    --studio-teal: #76ddc3;
+    --studio-code: #101b27;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+  }
+  :focus-visible { outline: 2px solid var(--studio-teal); outline-offset: 3px; }
+  ::selection { background: #265972; color: #fff; }
+
+  /* Map both documentation templates without changing their printable styles. */
+  html[data-studio-doc], html[data-studio-doc] body {
+    --paper: var(--studio-bg);
+    --panel: var(--studio-panel);
+    --navy: var(--studio-code);
+    --ink: var(--studio-ink);
+    --muted: var(--studio-muted);
+    --green: var(--studio-teal);
+    --line: var(--studio-line);
+    --code: var(--studio-raised);
+    --pre-bg: var(--studio-code);
+    --pre-ink: var(--studio-ink);
+    --c-topbar-bg: var(--navy);
+    --c-side-bg: var(--panel);
+    --c-side-border: var(--line);
+    --c-side-section: var(--muted);
+    --c-side-link: var(--ink);
+    --c-accent: var(--green);
+    --c-accent-text: var(--paper);
+    --c-bg: var(--paper);
+    --c-text: var(--ink);
+    --c-h1: var(--ink);
+    --c-h2: var(--green);
+    --c-h3: var(--studio-link);
+    --c-h1-border: var(--line);
+    --c-h2-border: var(--line);
+    --c-th-bg: var(--code);
+    --c-th-text: var(--ink);
+    --c-td-border: var(--line);
+    --c-tr-alt: var(--panel);
+    --c-tr-hover: var(--code);
+    --c-code-bg: var(--code);
+    --c-code-text: var(--ink);
+    --c-pre-bg: var(--pre-bg);
+    --c-pre-text: var(--ink);
+    --c-foot-text: var(--muted);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  [data-studio-doc] td { background: var(--paper); }
+  [data-studio-doc] tr:nth-child(even) td { background: var(--panel); }
+  [data-studio-doc] tr:hover td { background: var(--code); }
+  [data-studio-doc] .cover-logo img, [data-studio-doc] .flat-brand img { filter: brightness(1.65); }
+  [data-studio-doc] a, [data-studio-doc] .md a:any-link { color: var(--studio-link); }
+  [data-studio-doc] .idea-title, [data-studio-doc] .sail-lead p, [data-studio-doc] .flat-card strong {color: var(--ink)}
+  [data-studio-doc] .diagram { background: var(--pre-bg); }
+  [data-studio-doc] .cover, [data-studio-doc] #content, [data-studio-doc] .diagram { border-radius: 10px; }
+  [data-studio-doc] main { min-width: 0; width: 100%; overflow-wrap: anywhere; }
+  [data-studio-doc] #content img { max-width: 100%; height: auto; }
+  [data-studio-doc] .flat-sidebar { border-width: 2px; }
+  [data-studio-doc] .flat-toc a.active { color: var(--green); }
+  [data-studio-doc] .meta { flex-wrap: wrap; }
+  @media (max-width: 780px) {
+    [data-studio-doc] .layout, [data-studio-doc] body.gem-page { flex-direction: column; }
+    [data-studio-doc] .layout .sidebar, [data-studio-doc] .gem-sidebar-panel {
+      position: static; width: 100%; max-height: 30vh; overflow: auto;
+    }
+    [data-studio-doc] .layout main, [data-studio-doc] .gem-page main { padding: 16px; }
+    [data-studio-doc] .gem-header { flex-wrap: wrap; height: auto; padding: 8px 10px; }
+    [data-studio-doc] .gem-header-left { flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+    [data-studio-doc] .sidebar > * { flex-shrink: 0; }
+    [data-studio-doc] .sidebar-header h1 { overflow-wrap: anywhere; min-width: 0; }
+    [data-studio-doc] .gem-header-logo { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+    [data-studio-doc] table { display: block; max-width: 100%; overflow-x: auto; }
+    [data-studio-doc] .cover-grid { flex-direction: column; align-items: start; }
+    [data-studio-doc] .cover-logo { max-width: min(180px,100%); }
+    [data-studio-doc] .flat-sidebar { max-height: 34vh; overflow: auto; }
+  }
+}

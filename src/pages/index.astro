@@ -9,16 +9,16 @@ const images = [
 ];
 const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['quarterdeck','QuarterDeck']];
 ---
-<Layout title="Drydock 1.0 — Software from Scratch using Haiku/Luna | Web Cloud Studio" description="Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
+<Layout title="Drydock 1.0 — Software from Scratch Using Haiku/Luna | Web Cloud Studio" description="Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
   <div class="launch">
 <div class="intro">
   <div class="copy">
-    <h1>Drydock 1.0 — Software from Scratch using Haiku/Luna</h1>
+    <h1>Drydock 1.0 — Software from Scratch Using Haiku/Luna</h1>
     <div class="actions">
       <a href="/project-docs/drydock/QUICK_START.html">Build your first app</a>
       <a href="/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4">▶ Demo · 14:52</a>
     </div>
-    <p>Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna. Start with rough notes, screenshots, written specifications, or a GitHub Spec Kit project. Drydock identifies requirement gaps via questionaires, organizes into agile features and stories, and directs a context optimized step by step build.  Drydock’s test-driven approach guarantees step quality.  A self correcting algorithm diagnoses and repairs build issues.  The QuarterDeck web interface supports LLM questionaires, direct build control, Markdown templates, common standards, and build review.  As your application evolves, Refit turns raw notes, updated specifications, and tickets into conformed change tickets for the normal build process.  MIT License.</p>
+    <p>Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna. <strong>Import</strong> notes, screenshots, specifications, or GitHub Spec Kit projects. <strong>Analyze</strong> uses questionnaires to identify gaps in your requirements and organizes the work into Agile features and stories. <strong>Plan</strong> maps dependencies between build steps in a graph database. It generates story descriptions and acceptance criteria independently. <strong>Build</strong> uses a test-first, self-correcting process to guarantee step quality. <strong>Diagnose</strong> identifies the root cause of build failures and repairs defective acceptance criteria. <strong>QuarterDeck</strong> provides a simple web interface for controlling and reviewing the build. <strong>Refit</strong> converts notes, revised specifications, and tickets into conformed change tickets for incremental builds. Drydock is available under the MIT License.</p>
   </div>
   <div class="visual">
     <div class="explorer">
@@ -109,7 +109,7 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
 
     <div class="resources">
       <a href="https://github.com/webcloudstudio/Drydock">GitHub</a>
-      <a href="/project-docs/drydock/USER_INSTALLATION.pdf">Installation</a>
+      <a href="/installation/">Installation</a>
       <a href="/project-docs/drydock/index.html">Documentation</a>
       <a href="#workflow">Bash workflow</a>
     </div>
@@ -148,7 +148,7 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
         <div><strong>Override one command</strong><code>drydock build MyApp --model sonnet</code><span>The command flag takes priority. Drydock selects the provider for a recognized model.</span></div>
       </div>
       <p>We expect all builds to work with Haiku and Luna. The default configuration routes large Haiku requests to Sonnet. We expect other small models to perform similarly.</p>
-      <p><a href="/project-docs/drydock/USER_INSTALLATION.pdf">Installation guide</a> · <a href="/project-docs/drydock/QUICK_START.html">ReadingList Quick Start</a></p>
+      <p><a href="/installation/">Installation guide</a> · <a href="/project-docs/drydock/QUICK_START.html">ReadingList Quick Start</a></p>
     </div>
   </details>
   <details name="drydock" id="plan">
@@ -198,35 +198,38 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
 </div>
   </div>
   <style>
-    .launch {max-width:1280px;margin:auto;padding:clamp(12px,2vw,28px);color:#ced8e6}
-    .intro,details {border:1px solid #29374c;border-radius:13px;background:#0e101d}
+    .launch {max-width:1280px;margin:auto;padding:clamp(12px,2vw,28px);color:var(--text)}
+    .intro,details {border:1px solid var(--border);border-radius:13px;background:var(--surface)}
     .intro {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px);align-items:center}
-    .intro {padding:clamp(16px,1.75vw,26px);border-color:#245e54;background:linear-gradient(115deg,#0e1c25,#0d0e1a 65%)}
+    .intro {padding:clamp(16px,1.75vw,26px);border-color:#245e54;background:linear-gradient(115deg,#152d36,var(--surface) 65%)}
     .launch h1 {font-size:clamp(1.7rem,2.35vw,2.1rem);letter-spacing:-.035em;line-height:1.14;color:var(--text);margin:0}
     .actions,.resources {display:flex;flex-wrap:wrap;gap:10px}
     .actions {margin:20px 0}
     .resources {justify-content:center;margin-top:12px;gap:6px}
     .actions a,.resources a {display:grid;place-items:center;min-height:44px;border-radius:7px;border:1px solid #486783;font-weight:600;color:#aed5ff;padding:7px 15px;font-size:.91rem}
     .resources a {padding:5px 9px;font-size:.84rem}
-    .actions a:first-child {background:#66e2bf;color:#06221f;border-color:transparent}
-    .actions a:hover,.resources a:hover,.kits a:hover {border-color:#66e2bf;text-decoration:none;filter:brightness(1.14)}
+    .actions a:first-child {background:var(--green);color:#06221f;border-color:transparent}
+    .actions a:hover,.resources a:hover,.kits a:hover {border-color:var(--green);text-decoration:none;background-color:#214251}
     .visual {min-width:0;width:100%}
-    .explorer {border:1px solid #31505d;background:#0a111c;border-radius:10px;scroll-margin-top:85px}
-    [role=tablist] {display:flex;background:#132332;border-radius:10px 10px 0 0}
+    .explorer {border:1px solid #31505d;background:var(--studio-code);border-radius:10px;scroll-margin-top:85px}
+    [role=tablist] {display:flex;background:var(--surface2);border-radius:10px 10px 0 0}
     [role=tab] {flex:auto;font-size:.91rem;font-weight:600;text-align:center;padding:12px 5px;border-bottom:3px solid transparent;color:#add0df;scroll-margin-top:88px}
-    [role=tab][aria-selected=true] {border-color:#66e2bf;color:#78eccb;background:#1b373a}
-    [role=tabpanel] {padding:16px 20px;max-height:26rem;overflow:auto;scrollbar-color:#406475 #0a111c}
+    [role=tab][aria-selected=true] {border-color:var(--green);color:#78eccb;background:#1b373a}
+    [role=tabpanel] {padding:16px 20px;max-height:26rem;overflow:auto;scrollbar-color:#406475 var(--studio-code)}
     @media(min-width:951px) {
       [role=tabpanel] {height:25rem}
     }
+    .actions a:first-child:hover {background:#93e6d1}
     .copy p {white-space:pre-wrap}
+    .copy strong {color:var(--green)}
+    details[open] summary {background:#1c3341;border-radius:12px 12px 0 0;margin-bottom:8px}
     .screen {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;height:100%;text-align:center;font-size:.88rem}
     .launch .screen img {height:100%;object-fit:contain;min-height:0}
     [role=tabpanel]:not(#panel-features) {height:clamp(230px,50vw,25rem);overflow:hidden}
     #panel-features {height:auto;max-height:none}
     .explorer ul {list-style:none;display:grid;gap:8px}
     .explorer li {display:flex;gap:10px;font-size:.93rem;line-height:1.45}
-    .explorer li::before {content:'✓';color:#66e2bf}
+    .explorer li::before {content:'✓';color:var(--green)}
     .tools {display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:12px}
     .tools button {border:1px solid #406475;border-radius:6px;padding:8px;background:#163344;color:#89eace;cursor:pointer}
     pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#ebf2fc;font-size:.92rem}
@@ -236,7 +239,7 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
     .step {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:18px;border-top:1px solid #283c50;padding:14px 0}
     .step :global(pre) {min-width:0;white-space:pre-wrap!important;overflow-wrap:anywhere;padding:14px;border-radius:8px;font:.88rem/1.65 monospace}
     .step :global(code) {font-size:inherit}
-    .options div {background:#08141e;border-radius:8px;padding:14px}
+    .options div {background:var(--studio-code);border-radius:8px;padding:14px}
     .step b {display:block;font:600 .88rem monospace;margin-bottom:6px}
     .options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:12px;margin:18px 0}
     .options div {display:grid;align-content:start;gap:10px}
@@ -256,13 +259,13 @@ const tabs = [['features','Features'],['cli','CLI'],['commands','Full CLI'],['qu
     details {min-width:0;scroll-margin-top:85px}
     summary {display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:1.05rem;font-weight:600;color:#eff5ff;padding:14px 22px}
     summary::-webkit-details-marker {display:none}
-    summary::after {content:'+';font-size:1.5rem;color:#66e2bf;margin-left:auto;line-height:1}
+    summary::after {content:'+';font-size:1.5rem;color:var(--green);margin-left:auto;line-height:1}
     summary small {display:inline-block;margin-left:8px;color:#89eace;font-weight:500}
     details[open] summary::after {content:'−'}
     details[open],details:hover {border-color:#448775}
     .inside {padding:8px 22px 22px;overflow-wrap:anywhere}
     .kits {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .kits a {display:block;border:1px solid #357564;padding:9px 12px;border-radius:9px;background:#102329;color:#77e9c9}
+    .kits a {display:block;border:1px solid #357564;padding:9px 12px;border-radius:9px;background:#163039;color:#77e9c9}
     .kits span {display:block;color:#d0d9e7;font-size:.9rem;margin-top:5px}
     .launch :focus-visible {outline:3px solid #ffc767;outline-offset:2px}
     @media(max-width:950px) {

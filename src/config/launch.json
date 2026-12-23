@@ -1,4 +1,5 @@
 {
+  "rigging": "Rigging defines the rules Drydock follows when building your application. In QuarterDeck, select the rules for each technology in your stack. Use the supplied files or add your organization’s own coding standards, branding and best practices.",
   "sections": {
     "workflow": "Annotated Bash Workflow",
     "setup": "Installation and Model Selection",
@@ -47,7 +48,7 @@
     },
     {
       "title": "Graph database for story dependencies and build order",
-      "text": "The Manifest records which stories depend on one another. A page that displays reading history may need a storage interface first. The graph establishes build order and helps identify which stories a later change affects."
+      "text": "The Manifest records which stories depend on one another. Drydock uses those dependencies to group stories into an optimized sequence of Build Steps."
     },
     {
       "title": "Automated repair of plans, acceptance criteria and builds",
@@ -67,7 +68,7 @@
     },
     {
       "title": "Refit change tickets and selective rebuilds",
-      "text": "When a requirement changes, Refit identifies the affected Blueprint and prepares the work for a normal build. The Refit section below follows a request to add book loans from a freeform note through a verified change ticket."
+      "text": "When requirements change, Refit converts unformatted notes, existing change tickets and revisions to the original specifications into conformed change tickets. Refit detects conflicting changes. Drydock schedules verified tickets through the normal build process."
     },
     {
       "title": "Resumable builds with a complete audit trail",

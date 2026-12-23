@@ -134,20 +134,59 @@ drydock import ReadingList ./reading-list.md</pre>
     </div>
   </Panel>}
   {(!section || section === "refit") && <Panel name={section ? undefined : "drydock"} id="refit">
-    <Heading><span>{sections.refit} <small>From a change request to a conformed ticket</small></span></Heading>
+    <Heading><span>{sections.refit} <small>From a change request to a tested application</small></span></Heading>
     <div class="inside">
-      <p>Suppose ReadingList already tracks a book’s reading status. The next requirement is “Record who borrowed a book and when it was returned.” Refit maps the change to the existing design before the next build.</p>
-      <ol class="flow" aria-label="Change ticket creation">
-        <li><b>01 · Request</b><strong>Describe the change</strong>Save the lending requirement in <code>blueprint/changes/loan.md</code> under the ReadingList target.</li>
-        <li><b>02 · Refit</b><strong>Prepare the ticket</strong>Refit identifies the owning Blueprint and turns the request into a change ticket.</li>
-        <li><b>03 · Verify</b><strong>Check readiness</strong>Refit verifies the acceptance criteria before adding the work to the Manifest.</li>
-        <li><b>04 · Build</b><strong>Update the app</strong>Build applies the change to ReadingList.</li>
-        <li><b>05 · Check</b><strong>Test the result</strong>Verify that returning a book preserves its reading status.</li>
-      </ol>
+      <p>Refit detects changes to linked GitHub Spec Kit inputs and Blueprints. You can also submit raw text or a change ticket. Refit turns each request into a conformed change ticket for the affected Blueprint. Direct Blueprint edits become revisions.</p>
+      <figure class="refit-diagram" aria-label="Refit workflow">
+        {['wide', 'narrow'].map((layout) => {
+          const wide = layout === 'wide';
+          const arrow = 'refit-arrow-' + layout;
+          const nodes = [
+            ['Input changes', 'input', 100, 35, 100, 32, 182],
+            ['Blueprint changes', 'input', 100, 101, 300, 32, 182],
+            ['Raw text', 'input', 100, 207, 100, 110, 182],
+            ['Change tickets', 'input', 100, 273, 300, 110, 182],
+            ['Refit', 'command', 322, 154, 200, 185, 136],
+            ['Blueprint revision', 'file', 546, 68, 100, 268, 202],
+            ['Conformed change|ticket', 'file', 546, 240, 300, 268, 202],
+            ['Add and verify AC', 'command', 778, 154, 200, 354, 172],
+            ['MANIFEST.md', 'file', 993, 154, 200, 438, 182],
+            ['Build', 'command', 993, 273, 200, 522, 136],
+            ['All Project AC Pass', 'result', 778, 273, 200, 606, 202],
+          ] as const;
+          const edges = wide ? [
+            'M191 35 H211 V101 H191', 'M191 207 H211 V273 H191',
+            'M211 68 L254 128', 'M211 240 L254 180',
+            'M390 140 L445 68', 'M390 168 L445 240',
+            'M647 68 L692 138', 'M647 240 L692 170',
+            'M864 154 H902', 'M993 180 V247', 'M925 273 H879',
+          ] : [
+            'M100 58 V71 H300 V58', 'M100 136 V149 H300 V136',
+            'M200 71 V159',
+            'M165 211 L100 240', 'M235 211 L300 240',
+            'M100 296 L165 328', 'M300 296 L235 328',
+            'M200 380 V412', 'M200 464 V496', 'M200 548 V580',
+          ];
+          return <svg class={layout} viewBox={wide ? '0 0 1100 310' : '0 0 400 644'} role="img" aria-labelledby={arrow+'-title'}>
+            <title id={arrow+'-title'}>Refit detects changes and prepares tickets or revisions. Refit verifies new acceptance criteria and schedules the build in the Manifest. All Project AC Pass.</title>
+            <defs><marker id={arrow} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#adc1d3"/></marker></defs>
+            {edges.map((d, i) => <path d={d} fill="none" stroke="#adc1d3" stroke-width="2.4" marker-end={i < 2 ? undefined : 'url(#'+arrow+')'}/>)}
+            {nodes.map(([label, kind, x, y, mx, my, desktopWidth]) => {
+              const width = wide ? desktopWidth : Math.min(desktopWidth, 182);
+              const lines = label.split('|');
+              return <g class={kind} transform={'translate('+(wide ? x : mx)+' '+(wide ? y : my)+')'}>
+                <rect x={-width/2} y="-26" width={width} height="52" rx={kind === 'command' ? 5 : 26}/>
+                {lines.map((line,i) => <text y={6+20*i-10*(lines.length-1)} text-anchor="middle">{line}</text>)}
+              </g>;
+            })}
+          </svg>;
+        })}
+        <figcaption>Refit adds and verifies acceptance criteria (AC) for the change, then schedules the affected work in MANIFEST.md. Build implements the change. Both the new AC and the existing project AC must pass.</figcaption>
+      </figure>
+      <p>For example, ReadingList is the book-tracking application in the <a href="/project-docs/drydock/QUICK_START.html">Quick Start Guide</a>. Substitute your project name below.</p>
       <pre>drydock refit ReadingList
 drydock build ReadingList
-drydock status ReadingList --check
-drydock score release ReadingList</pre>
+drydock score ac ReadingList</pre>
     </div>
   </Panel>}
   {(!section || section === "commands") && <Panel name={section ? undefined : "drydock"} id="commands">
@@ -233,17 +272,24 @@ drydock score release ReadingList</pre>
     #panel-stack:not([hidden]) {display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;height:auto;min-height:25rem;max-height:none}
     #panel-stack .screen {height:clamp(200px,32vw,15rem)}
     #panel-features {height:auto;max-height:none}
-    .flow {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;list-style:none;margin:22px 0}
-    .flow li {position:relative;background:var(--studio-code);border:1px solid var(--border);border-radius:9px;padding:14px;font-size:.9rem}
-    .flow b {color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
-    .flow strong {display:block;font-size:1rem;margin:6px 0}
-    .flow li:nth-child(3) {background:#163d3c;border-color:var(--green)}
-    .flow li+li::before {content:'→';position:absolute;left:-21px;top:42%;color:var(--green);font-size:18px}
+    .refit-diagram {margin:20px 0}
+    .refit-diagram svg {width:100%;display:block;margin:auto}
+    .refit-diagram .narrow {display:none;max-width:460px}
+    .refit-diagram rect {stroke-width:2}
+    .refit-diagram text {fill:white;font:700 17px system-ui,sans-serif}
+    .refit-diagram .input text,.refit-diagram .command text,.refit-diagram .file text {font-size:16px}
+    .refit-diagram .input rect {fill:#0a5c38;stroke:#2cb67d}
+    .refit-diagram .command rect {fill:#1e40af;stroke:#3b5fc0}
+    .refit-diagram .file rect {fill:#d4a017;stroke:#f4c85d}
+    .refit-diagram .file text {fill:#111}
+    .refit-diagram .result rect {fill:#6d28d9;stroke:#a78bfa}
+    .refit-diagram figcaption {margin-top:14px}
     #refit pre {background:var(--studio-code);padding:14px;margin:14px 0;border-radius:8px;color:var(--accent)}
     .reference img {max-width:990px;margin:0 auto 14px}
     @media(max-width:950px) {
-      .flow {grid-template-columns:1fr}
-      .flow li+li::before {content:'↓';left:50%;top:-26px}
+      .refit-diagram .wide {display:none}
+      .refit-diagram .narrow {display:block}
+      .refit-diagram svg text {font-size:15px}
     }
     .explorer button {cursor:pointer;font:inherit;color:inherit;text-align:left;background:none;border:none}
     .explorer button:hover {color:var(--green)}

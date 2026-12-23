@@ -5,11 +5,37 @@ import {rigging, features, workflow, sections} from '../config/launch.json';
 const {section} = Astro.props as {section?: keyof typeof sections};
 const Panel = section ? 'article' : 'details';
 const Heading = section ? 'h1' : 'summary';
+// GA results supplied by the maintainer, independent of the archived run index.
+const gaResults = [
+  ['Core projects', [
+    ['CommonMark', 'Pass', 'Pass'],
+    ['CsvStat', 'Pass', 'Pass'],
+    ['DrydockStats', 'Pass', 'Pass'],
+    ['DupFind', 'Pass', 'Pass'],
+    ['FxRates', 'Pass', 'Pass'],
+    ['LayersTesting', 'Pass', 'Pass'],
+    ['Quakes', 'Pass', 'Pass'],
+    ['ReadingList', 'Pass', 'Pass'],
+    ['Toml', 'Pass', 'Pass'],
+    ['jq', 'Pass', 'Pass'],
+  ]],
+  ['GitHub Spec Kit', [
+    ['CsvStat', 'Pass', 'Pass'],
+    ['DupFind', 'Pass', 'Pass'],
+    ['FxRates', 'Pass', 'Pass'],
+    ['ReadingList', 'Pass', 'Pass'],
+    ['WordCount', 'Pass', 'Pass'],
+  ]],
+  ['Refit', [
+    ['FxRates_RefitSuite', 'Pass', 'Pass'],
+    ['FxRates_RefitTest', 'Pass', 'Pass'],
+  ]],
+] as const;
 const images = [
   ['quarterdeck', 'QuickStart_Analysis_Screen.png', 'QuarterDeck analysis'],
   ['stack', 'Quickstart_TechStack.png', 'Rigging · Technology standards']
 ];
-const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Rigging']];
+const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server'],['stack','Rigging']];
 ---
 <Layout title={section ? sections[section]+' | Drydock' : 'Drydock 1.0 — Software from Scratch Using Haiku/Luna | Web Cloud Studio'} description="Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
   <div class:list={['launch',{standalone:section}]}>
@@ -23,6 +49,13 @@ const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Ri
       <a href="/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4">▶ Demo · 14:52</a>
     </div>
     <p>Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna. <strong>Import</strong> notes, screenshots, specifications, or GitHub Spec Kit projects. <strong>Analyze</strong> uses questionnaires to identify gaps in your requirements and organizes the work into Agile features and stories. <strong>Plan</strong> maps dependencies between build steps in a graph database. It generates story descriptions and acceptance criteria independently. <strong>Build</strong> uses a test-first, self-correcting process to guarantee step quality. <strong>Diagnose</strong> identifies the root cause of build failures and repairs defective acceptance criteria. <strong>QuarterDeck</strong> provides a simple web interface for controlling and reviewing the build. <strong>Refit</strong> converts notes, revised specifications, and tickets into conformed change tickets for incremental builds. Drydock is available under the MIT License.</p>
+    <nav class="docs" aria-label="Drydock documentation">
+      <a href="/installation/">Installation guide</a>
+      <a href="/project-docs/drydock/QUICK_START.html">Quick Start</a>
+      <a href="/project-docs/drydock/index_sections/introduction.html">Drydock Specification</a>
+      <a href="/project-docs/drydock/Drydock_Specification.pdf">Specification PDF</a>
+      <a href="https://github.com/webcloudstudio/Drydock">GitHub</a>
+    </nav>
   </div>
   <div class="visual">
     <div class="explorer">
@@ -51,11 +84,6 @@ const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Ri
   ))}
 </div>
 
-    <div class="resources" role="group" aria-label="Open a section in a new window">
-      {Object.entries(sections).map(([id,label]) => (
-        <a href={'/drydock/'+id+'/'} target="_blank" rel="noopener" title={label+' (opens in a new window)'}>{label}<span aria-hidden="true">↗</span></a>
-      ))}
-    </div>
   </div>
 </div>}
 <div class="panels">
@@ -63,7 +91,7 @@ const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Ri
     <Heading><span>{sections.workflow} <small>View the complete script</small></span></Heading>
     <div class="inside script">
   <div class="tools">
-    <code>bash workflow.sh ./specs MyApp</code>
+    <span>The following is the step-by-step CLI workflow for Drydock. <span class="wide-note">The right side explains what the steps do.</span><span class="narrow-note">Each explanation appears above its commands.</span></span>
     <a href="/workflow.sh" download>Download script</a>
     <button type="button" id="copy-script" aria-live="polite">Copy script</button>
   </div>
@@ -84,14 +112,25 @@ const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Ri
   {(!section || section === "setup") && <Panel name={section ? undefined : "drydock"} id="setup">
     <Heading><span>{sections.setup}</span></Heading>
     <div class="inside">
-      <p>Install with <code>uv tool install drydock-sdd</code> and sign in to your coding CLI. Run <code>drydock config show</code> to check your settings and available models.</p>
       <div class="options">
-        <div><strong>Save a default</strong><code>drydock config set drydock_model haiku</code><span>Use Haiku for future commands. Substitute <code>luna</code> or <code>sonnet</code> to change the default.</span></div>
-        <div><strong>Use a shell setting</strong><code>export DRYDOCK_MODEL=luna</code><span>Override the saved default for this shell. Use <code>unset DRYDOCK_MODEL</code> to return to it.</span></div>
-        <div><strong>Override one command</strong><code>drydock build MyApp --model sonnet</code><span>The command flag takes priority. Drydock selects the provider for a recognized model.</span></div>
+        <div>
+          <strong>Installation</strong>
+          <pre>uv tool install drydock-sdd
+drydock --version</pre>
+          <a href="/installation/">Installation guide</a>
+        </div>
+        <div>
+          <strong>Model Selection</strong>
+          <pre>drydock config show
+drydock config set drydock_model haiku</pre>
+        </div>
+        <div>
+          <strong>Quick Start</strong>
+          <pre>drydock init ReadingList
+drydock import ReadingList ./reading-list.md</pre>
+          <a href="/project-docs/drydock/QUICK_START.html">Quick Start Guide</a>
+        </div>
       </div>
-      <p>We expect all builds to work with Haiku and Luna. The default configuration routes large Haiku requests to Sonnet. We expect other small models to perform similarly.</p>
-      <p><a href="https://github.com/webcloudstudio/Drydock">GitHub repository</a> · <a href="/installation/">Installation guide</a> · <a href="/project-docs/drydock/QUICK_START.html">ReadingList Quick Start</a></p>
     </div>
   </Panel>}
   {(!section || section === "refit") && <Panel name={section ? undefined : "drydock"} id="refit">
@@ -99,35 +138,48 @@ const tabs = [['features','Features'],['quarterdeck','QuarterDeck'],['stack','Ri
     <div class="inside">
       <p>Suppose ReadingList already tracks a book’s reading status. The next requirement is “Record who borrowed a book and when it was returned.” Refit maps the change to the existing design before the next build.</p>
       <ol class="flow" aria-label="Change ticket creation">
-        <li><b>01 · Request</b><strong>Raw change</strong>Save the lending requirement in loan.md.</li>
-        <li><b>02 · Route</b><strong>Owning Blueprint</strong>Identify the Core responsible for the book record.</li>
-        <li><b>03 · Conform</b><strong>Change ticket</strong>Specify the new behavior and checks for loans, returns and reading status.</li>
-        <li><b>04 · Verify</b><strong>Ready to build</strong>Verified acceptance criteria allow the ticket to become a Manifest story.</li>
-        <li><b>05 · Build</b><strong>Updated app</strong>Build the affected work and check that a return preserves reading status.</li>
+        <li><b>01 · Request</b><strong>Describe the change</strong>Save the lending requirement in <code>blueprint/changes/loan.md</code> under the ReadingList target.</li>
+        <li><b>02 · Refit</b><strong>Prepare the ticket</strong>Refit identifies the owning Blueprint and turns the request into a change ticket.</li>
+        <li><b>03 · Verify</b><strong>Check readiness</strong>Refit verifies the acceptance criteria before adding the work to the Manifest.</li>
+        <li><b>04 · Build</b><strong>Update the app</strong>Build applies the change to ReadingList.</li>
+        <li><b>05 · Check</b><strong>Test the result</strong>Verify that returning a book preserves its reading status.</li>
       </ol>
-      <p>For an existing Core, check ownership first. This example assumes the matching Blueprint is named Books.</p>
-      <pre>drydock refit route ReadingList "Track book loans and returns"
-drydock refit add ReadingList Books loan.md</pre>
-      <p>A ticket that still needs clarification stays <code>PROPOSED</code>. Resolve the outstanding questions and run <code>drydock refit ReadingList</code> to reconcile the changes. Once the ticket is <code>READY_TO_BUILD</code>, run the normal build.</p>
-      <pre>drydock build ReadingList
+      <pre>drydock refit ReadingList
+drydock build ReadingList
 drydock status ReadingList --check
 drydock score release ReadingList</pre>
     </div>
   </Panel>}
   {(!section || section === "commands") && <Panel name={section ? undefined : "drydock"} id="commands">
-    <Heading><span>{sections.commands} <small>Command overview and full reference</small></span></Heading>
+    <Heading><span>{sections.commands}</span></Heading>
     <div class="inside reference">
-      <p><a href="/project-docs/drydock/index.html">Drydock documentation</a></p>
       <a href="/project-docs/drydock/drydock_process.svg"><img loading="lazy" src="/project-docs/drydock/drydock_process.svg" alt="Drydock command overview" /></a>
+    </div>
+  </Panel>}
+  {(!section || section === "fullcommands") && <Panel name={section ? undefined : "drydock"} id="fullcommands">
+    <Heading><span>{sections.fullcommands}</span></Heading>
+    <div class="inside reference">
       <a href="/project-docs/drydock/drydock_process_long.svg"><img loading="lazy" src="/project-docs/drydock/drydock_process_long.svg" alt="Full Drydock command reference" /></a>
     </div>
   </Panel>}
   {(!section || section === "testing") && <Panel name={section ? undefined : "drydock"} id="testing">
-    <Heading><span>{sections.testing} <small>10 projects · 3 models · Deterministic outcomes</small></span></Heading>
+    <Heading><span>{sections.testing}</span></Heading>
     <div class="inside">
-      <p>Haiku, Luna and Sonnet are the three models in our standard setup. Fixed inputs define expected outcomes. The chart shows historical passes for Drydock 0.2.0–0.9.0 across ten core projects, five Spec Kit variants and two Refit kits. The <a href="/testing/evidence.csv" download>run index (CSV)</a> records the actual models and overrides.</p>
+      <p>Each <code>drydock uat</code> project has known inputs and expected outputs. Drydock checks the actual outputs against those expectations.</p>
+      <p>Haiku and Luna are tested. Gemini is spot-tested.</p>
       <div class="results">
-        <a href="/testing/uat.svg"><img loading="lazy" src="/testing/uat.svg" alt="Open the historical coverage chart at full size. Recorded core, Spec Kit and Refit passes for Codex 10, 3, 2 and Claude 9, 2, 1." /></a>
+        <table class="ga">
+          <caption>Results reported by the release team. Some run records are incomplete.</caption>
+          <thead><tr><th scope="col">Project</th><th scope="col">Haiku</th><th scope="col">Luna</th></tr></thead>
+          {gaResults.map(([group, rows]) => (
+            <tbody>
+              <tr><th scope="rowgroup" colspan="3">{group}</th></tr>
+              {rows.map(([project, haiku, luna]) => (
+                <tr><th scope="row">{project}</th><td>{haiku}</td><td>{luna}</td></tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
       <div class="kits">
         <a href="https://webcloudstudio.github.io/drydock-example-readinglist/"><strong>Reading List</strong><span>Track books and reading status.</span></a>
         <a href="https://webcloudstudio.github.io/drydock-example-commonmark/"><strong>CommonMark</strong><span>Convert Markdown to HTML against reference cases.</span></a>
@@ -153,15 +205,12 @@ drydock score release ReadingList</pre>
     .intro {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px);align-items:center}
     .intro {padding:clamp(16px,1.75vw,26px);border-color:#245e54;background:linear-gradient(115deg,#152d36,var(--surface) 65%)}
     .launch h1 {font-size:clamp(1.7rem,2.35vw,2.1rem);letter-spacing:-.035em;line-height:1.14;color:var(--text);margin:0}
-    .actions,.resources {display:flex;flex-wrap:wrap;gap:10px}
+    .actions {display:flex;flex-wrap:wrap;gap:10px}
     .actions {margin:20px 0}
-    .resources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;gap:7px}
-    .actions a,.resources a {display:grid;place-items:center;min-height:44px;border-radius:7px;border:1px solid #486783;font-weight:600;color:#aed5ff;padding:7px 15px;font-size:.91rem}
-    .resources a {display:flex;justify-content:space-between;gap:6px;padding:7px 12px;font-size:.86rem;background:#162b39;text-wrap:balance}
-    .resources a:last-child {grid-column:1/-1}
-    .resources span {color:var(--green)}
+    .actions a {display:grid;place-items:center;min-height:44px;border-radius:7px;border:1px solid #486783;font-weight:600;color:#aed5ff;padding:7px 15px;font-size:.91rem}
+    .docs {height:auto;padding:0;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.93rem}
     .actions a:first-child {background:var(--green);color:#06221f;border-color:transparent}
-    .actions a:hover,.resources a:hover,.kits a:hover {border-color:var(--green);text-decoration:none;background-color:#214251}
+    .actions a:hover,.kits a:hover {border-color:var(--green);text-decoration:none;background-color:#214251}
     .visual {min-width:0;width:100%}
     .explorer {border:1px solid #31505d;background:var(--studio-code);border-radius:10px;scroll-margin-top:85px}
     [role=tablist] {display:flex;background:var(--surface2);border-radius:10px 10px 0 0}
@@ -175,7 +224,7 @@ drydock score release ReadingList</pre>
     .launch .copy p {white-space:normal;max-width:none;text-wrap:pretty;overflow-wrap:anywhere;text-align:justify;hyphens:manual}
     .standalone h1 {font-size:1.4rem;padding:20px;background:#1c3341;border-radius:12px 12px 0 0;margin-bottom:12px}
     .standalone h1 small {display:block;font-size:.95rem;font-weight:500;color:var(--green);margin-top:7px;letter-spacing:normal}
-    @media(max-width:480px) {.resources {grid-template-columns:1fr}.launch .copy p {text-align:left}}
+    @media(max-width:480px) {.launch .copy p {text-align:left}}
     .copy strong {color:var(--green)}
     details[open] summary {background:#1c3341;border-radius:12px 12px 0 0;margin-bottom:8px}
     .screen {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;height:100%;text-align:center;font-size:.88rem}
@@ -209,7 +258,8 @@ drydock score release ReadingList</pre>
     .tools button {border:1px solid #406475;border-radius:6px;padding:8px;background:#163344;color:#89eace;cursor:pointer}
     pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#ebf2fc;font-size:.92rem}
     .step b,time {color:#77dfc1}
-    .tools code {margin-right:auto}
+    .tools > span {flex:1 1 24rem}
+    .narrow-note {display:none}
     .launch .inside p {max-width:none}
     .step {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:18px;border-top:1px solid #283c50;padding:14px 0}
     .step :global(pre) {min-width:0;white-space:pre-wrap!important;overflow-wrap:anywhere;padding:14px;border-radius:8px;font:.88rem/1.65 monospace}
@@ -218,14 +268,22 @@ drydock score release ReadingList</pre>
     .step b {display:block;font:600 .88rem monospace;margin-bottom:6px}
     .options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:12px;margin:18px 0}
     .options div {display:grid;align-content:start;gap:10px}
-    .options div>code {color:#89eace}
+    .options pre {margin:0;color:#89eace}
+    .ga {width:100%;border-collapse:collapse;background:var(--studio-code);font-size:.88rem}
+    .ga caption {caption-side:bottom;text-align:left;padding-top:10px;color:#bdcddd}
+    .ga th,.ga td {padding:5px 8px;border-bottom:1px solid #283c50;text-align:left}
+    .ga th[scope=row] {font-weight:400}
+    .ga th[scope=rowgroup] {background:#1c3341}
+    .ga td {color:var(--green);font-weight:600}
     .results {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:start;margin-top:18px}
     .panels h2 {font-size:1.2rem;margin:14px 0 4px;color:var(--text)}
     @media(max-width:850px) {
       .step,.results {grid-template-columns:minmax(0,1fr);gap:10px}
       .step p {grid-row:1}
       .step b {display:inline;margin-right:8px}
-      .tools code {width:100%}
+      .tools > span {flex-basis:100%}
+      .wide-note {display:none}
+      .narrow-note {display:inline}
     }
     .launch img {display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
     .launch p {font-size:1rem;line-height:1.54;max-width:82ch}
@@ -250,7 +308,6 @@ drydock score release ReadingList</pre>
     @media(max-width:540px) {
       .actions {gap:6px;margin:14px 0}
       .actions a {flex:1;text-align:center;padding:6px;font-size:.85rem}
-      .resources a {flex:auto}
       [role=tab] {font-size:clamp(.69rem,3.2vw,.82rem);padding:13px 2px}
       [role=tabpanel] {padding:12px}
       #panel-features {max-height:none}

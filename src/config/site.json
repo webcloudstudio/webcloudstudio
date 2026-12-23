@@ -8,7 +8,7 @@
   "copyright": "Web Cloud Studio",
   "section_title": "My Projects",
   "section_subtitle": "",
-  "home_html": "<div class=\"drydock-feature\">\n  <div class=\"drydock-copy\">\n    <p class=\"feature-kicker\">Featured Presentation</p>\n    <h2>Drydock: Specification Driven Software Delivery</h2>\n    <ul>\n      <li>Based an Agile </li>\n      <li>Based on Test Driven Development.</li>\n      <li>Dependency Graph of Stories.</li>\n      <li>Web Interface</li>\n      <li>Context Compression, Context Optimization.</li>\n      <li>Drydock turns messy specifications into tested working software.</li>\n      <li>A repeatable method to build from the specification and evolve with it.</li>\n    </ul>\n    <div class=\"feature-actions\">\n      <a class=\"feature-action--primary\" href=\"/project-docs/drydock/QUICK_START.html\" target=\"_blank\" rel=\"noopener\">Quick Start</a>\n      <a href=\"/project-docs/drydock/index.html\" target=\"_blank\" rel=\"noopener\">Documentation</a>\n      <a href=\"/project-docs/drydock/USER_INSTALLATION.pdf\" target=\"_blank\" rel=\"noopener\">Installation</a>\n    </div>\n    <div class=\"feature-actions feature-actions--three\">\n      <a href=\"https://github.com/webcloudstudio/Drydock\" target=\"_blank\" rel=\"noopener\">GitHub</a>\n      <a href=\"/project-docs/drydock/drydock_process_long.svg\" target=\"_blank\" rel=\"noopener\">CLI</a>\n      <a href=\"/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4\" target=\"_blank\" rel=\"noopener\">15M Video</a>\n    </div>\n    <div class=\"feature-actions feature-actions--three\">\n      <a href=\"/project-docs/drydock/papers/Product_Comparison_Matrix.html\" target=\"_blank\" rel=\"noopener\">Comparison</a>\n    </div>\n  </div>\n\n  <div class=\"drydock-media\">\n    <div class=\"drydock-window\">\n      <div class=\"window-bar\">\n        <span></span><span></span><span></span>\n      </div>\n      <img class=\"drydock-process\" src=\"/project-docs/drydock/drydock_process.svg\" alt=\"Drydock specification-driven delivery process\" />\n    </div>\n    <div class=\"evidence-footer\">\n      <h2>Drydock Build Evidence</h2>\n      <div class=\"evidence-links\">\n        <a href=\"https://webcloudstudio.github.io/drydock-example-readinglist/\" target=\"_blank\" rel=\"noopener\">Reading List</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-commonmark/\" target=\"_blank\" rel=\"noopener\">CommonMark</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-toml/\" target=\"_blank\" rel=\"noopener\">TOML</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-jq/\" target=\"_blank\" rel=\"noopener\">jq</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-csvstat/\" target=\"_blank\" rel=\"noopener\">CsvStat</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-drydockstats/\" target=\"_blank\" rel=\"noopener\">DrydockStats</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-dupfind/\" target=\"_blank\" rel=\"noopener\">DupFind</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-fxrates/\" target=\"_blank\" rel=\"noopener\">FxRates</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-layerstesting/\" target=\"_blank\" rel=\"noopener\">LayersTesting</a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-quakes/\" target=\"_blank\" rel=\"noopener\">Quakes</a>\n      </div>\n    </div>\n  </div>\n</div>",
+  "home_html": "<div class=\"content\">\n{!section && <div class=\"intro\">\n  <div class=\"copy\">\n    <h1>DRYDOCK_TITLE</h1>\n    <div class=\"actions\">\n      <a href=\"/project-docs/drydock/QUICK_START.html\">Build your first app</a>\n      <a href=\"/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4\">▶ Demo · 14:52</a>\n    </div>\n    <p>DRYDOCK_DESCRIPTION</p>\n    <nav class=\"docs\" aria-label=\"Drydock documentation\">\n      <a href=\"/installation/\">Installation guide</a>\n      <a href=\"/project-docs/drydock/QUICK_START.html\">Quick Start</a>\n      <a href=\"/project-docs/drydock/index_sections/introduction.html\">Drydock Specification</a>\n      <a href=\"/project-docs/drydock/Drydock_Specification.pdf\">Specification PDF</a>\n      <a href=\"https://github.com/webcloudstudio/Drydock\">GitHub</a>\n    </nav>\n  </div>\n  <div class=\"visual\">\n    DRYDOCK_TABS\n  </div>\n</div>}\n<div class=\"panels\">\n  {(!section || section === \"workflow\") && <Panel name={section ? undefined : \"drydock\"} id=\"workflow\">\n    <Heading><span>{sections.workflow} <small>View the complete script</small></span></Heading>\n    DRYDOCK_WORKFLOW\n  </Panel>}\n\n  {(!section || section === \"setup\") && <Panel name={section ? undefined : \"drydock\"} id=\"setup\">\n    <Heading><span>{sections.setup}</span></Heading>\n    <div class=\"inside\">\n      <div class=\"options\">\n        <div>\n          <strong>Installation</strong>\n          <pre>uv tool install drydock-sdd\ndrydock --version</pre>\n          <a href=\"/installation/\">Installation guide</a>\n        </div>\n        <div>\n          <strong>Model Selection</strong>\n          <pre>drydock config show\ndrydock config set drydock_model haiku</pre>\n        </div>\n        <div>\n          <strong>Quick Start</strong>\n          <pre>drydock init ReadingList\ndrydock import ReadingList ./reading-list.md</pre>\n          <a href=\"/project-docs/drydock/QUICK_START.html\">Quick Start Guide</a>\n        </div>\n      </div>\n    </div>\n  </Panel>}\n  {(!section || section === \"refit\") && <Panel name={section ? undefined : \"drydock\"} id=\"refit\">\n    <Heading><span>{sections.refit} <small>From a change request to a conformed ticket</small></span></Heading>\n    <div class=\"inside\">\n      <p>Suppose ReadingList already tracks a book’s reading status. The next requirement is “Record who borrowed a book and when it was returned.” Refit maps the change to the existing design before the next build.</p>\n      <ol class=\"flow\" aria-label=\"Change ticket creation\">\n        <li><b>01 · Request</b><strong>Describe the change</strong>Save the lending requirement in <code>blueprint/changes/loan.md</code> under the ReadingList target.</li>\n        <li><b>02 · Refit</b><strong>Prepare the ticket</strong>Refit identifies the owning Blueprint and turns the request into a change ticket.</li>\n        <li><b>03 · Verify</b><strong>Check readiness</strong>Refit verifies the acceptance criteria before adding the work to the Manifest.</li>\n        <li><b>04 · Build</b><strong>Update the app</strong>Build applies the change to ReadingList.</li>\n        <li><b>05 · Check</b><strong>Test the result</strong>Verify that returning a book preserves its reading status.</li>\n      </ol>\n      <pre>drydock refit ReadingList\ndrydock build ReadingList\ndrydock status ReadingList --check\ndrydock score release ReadingList</pre>\n    </div>\n  </Panel>}\n  {(!section || section === \"commands\") && <Panel name={section ? undefined : \"drydock\"} id=\"commands\">\n    <Heading><span>{sections.commands}</span></Heading>\n    <div class=\"inside reference\">\n      <a href=\"/project-docs/drydock/drydock_process.svg\"><img loading=\"lazy\" src=\"/project-docs/drydock/drydock_process.svg\" alt=\"Drydock command overview\" /></a>\n    </div>\n  </Panel>}\n  {(!section || section === \"fullcommands\") && <Panel name={section ? undefined : \"drydock\"} id=\"fullcommands\">\n    <Heading><span>{sections.fullcommands}</span></Heading>\n    <div class=\"inside reference\">\n      <a href=\"/project-docs/drydock/drydock_process_long.svg\"><img loading=\"lazy\" src=\"/project-docs/drydock/drydock_process_long.svg\" alt=\"Full Drydock command reference\" /></a>\n    </div>\n  </Panel>}\n  {(!section || section === \"testing\") && <Panel name={section ? undefined : \"drydock\"} id=\"testing\">\n    <Heading><span>{sections.testing}</span></Heading>\n    <div class=\"inside\">\n      <p>Each <code>drydock uat</code> project has known inputs and expected outputs. Drydock checks the actual outputs against those expectations.</p>\n      <p>Haiku and Luna are tested. Gemini is spot-tested.</p>\n      <div class=\"results\">\n        <table class=\"ga\">\n          <caption>Results reported by the release team. Some run records are incomplete.</caption>\n          <thead><tr><th scope=\"col\">Project</th><th scope=\"col\">Haiku</th><th scope=\"col\">Luna</th></tr></thead>\n          {gaResults.map(([group, rows]) => (\n            <tbody>\n              <tr><th scope=\"rowgroup\" colspan=\"3\">{group}</th></tr>\n              {rows.map(([project, haiku, luna]) => (\n                <tr><th scope=\"row\">{project}</th><td>{haiku}</td><td>{luna}</td></tr>\n              ))}\n            </tbody>\n          ))}\n        </table>\n      <div class=\"kits\">\n        <a href=\"https://webcloudstudio.github.io/drydock-example-readinglist/\"><strong>Reading List</strong><span>Track books and reading status.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-commonmark/\"><strong>CommonMark</strong><span>Convert Markdown to HTML against reference cases.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-toml/\"><strong>TOML</strong><span>Parse configuration files and reject invalid input.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-jq/\"><strong>jq</strong><span>Filter and transform JSON data.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-csvstat/\"><strong>CsvStat</strong><span>Profile CSV files and report column statistics.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-drydockstats/\"><strong>DrydockStats</strong><span>Summarize model usage from Drydock logs.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-dupfind/\"><strong>DupFind</strong><span>Find duplicate files and handle symbolic links.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-fxrates/\"><strong>FxRates</strong><span>Load ECB rates and convert currencies.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-layerstesting/\"><strong>LayersTesting</strong><span>Reconcile cash balances and reports across application layers.</span></a>\n        <a href=\"https://webcloudstudio.github.io/drydock-example-quakes/\"><strong>Quakes</strong><span>Query and summarize USGS earthquake data.</span></a>\n      </div>\n      </div>\n    </div>\n  </Panel>}\n</div>\n\n</div>",
   "marina_html": "<div class=\"marina-note\">\n  <h2>The Marina - Project Organizer - Capability Sharing</h2>\n  <p>The Marina is a Trust and Interoperability platform into which you \"dock\" your projects. <p><a href=\"https://www.amazon.com/Process-Based-Database-Administration-Management-ebook/dp/B073RRQBZC\" target=\"_blank\" rel=\"noopener\">Process Based Methodology</a> (my book) and scale-proven <a href=\"https://webcloudstudio.com/project-docs/Specifications/Features.html\" target=\"_blank\" rel=\"noopener\">Technology Rules</a> have led to a method to \"conform\" projects and to share exposed/encapsulate capabilities (think mcp for non-agentic software).</p>\n  <ul>\n    <li>Git Project Organizer<span>Workflow, Tagging, Namespaces for Git Projects.</span></li>\n    <li>Git Project Security<span>Auto-Dockerize downloaded projects so you can trust and secure them.</span></li>\n    <li>Project Capabilities Catalog<span>Shared Services, Data, Servers, Resources.</span></li>\n    <li>Agents to enforce standards<span>Common best practices and Branding.</span></li>\n    <li>Conformed Consistent Documentation<span>Consistent documentation across your projects.</span></li>\n    <li>Enterprise Command Center<span>Central Logging, Monitoring &amp; Alerting, Scheduling, Pipelines.</span></li>\n    <li>Cloud Service Layer<span>Exposed as part of the Shared Capability Catalog</span></li>\n  </ul>\n</div>",
   "contacts": [
     {
@@ -24,8 +24,8 @@
       "href": "/"
     },
     {
-      "label": "Marina",
-      "href": "/marina/"
+      "label": "Releases",
+      "href": "/news/"
     },
     {
       "label": "Projects",
@@ -38,6 +38,149 @@
     {
       "label": "About",
       "href": "/about/"
+    }
+  ],
+  "sections": {
+    "workflow": "Annotated Bash Workflow",
+    "setup": "Installation and Model Selection",
+    "refit": "Refit",
+    "commands": "CLI Reference",
+    "fullcommands": "Full CLI Reference",
+    "testing": "GA Release UAT Test Results"
+  },
+  "rigging": "Rigging defines the branding, technology standards and business rules Drydock follows when building your application.",
+  "features": [
+    {
+      "title": "Agile planning with features, stories and questionnaires",
+      "text": "Drydock uses questionnaires to clarify requirements and changes. It organizes the work into features and stories, records each story in a Blueprint and groups Blueprints into Build Steps."
+    },
+    {
+      "title": "Test-driven development",
+      "text": "Drydock derives acceptance criteria independently of the implementation. These checks define when each story is complete."
+    },
+    {
+      "title": "The QuarterDeck Web Server",
+      "text": "QuarterDeck lets you control builds and review or edit Markdown documents in your browser using templates."
+    },
+    {
+      "title": "Support for smaller models such as Haiku and Luna",
+      "text": "Drydock divides large specifications into stories that smaller models can implement. In the Haiku 5.5 workflow, Sonnet handles planning."
+    },
+    {
+      "title": "Graph database for story dependencies",
+      "text": "The Manifest records dependencies between stories. Drydock uses this graph to determine the build order."
+    },
+    {
+      "title": "Automated repair of acceptance criteria",
+      "text": "Drydock tests acceptance criteria before the build, repairs faulty checks and records which checks already pass."
+    },
+    {
+      "title": "Automated build repair",
+      "text": "Diagnose identifies the cause of a failed Build Step and can add acceptance criteria to clarify what the next attempt must accomplish."
+    },
+    {
+      "title": "Context optimization for each Build Step",
+      "text": "Plan uses the dependency graph to select the context each Build Step needs. A step that uses a shared service can work from its interface instead of its full implementation."
+    },
+    {
+      "title": "GitHub Spec Kit compatibility",
+      "text": "Drydock can build an application from an existing GitHub Spec Kit project using its specifications, plans and tasks."
+    },
+    {
+      "title": "Your technology standards and branding",
+      "text": "Specify your language, framework, database, coding conventions and branding in Rigging."
+    },
+    {
+      "title": "Refit change tickets and selective rebuilds",
+      "text": "Refit converts free-form notes, existing tickets and changes to source files or Blueprints into change tickets. Drydock schedules the affected work for the next build."
+    },
+    {
+      "title": "Resumable builds with a complete audit trail",
+      "text": "Drydock records build progress, commands and test results so you can inspect a failure or resume an interrupted build."
+    }
+  ],
+  "news": [
+    {
+      "id": "test-evidence",
+      "date": "2026-12-22",
+      "title": "Drydock test results are online",
+      "text": "Review GA results for ten core projects, five Spec Kit builds and two Refit kits.",
+      "href": "/#testing"
+    },
+    {
+      "id": "drydock-1-0",
+      "date": "2026-12-07",
+      "title": "Drydock 1.0 · General availability",
+      "text": "Build from notes, specifications or a GitHub Spec Kit project. Follow the ReadingList Quick Start to try your first build.",
+      "href": "/project-docs/drydock/QUICK_START.html"
+    },
+    {
+      "id": "drydock-0-9",
+      "date": "2026-11-17",
+      "title": "Drydock 0.9 · Refit",
+      "text": "Submit changes to a working application and use the dependency graph to limit what needs rebuilding.",
+      "href": "/#refit"
+    },
+    {
+      "id": "drydock-0-8",
+      "date": "2026-10-28",
+      "title": "Drydock 0.8 · Specification history",
+      "text": "Track revisions to a specification and identify which parts of the application a change affects.",
+      "href": "/#refit"
+    },
+    {
+      "id": "drydock-0-7",
+      "date": "2026-10-12",
+      "estimated": true,
+      "title": "Drydock 0.7 · Acceptance criteria",
+      "text": "Verify acceptance checks before building and repair malformed checks.",
+      "href": "/#workflow"
+    },
+    {
+      "id": "drydock-0-6",
+      "date": "2026-09-21",
+      "estimated": true,
+      "title": "Drydock 0.6 · Build recovery",
+      "text": "Use failed checks to guide repairs and diagnose stalled builds.",
+      "href": "/#workflow"
+    },
+    {
+      "id": "drydock-0-5",
+      "date": "2026-09-19",
+      "estimated": true,
+      "title": "Drydock 0.5 · Database access",
+      "text": "Define named database operations in DATABASE.md to isolate application code from changes in storage.",
+      "href": "/#workflow"
+    },
+    {
+      "id": "drydock-0-4",
+      "date": "2026-09-10",
+      "estimated": true,
+      "title": "Drydock 0.4 · Acceptance testing",
+      "text": "Test complete projects with fixed inputs and compare the results against expected outcomes.",
+      "href": "/#testing"
+    },
+    {
+      "id": "drydock-0-3",
+      "date": "2026-08-30",
+      "estimated": true,
+      "title": "Drydock 0.3 · Diagnostics",
+      "text": "Inspect a failed build with drydock diagnose and review the incident report.",
+      "href": "/#workflow"
+    },
+    {
+      "id": "drydock-0-2",
+      "date": "2026-08-23",
+      "title": "Drydock 0.2.0 · Beta",
+      "text": "The first tagged beta followed seven alpha versions.",
+      "href": "/#setup"
+    },
+    {
+      "id": "drydock-alpha",
+      "date": "2026-07-08",
+      "title": "Drydock 0.1 · Alpha series",
+      "text": "Versions 0.1.1 and 0.1.2 were tagged on July 8, 0.1.3 on July 12, 0.1.4 on July 16, 0.1.5 on July 29, and 0.1.6 and 0.1.7 on August 7.",
+      "href": "/#setup"
     }
   ],
   "papers": [
@@ -63,11 +206,11 @@
       "label": "Drydock Launch Deck",
       "slug": "drydock",
       "src": "project-docs/drydock/presentation/deck.html",
-      "src_dir": "../Drydock/docs",
+      "src_dir": "../drydock/docs",
       "description": "A full-page sales deck for Drydock, an innovative Agile SDD development process.",
       "extra_files": [
         {
-          "src": "../Drydock/docs/release-video/renders/drydock-announcement-first-cut.mp4",
+          "src": "../drydock/docs/release-video/renders/drydock-announcement-first-cut.mp4",
           "dest": "announcement.mp4"
         }
       ]

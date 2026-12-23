@@ -7,7 +7,7 @@
     <item>
       <title>Drydock test results are online</title>
       <link>https://webcloudstudio.com/#testing</link>
-      <description>Browse published runs for ten projects, compare historical coverage and download the evidence index.</description>
+      <description>Review GA results for ten core projects, five Spec Kit builds and two Refit kits.</description>
       <guid isPermaLink="false">drydock-test-evidence</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
     </item>

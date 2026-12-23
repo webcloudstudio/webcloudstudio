@@ -1,11 +1,12 @@
 {
-  "rigging": "Rigging defines the rules Drydock follows when building your application. In QuarterDeck, select the rules for each technology in your stack. Use the supplied files or add your organization’s own coding standards, branding and best practices.",
+  "rigging": "Rigging defines the branding, technology standards and business rules Drydock follows when building your application.",
   "sections": {
     "workflow": "Annotated Bash Workflow",
     "setup": "Installation and Model Selection",
     "refit": "Refit",
     "commands": "CLI Reference",
-    "testing": "Published UAT Results"
+    "fullcommands": "Full CLI Reference",
+    "testing": "GA Release UAT Test Results"
   },
   "nav": [
     {
@@ -32,47 +33,51 @@
   "features": [
     {
       "title": "Agile planning with features, stories and questionnaires",
-      "text": "Drydock uses Agile planning to group requirements into features and stories. A story, or Blueprint, is the smallest unit of work Drydock can build. It represents a conformed specification or change ticket. Drydock groups Blueprints into Build Steps."
+      "text": "Drydock uses questionnaires to clarify requirements and changes. It organizes the work into features and stories, records each story in a Blueprint and groups Blueprints into Build Steps."
     },
     {
-      "title": "Test-driven development with executable acceptance criteria",
-      "text": "A story describes what the application should do. Its acceptance criteria specify how to test that behavior."
+      "title": "Test-driven development",
+      "text": "Drydock derives acceptance criteria independently of the implementation. These checks define when each story is complete."
     },
     {
-      "title": "QuarterDeck web interface for build control and review",
-      "text": "QuarterDeck lets you answer design questions, review the technology stack and follow each build step in your browser."
+      "title": "The QuarterDeck Web Server",
+      "text": "QuarterDeck lets you control builds and review or edit Markdown documents in your browser using templates."
     },
     {
-      "title": "Low-end model support for Haiku and Luna",
-      "text": "Drydock divides a large specification into smaller jobs that Haiku, Luna or a similar small model can execute. In our Haiku 5.5 workflow, we use Sonnet for Plan. Drydock also routes requests to Sonnet when their estimated size exceeds 98% of the pricing cutoff."
+      "title": "Support for smaller models such as Haiku and Luna",
+      "text": "Drydock divides large specifications into stories that smaller models can implement. In the Haiku 5.5 workflow, Sonnet handles planning."
     },
     {
-      "title": "Graph database for story dependencies and build order",
-      "text": "The Manifest records which stories depend on one another. Drydock uses those dependencies to group stories into an optimized sequence of Build Steps."
+      "title": "Graph database for story dependencies",
+      "text": "The Manifest records dependencies between stories. Drydock uses this graph to determine the build order."
     },
     {
-      "title": "Automated repair of plans, acceptance criteria and builds",
-      "text": "Plan verification checks whether the acceptance criteria can run. During a build, a failing check gives the coding agent evidence for a repair. If progress stalls, Diagnose can investigate whether the problem lies in the code, the check or the environment."
+      "title": "Automated repair of acceptance criteria",
+      "text": "Drydock tests acceptance criteria before the build, repairs faulty checks and records which checks already pass."
     },
     {
-      "title": "Context optimization for each build step",
-      "text": "Drydock uses the dependency graph to assemble the minimum context each Build Step needs. It selects full or compact technology stack guidance based on whether the step creates a component or uses one built earlier."
+      "title": "Automated build repair",
+      "text": "Diagnose identifies the cause of a failed Build Step and can add acceptance criteria to clarify what the next attempt must accomplish."
+    },
+    {
+      "title": "Context optimization for each Build Step",
+      "text": "Plan uses the dependency graph to select the context each Build Step needs. A step that uses a shared service can work from its interface instead of its full implementation."
     },
     {
       "title": "GitHub Spec Kit compatibility",
-      "text": "Start with an existing GitHub Spec Kit project. Drydock uses its specifications, plans and tasks to organize the build. Changes to the source tree can enter the same project through Refit."
+      "text": "Drydock can build an application from an existing GitHub Spec Kit project using its specifications, plans and tasks."
     },
     {
-      "title": "Enterprise technology standards and branding",
-      "text": "Define the language, framework, database, coding conventions and branding for your project. Review these choices before implementation so the individual stories follow the same technical decisions."
+      "title": "Your technology standards and branding",
+      "text": "Specify your language, framework, database, coding conventions and branding in Rigging."
     },
     {
       "title": "Refit change tickets and selective rebuilds",
-      "text": "When requirements change, Refit converts unformatted notes, existing change tickets and revisions to the original specifications into conformed change tickets. Refit detects conflicting changes. Drydock schedules verified tickets through the normal build process."
+      "text": "Refit converts free-form notes, existing tickets and changes to source files or Blueprints into change tickets. Drydock schedules the affected work for the next build."
     },
     {
       "title": "Resumable builds with a complete audit trail",
-      "text": "Drydock records the build state, commands and test evidence as work progresses. After an interruption, inspect the last completed step and resume the remaining work. The records let you trace a failed check back to the story that introduced it."
+      "text": "Drydock records build progress, commands and test results so you can inspect a failure or resume an interrupted build."
     }
   ],
   "news": [
@@ -80,7 +85,7 @@
       "id": "test-evidence",
       "date": "2026-12-22",
       "title": "Drydock test results are online",
-      "text": "Browse published runs for ten projects, compare historical coverage and download the evidence index.",
+      "text": "Review GA results for ten core projects, five Spec Kit builds and two Refit kits.",
       "href": "/#testing"
     },
     {
@@ -159,5 +164,5 @@
       "href": "/#setup"
     }
   ],
-  "workflow": "#!/usr/bin/env bash\n# Run with a configured Drydock CLI and a new target.\n# Example: bash workflow.sh ./specs MyApp\nset -euo pipefail\ninputs=${1:?Supply the directory containing your specifications}\napp=${2:-MyApp}\n\n# Create the workspace and import notes, images and specifications.\ndrydock init \"$app\"\ndrydock import \"$app\" \"$inputs\"\n\n# Identify stories and blockers. Resolve open questions before planning.\ndrydock analyze \"$app\"\ndrydock plan \"$app\"\n\n# Check the acceptance criteria. Repair once and verify again if needed.\nif ! drydock plan verify \"$app\"; then\n    drydock plan repair \"$app\"\n    drydock plan verify \"$app\"\nfi\n\n# Build ready work. Diagnose a failed attempt before retrying.\nattempt=0\nwhile drydock status \"$app\" --ready; do\n    if (( attempt >= 3 )); then\n        echo \"Build stopped after three attempts.\" >&2\n        exit 1\n    fi\n    (( ++attempt ))\n    drydock build \"$app\" || drydock diagnose \"$app\" --apply\ndone\n\n# No ready work can also mean a blocker. Require completion first.\ndrydock status \"$app\" --check\n\n# Run the release gate, including the model's review of the requirements.\ndrydock score release \"$app\""
+  "workflow": "#!/usr/bin/env bash\n# Run with a configured Drydock CLI and a new target.\n# Example: bash workflow.sh ./specs MyApp\nset -euo pipefail\ninputs=${1:?Supply the directory containing your specifications}\napp=${2:-MyApp}\n\n# Create the workspace and import notes, images and specifications.\ndrydock init \"$app\"\ndrydock import \"$app\" \"$inputs\"\n\n# Identify stories and blockers. Resolve open questions before planning.\ndrydock analyze \"$app\"\n\n# Plan the Build including stories, acceptance criteria, and the database\ndrydock plan \"$app\"\n\n# pretest and repair acceptance criteria \nif ! drydock plan verify \"$app\"; then\n    drydock plan repair \"$app\"\n    drydock plan verify \"$app\"\nfi\n\n# Build tries 3 times.  When it fails, diagnose will --apply new Acceptance Criteria to guide the retry \nattempt=0\nwhile drydock status \"$app\" --ready; do\n    if (( attempt >= 3 )); then\n        echo \"Build stopped after three attempts.\" >&2\n        exit 1\n    fi\n    (( ++attempt ))\n    drydock build \"$app\" || drydock diagnose \"$app\" --apply\ndone\n\n# There should be no ready work if the build worked.  Failure means a blocker exists.\ndrydock status \"$app\" --check\n\n# LLM score of project success criteria\ndrydock score release \"$app\""
 }

@@ -11,15 +11,17 @@ drydock import "$app" "$inputs"
 
 # Identify stories and blockers. Resolve open questions before planning.
 drydock analyze "$app"
+
+# Plan the Build including stories, acceptance criteria, and the database
 drydock plan "$app"
 
-# Check the acceptance criteria. Repair once and verify again if needed.
+# pretest and repair acceptance criteria 
 if ! drydock plan verify "$app"; then
     drydock plan repair "$app"
     drydock plan verify "$app"
 fi
 
-# Build ready work. Diagnose a failed attempt before retrying.
+# Build tries 3 times.  When it fails, diagnose will --apply new Acceptance Criteria to guide the retry 
 attempt=0
 while drydock status "$app" --ready; do
     if (( attempt >= 3 )); then
@@ -30,8 +32,8 @@ while drydock status "$app" --ready; do
     drydock build "$app" || drydock diagnose "$app" --apply
 done
 
-# No ready work can also mean a blocker. Require completion first.
+# There should be no ready work if the build worked.  Failure means a blocker exists.
 drydock status "$app" --check
 
-# Run the release gate, including the model's review of the requirements.
+# LLM score of project success criteria
 drydock score release "$app"

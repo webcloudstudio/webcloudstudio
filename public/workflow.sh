@@ -1,27 +1,33 @@
 #!/usr/bin/env bash
-# Run with a configured Drydock CLI and a new target.
-# Example: bash workflow.sh ./specs MyApp
+# Run this script with your specifications directory and a new project name.
+# For example, run bash workflow.sh ./specs MyApp.
 set -euo pipefail
 inputs=${1:?Supply the directory containing your specifications}
 app=${2:-MyApp}
 
-# Create the workspace and import notes, images and specifications.
+# Initialize the project workspace. Import copies your notes, images and
+# specifications into the blueprint/sources directory.
 drydock init "$app"
 drydock import "$app" "$inputs"
 
-# Identify stories and blockers. Resolve open questions before planning.
+# Analyze breaks the requirements into stories in ANALYSIS.md and records project
+# success criteria in SEA_TRIALS.md. Resolve any questions in BLOCKERS.md before planning.
 drydock analyze "$app"
 
-# Plan the Build including stories, acceptance criteria, and the database
+# Plan writes the stories and acceptance criteria into Blueprints and the database
+# design into DATABASE.md when needed. MANIFEST.md sets the build order.
 drydock plan "$app"
 
-# pretest and repair acceptance criteria 
+# Pretest the acceptance criteria. If a check fails, Drydock attempts a repair
+# and verifies the criteria again before building.
 if ! drydock plan verify "$app"; then
     drydock plan repair "$app"
     drydock plan verify "$app"
 fi
 
-# Build tries 3 times.  When it fails, diagnose will --apply new Acceptance Criteria to guide the retry 
+# While MANIFEST.md has work ready, try the build up to three times. Build writes
+# the application code and runs acceptance tests after each step. If a step fails,
+# Diagnose can add or repair acceptance criteria to guide the next attempt.
 attempt=0
 while drydock status "$app" --ready; do
     if (( attempt >= 3 )); then
@@ -32,8 +38,10 @@ while drydock status "$app" --ready; do
     drydock build "$app" || drydock diagnose "$app" --apply
 done
 
-# There should be no ready work if the build worked.  Failure means a blocker exists.
+# Check that every step in MANIFEST.md is complete. If a blocker prevents the
+# remaining work from running, the script stops before scoring.
 drydock status "$app" --check
 
-# LLM score of project success criteria
+# Run the acceptance checks, then have the LLM score the working application
+# against SEA_TRIALS.md. Read the release verdict in SCORECARD.md.
 drydock score release "$app"

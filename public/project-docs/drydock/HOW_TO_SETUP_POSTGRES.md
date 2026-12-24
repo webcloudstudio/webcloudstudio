@@ -1,4 +1,4 @@
-# How To Set Up PostgreSQL for a Drydock Target
+# How to Set Up Database Connectivity (PostgreSQL)
 
 A Target uses PostgreSQL when its `TECHNOLOGY_STACK.md` selects `postgres.md`. Drydock generates
 the `persistence/` package from `DATABASE.md`. The `drydock config` key `postgres_dsn` names the

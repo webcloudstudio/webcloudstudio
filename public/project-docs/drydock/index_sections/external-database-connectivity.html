@@ -266,7 +266,7 @@ header, footer {
 </main>
 <footer>Copyright © 2026 Web Cloud Studio. All rights reserved. No part of this document may be reproduced or distributed without express written consent.</footer>
 <script>
-const BODY = "## External Database Connectivity\n\nSee Documentation in main directory - HOW_TO_SETUP_POSTGRES.md\n\nDatabases are rigging files and can be easily added by copying the existing examples. Database access is fully encapsulated to lower the impact of changes. Drydock minimizes for rebuilding by detecting contract changes and by fully encapsulating all database access using language native libraries.";
+const BODY = "## External Database Connectivity\n\nSee [How to Set Up Database Connectivity (PostgreSQL)](https://webcloudstudio.com/project-docs/drydock/HOWTO_SETUP_POSTGRES.html).\n\nDatabases are rigging files and can be easily added by copying the existing examples. Database access is fully encapsulated to lower the impact of changes. Drydock minimizes for rebuilding by detecting contract changes and by fully encapsulating all database access using language native libraries.";
 marked.setOptions({ gfm: true, breaks: false });
 const content = document.getElementById("content");
 content.innerHTML = marked.parse(BODY);

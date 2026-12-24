@@ -119,7 +119,7 @@ price-tier limit (`prompt_limit_tokens`) with the model that runs a prompt cross
 (`escalate_model`). `drydock config calibrate` compares these values with measured runs, and
 `--apply` writes the measured values. `DRYDOCK_MODEL_CONFIG` names another file.
 
-Your installation is ready. Continue with the [Quick Start Guide](QUICK_START.md).
+Your installation is ready. Continue with the [Quick Start Guide](https://webcloudstudio.com/project-docs/drydock/HOWTO_QUICK_START.html).
 
 ## Optional: PDF Publishing
 

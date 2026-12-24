@@ -45,13 +45,14 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
   <div class="copy">
     <h1>Drydock 1.0 — Software from Scratch Using Haiku/Luna</h1>
     <div class="actions">
-      <a href="/project-docs/drydock/QUICK_START.html">Build your first app</a>
+      <a href="/project-docs/drydock/HOWTO_QUICK_START.html">Build your first app</a>
       <a href="/project-docs/drydock/presentation2/PRODUCTION_RedditVideo2.web.mp4">▶ Demo · 14:52</a>
     </div>
     <p>Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna. <strong>Import</strong> notes, screenshots, specifications, or GitHub Spec Kit projects. <strong>Analyze</strong> uses questionnaires to identify gaps in your requirements and organizes the work into Agile features and stories. <strong>Plan</strong> maps dependencies between build steps in a graph database. It generates story descriptions and acceptance criteria independently. <strong>Build</strong> uses a test-first, self-correcting process to guarantee step quality. <strong>Diagnose</strong> identifies the root cause of build failures and repairs defective acceptance criteria. <strong>QuarterDeck</strong> provides a simple web interface for controlling and reviewing the build. <strong>Refit</strong> converts notes, revised specifications, and tickets into conformed change tickets for incremental builds. Drydock is available under the MIT License.</p>
     <nav class="docs" aria-label="Drydock documentation">
       <a href="/installation/">Installation guide</a>
-      <a href="/project-docs/drydock/QUICK_START.html">Quick Start</a>
+      <a href="/project-docs/drydock/HOWTO_QUICK_START.html">Quick Start</a>
+      <a href="/project-docs/drydock/HOWTO_SETUP_POSTGRES.html">PostgreSQL setup</a>
       <a href="/project-docs/drydock/index_sections/introduction.html">Drydock Specification</a>
       <a href="/project-docs/drydock/Drydock_Specification.pdf">Specification PDF</a>
       <a href="https://github.com/webcloudstudio/Drydock">GitHub</a>
@@ -128,7 +129,7 @@ drydock config set drydock_model haiku</pre>
           <strong>Quick Start</strong>
           <pre>drydock init ReadingList
 drydock import ReadingList ./reading-list.md</pre>
-          <a href="/project-docs/drydock/QUICK_START.html">Quick Start Guide</a>
+          <a href="/project-docs/drydock/HOWTO_QUICK_START.html">Quick Start Guide</a>
         </div>
       </div>
     </div>
@@ -183,7 +184,7 @@ drydock import ReadingList ./reading-list.md</pre>
         })}
         <figcaption>Refit adds and verifies acceptance criteria (AC) for the change, then schedules the affected work in MANIFEST.md. Build implements the change. Both the new AC and the existing project AC must pass.</figcaption>
       </figure>
-      <p>For example, ReadingList is the book-tracking application in the <a href="/project-docs/drydock/QUICK_START.html">Quick Start Guide</a>. Substitute your project name below.</p>
+      <p>For example, ReadingList is the book-tracking application in the <a href="/project-docs/drydock/HOWTO_QUICK_START.html">Quick Start Guide</a>. Substitute your project name below.</p>
       <pre>drydock refit ReadingList
 drydock build ReadingList
 drydock score ac ReadingList</pre>

@@ -98,10 +98,10 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
   {workflow.split('\n\n').map((block, index) => {
     const lines = block.split('\n');
     const commands = lines.filter(line => !line.startsWith('# '));
-    const note = lines.filter(line => line.startsWith('# ')).map(line => line.slice(2)).join(' ');
+    const note = lines.filter(line => line.startsWith('# ')).map(line => line.slice(2)).join('\n');
     return <div class="step">
       <Code code={commands.join('\n')} lang="bash" theme="github-dark" />
-      <p><b>{String(index+1).padStart(2,'0')}</b>{note}</p>
+      <p style="white-space:pre-wrap"><b>{String(index+1).padStart(2,'0')}</b>{note}</p>
     </div>
   })}
   <textarea id="script-source" hidden>{workflow}</textarea>

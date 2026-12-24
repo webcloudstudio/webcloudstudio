@@ -55,6 +55,10 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
       <a href="/project-docs/drydock/HOWTO_SETUP_POSTGRES.html">PostgreSQL setup</a>
       <a href="/project-docs/drydock/index_sections/introduction.html">Drydock Specification</a>
       <a href="/project-docs/drydock/Drydock_Specification.pdf">Specification PDF</a>
+      <a href="/project-docs/drydock/KNOWN_LIMITATIONS.html">Limitations and known issues</a>
+      <a href="/project-docs/drydock/KNOWN_LIMITATIONS.pdf">Limitations PDF</a>
+      <a href="/project-docs/drydock/launch/architecture.svg">Architecture</a>
+      <a href="/project-docs/drydock/launch/architecture.pdf">Architecture PDF</a>
       <a href="https://github.com/webcloudstudio/Drydock">GitHub</a>
     </nav>
   </div>
@@ -98,7 +102,7 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
   </div>
   {workflow.split('\n\n').map((block, index) => {
     const lines = block.split('\n');
-    const commands = lines.filter(line => !line.startsWith('# '));
+    const commands = lines.filter(line => !line.startsWith('# ')).map(line => line.replace(/^#> /, ''));
     const note = lines.filter(line => line.startsWith('# ')).map(line => line.slice(2)).join('\n');
     return <div class="step">
       <Code code={commands.join('\n')} lang="bash" theme="github-dark" />
@@ -187,7 +191,8 @@ drydock import ReadingList ./reading-list.md</pre>
       <p>For example, ReadingList is the book-tracking application in the <a href="/project-docs/drydock/HOWTO_QUICK_START.html">Quick Start Guide</a>. Substitute your project name below.</p>
       <pre>drydock refit ReadingList
 drydock build ReadingList
-drydock score ac ReadingList</pre>
+drydock status ReadingList --check
+drydock score release ReadingList</pre>
     </div>
   </Panel>}
   {(!section || section === "commands") && <Panel name={section ? undefined : "drydock"} id="commands">

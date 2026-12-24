@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" width="1100" height="850" role="img" aria-labelledby="title desc">
+<title id="title">Drydock 1.0 · From specification to working software</title>
+<desc id="desc">Import, Analyze and Plan prepare the Manifest. Build uses Rigging and checks each step. Failed checks lead to repair and retest, or diagnosis. Passing steps unlock ready work. Score reads the finished application. Refit sends changes back to Build. QuarterDeck edits Markdown.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1e3041"/><stop offset=".65" stop-color="#0e1722"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#76ddc3" d="M0 0L10 5L0 10Z"/></marker>
+  <marker id="repair" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#90caff" d="M0 0L10 5L0 10Z"/></marker>
+  <style>
+    text{font:16px Lato,Arial,sans-serif;fill:#e2ebf4}
+    .heading{font-size:34px;font-weight:800}
+    .tag{font-size:13px;font-weight:bold;letter-spacing:2px;fill:#76ddc3}
+    .name{font-size:23px;font-weight:800}
+    .file{font:14px 'Liberation Mono',monospace;fill:#90caff}
+    .note{font-size:15px;fill:#adc1d3}
+    .box{fill:#162331;stroke:#456077;stroke-width:1.4}
+    .node{fill:#1e3041;stroke:#64859e}
+    .flow,.loop{fill:none;stroke:#76ddc3;stroke-width:2.3;marker-end:url(#arrow)}
+    .loop{stroke:#90caff;marker-end:url(#repair)}
+    .state{font-size:16px;font-weight:bold;text-anchor:middle}
+  </style>
+</defs>
+<rect width="1100" height="850" fill="url(#bg)"/>
+<path stroke="#76ddc3" stroke-width="6" d="M0 3H1100"/>
+<text x="34" y="41" class="tag">DRYDOCK   /   1.0     ·     SYSTEM ARCHITECTURE</text>
+<text x="32" y="86" class="heading">From specification to working software</text>
+<g transform="translate(747 21)">
+ <rect class="box" width="321" height="98" rx="12"/>
+ <path d="M18 18h24v16H18z M24 39h12 M30 34v5" stroke="#76ddc3" fill="none" stroke-width="2"/>
+ <text x="54" y="34" class="name">QuarterDeck</text>
+ <text x="18" y="60">View and edit Markdown in the browser.</text>
+ <text x="18" y="82" class="file">*.md  ·  questionnaires/*.json</text>
+</g>
+<g transform="translate(32 144)">
+ <rect width="316" height="160" class="box" rx="14"/>
+ <text x="19" y="36" class="name">Import</text>
+ <text x="19" y="66">Collect notes, specifications and</text><text x="19" y="88">source files in the target workspace.</text>
+ <text x="19" y="132" class="file">blueprint/sources/</text>
+</g>
+<path class="flow" d="M348 224H388"/>
+<g transform="translate(392 144)">
+ <rect width="316" height="160" class="box" rx="14"/>
+ <text x="19" y="36" class="name">Analyze</text>
+ <text x="19" y="66">Identify stories and open questions.</text><text x="19" y="88">Define project acceptance criteria.</text>
+ <text x="19" y="122" class="file">ANALYSIS.md  ·  SEA_TRIALS.md</text><text x="19" y="143" class="file">BLOCKERS.md  (if blocked)</text>
+</g>
+<path class="flow" d="M708 224H748"/>
+<g transform="translate(752 144)">
+ <rect width="316" height="160" class="box" rx="14"/>
+ <text x="19" y="36" class="name">Plan</text>
+ <text x="19" y="66">Write Blueprints and acceptance tests.</text><text x="19" y="88">Order steps by dependency.</text>
+ <text x="19" y="132" class="file">blueprint/*.md  ·  MANIFEST.md</text>
+</g>
+<path class="flow" d="M910 304V337"/>
+<g transform="translate(32 340)">
+ <rect width="277" height="139" rx="14" class="box"/>
+ <text x="19" y="36" class="name">Rigging</text>
+ <text x="19" y="65">Supply shared rules, templates</text><text x="19" y="87">and technology standards.</text>
+ <text x="19" y="117" class="file">Rigging/  ·  stack guides</text>
+</g>
+<path class="flow" d="M309 410H346"/>
+<rect x="350" y="340" width="718" height="259" rx="16" fill="#102930" stroke="#76ddc3" stroke-width="1.7"/>
+<text x="373" y="377" class="name">Build</text>
+<text x="452" y="376">Run ready steps and check acceptance at every step.</text>
+<path class="flow" d="M553 455H594"/>
+<path class="flow" d="M817 455H863"/>
+<path class="flow" d="M954 427V402H464V427"/>
+<rect x="612" y="391" width="184" height="22" fill="#102930"/>
+<text x="704" y="407" class="state" style="fill:#76ddc3">Next ready step</text>
+<rect x="374" y="429" width="179" height="52" rx="9" class="node"/>
+<text x="464" y="461" class="state">Run step</text>
+<rect x="597" y="429" width="220" height="52" rx="9" class="node"/>
+<text x="707" y="461" class="state">Run acceptance tests</text>
+<rect x="866" y="429" width="178" height="52" rx="9" fill="#76ddc3"/>
+<text x="955" y="461" class="state" style="fill:#0e1722">Pass · Complete step</text>
+<path class="loop" d="M707 481V532H465V485"/>
+<text x="588" y="517" class="state" style="fill:#90caff">Fail · Repair and retry</text>
+<text x="374" y="574" class="file">MANIFEST.md  ·  BUILD_LINEAGE.jsonl  ·  logs/</text>
+<path class="loop" d="M465 532H313"/>
+<text x="365" y="519" class="note">Limit reached</text>
+<g transform="translate(32 503)">
+ <rect width="277" height="108" class="box" rx="14"/>
+ <text x="19" y="32" class="name">Diagnose</text>
+ <text x="19" y="59">Explain the failure before retry.</text>
+ <text x="19" y="88" class="file">DIAGNOSE_*.md</text>
+</g>
+<path class="flow" d="M955 481V565H997V620H512V651"/>
+<rect x="688" y="608" width="192" height="23" fill="#0e1722"/>
+<text x="784" y="625" class="state" style="fill:#76ddc3">All work complete</text>
+<g transform="translate(32 654)">
+ <rect width="277" height="142" rx="14" class="box"/>
+ <text x="19" y="33" class="name">Refit</text>
+ <text x="19" y="61">Turn requests into tickets or</text><text x="19" y="83">record edited Core revisions.</text>
+ <text x="19" y="110" class="file">*_refit_*.md  ·  refit/</text><text x="19" y="130" class="file">MANIFEST.md</text>
+</g>
+<path class="flow" d="M309 685H331V581H347"/>
+<path class="flow" d="M361 744H313"/>
+<g transform="translate(362 654)">
+ <rect width="312" height="142" rx="14" fill="#16343a" stroke="#76ddc3"/>
+ <text x="19" y="33" class="name">Working application</text>
+ <text x="19" y="61">Run the software or request</text><text x="19" y="83">a change through Refit.</text>
+ <text x="19" y="116" class="file">Source files  ·  tests  ·  README.md</text>
+</g>
+<path class="flow" d="M674 722H723"/>
+<g transform="translate(726 654)">
+ <rect width="342" height="142" rx="14" class="box"/>
+ <text x="19" y="33" class="name">Score</text>
+ <text x="19" y="61">Check the working app against its</text><text x="19" y="83">criteria and assess release readiness.</text>
+ <text x="19" y="116" class="file">SOUNDINGS.md  ·  SCORECARD.md</text>
+</g>
+<text x="33" y="830" class="tag">WEB CLOUD STUDIO</text>
+<text x="1068" y="830" text-anchor="end" class="note">Standard Blueprint build   /   Selected files and directories</text>
+</svg>

@@ -36,7 +36,7 @@ drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 #> drydock build status "$app"
 
 # Loop up to 3 build passes.
-#   While there is buildable work, build the scheduled steps and test their acceptance criteria.
+#   Build the scheduled steps and test their acceptance criteria.
 #   If nothing is ready, check that every build step is complete.
 #   If Build fails or progress stalls, Diagnose adds or repairs acceptance
 #   criteria. Check for buildable work again after the repair.
@@ -47,11 +47,12 @@ drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 #>         (( passes < 3 )) || exit 1
 #>         (( ++passes ))
 #>         if drydock build "$app"; then
-#>             continue
+#>             continue  # Success. Check for more work.
 #>         fi
 #>     elif drydock status "$app" --check; then
-#>         break
+#>         break         # All steps are complete.
 #>     fi
+#>     # Build failed or unfinished work is stalled.
 #>     (( repairs < 3 )) || exit 1
 #>     (( ++repairs ))
 #>     drydock diagnose "$app" --apply || exit 1

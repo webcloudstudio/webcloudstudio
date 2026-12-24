@@ -5,6 +5,18 @@ import {rigging, features, workflow, sections} from '../config/launch.json';
 const {section} = Astro.props as {section?: keyof typeof sections};
 const Panel = section ? 'article' : 'details';
 const Heading = section ? 'h1' : 'summary';
+// The download needs its variables first. Show the standalone command first
+// on the page and group the Bash header with the expanded init/import example.
+const [bashHeader, ...workflowSteps] = workflow.split('\n\n');
+const walkthrough = workflowSteps
+  .filter(block => !block.includes('#> drydock build status '))
+  .map(block => {
+    if (block.includes('#> drydock init ')) return bashHeader + '\n' + block;
+    if (block.includes('\ndrydock ')) {
+      return block.replace('"$app"', 'MyApp').replace('"$inputs"', './specs');
+    }
+    return block;
+  });
 // GA results supplied by the maintainer, independent of the archived run index.
 const gaResults = [
   ['Core projects', [
@@ -93,14 +105,14 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
 </div>}
 <div class="panels">
   {(!section || section === "workflow") && <Panel name={section ? undefined : "drydock"} id="workflow">
-    <Heading><span>{sections.workflow} <small>View the complete script</small></span></Heading>
+    <Heading><span>{sections.workflow}</span></Heading>
     <div class="inside script">
   <div class="tools">
     <span>The following is the step-by-step CLI workflow for Drydock. <span class="wide-note">The right side explains what the steps do.</span><span class="narrow-note">Each explanation appears above its commands.</span></span>
     <a href="/workflow.sh" download>Download script</a>
     <button type="button" id="copy-script" aria-live="polite">Copy script</button>
   </div>
-  {workflow.split('\n\n').map((block, index) => {
+  {walkthrough.map((block, index) => {
     const lines = block.split('\n');
     const heading = lines.find(line => line.startsWith('## '))?.slice(3);
     const commands = lines.filter(line => !line.startsWith('# ') && !line.startsWith('## ')).map(line => line.replace(/^#> /, ''));
@@ -108,7 +120,7 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
     return <>
       {heading && <h3 style="color:#77dfc1;margin:1.4em 0 .5em">{heading}</h3>}
       {heading && lines.some(line => line.startsWith('#> ')) &&
-        <p>The builder runs these commands for you. Do not run them a second time.</p>}
+        <p>The Bash example below shows how the builder runs a new project.</p>}
       <div class="step">
         <Code code={commands.join('\n')} lang="bash" theme="github-dark" />
         <p style="white-space:pre-wrap"><b>{String(index+1).padStart(2,'0')}</b>{note}</p>

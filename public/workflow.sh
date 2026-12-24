@@ -35,38 +35,34 @@ drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 # Record build status before the first build pass.
 #> drydock build status "$app"
 
-# Loop up to 3 build passes.
-#   Build the scheduled steps and test their acceptance criteria.
-#   If nothing is ready, check that every build step is complete.
-#   If Build fails or progress stalls, Diagnose adds or repairs acceptance
-#   criteria. Check for buildable work again after the repair.
-#> passes=0
-#> repairs=0
-#> while true; do
-#>     if drydock status "$app" --ready; then
-#>         (( passes < 3 )) || exit 1
-#>         (( ++passes ))
-#>         if drydock build "$app"; then
-#>             continue  # Success. Check for more work.
-#>         fi
-#>     elif drydock status "$app" --check; then
-#>         break         # All steps are complete.
+# Loop up to 3 times while there is buildable work.
+# If Build fails, Diagnose adds or repairs acceptance criteria.
+#> attempt=0
+#> while drydock status "$app" --ready; do
+#>     if (( attempt >= 3 )); then
+#>         echo "Build stopped after three attempts." >&2
+#>         exit 1
 #>     fi
-#>     # Build failed or unfinished work is stalled.
-#>     (( repairs < 3 )) || exit 1
-#>     (( ++repairs ))
-#>     drydock diagnose "$app" --apply || exit 1
+#>     (( ++attempt ))
+#>     drydock build "$app" || drydock diagnose "$app" --apply
 #> done
 
-# Record build status at the end of the build loop.
+# Stop if the Manifest is incomplete or blocked. Record status on success.
+#> drydock status "$app" --check
 #> drydock build status "$app"
 
-## Score the Working Application
-# score ac - rerun all programmatic acceptance criteria against the finished code.
-#   Write the results to SOUNDINGS.md. Stop on a failed criterion.
+## Final Build Validation
+# No buildable work can mean the project is complete or blocked.
+# Check that every step in MANIFEST.md is complete before scoring.
+# Exit 1 (incomplete) or 2 (blocked) stops the driver script.
+drydock status "$app" --check
+
+# Run all programmatic acceptance criteria against the finished code.
+# Write the results to SOUNDINGS.md. A failed AC exits 1 and stops
+# the driver script before release scoring. UNVERIFIED alone does not.
 drydock score ac "$app"
 
-# score release - run the full acceptance gate if configured.
-#   Have the LLM score the application against SEA_TRIALS.md.
-#   Record the release verdict in SCORECARD.md.
+# Run the full acceptance gate if configured. Have the LLM score
+# the application against SEA_TRIALS.md. Write the verdict to SCORECARD.md.
+# A failed release or grading error exits 1.
 drydock score release "$app"

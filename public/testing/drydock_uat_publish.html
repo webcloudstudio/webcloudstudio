@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drydock · UAT dashboard</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e1722;--panel:#162331;--line:#304556;--ink:#e2ebf4;--soft:#adc1d3;--green:#76ddc3;--blue:#90caff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;padding:30px 4% 48px;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-top:3px solid var(--green);padding-top:19px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.04em}h2{font-size:19px;letter-spacing:-.02em}
+.brand{font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+small,footer,p,summary{color:var(--soft);font-size:13px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+select{display:block;border:1px solid var(--line);background:var(--panel);padding:8px 10px;color:var(--ink);font:inherit;border-radius:7px;cursor:pointer;margin-top:4px;width:100%}
+.cards,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards{margin-top:18px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,article{border-radius:12px;background:var(--panel);border:1px solid var(--line);padding:15px 18px;min-width:0}
+.card strong{display:block;font-size:28px;letter-spacing:-.04em}.card:nth-child(2) strong,.pass{color:var(--green)}
+.row{margin:25px 0 10px}.row p{max-width:100%}
+article{padding:10px 16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--line)}
+tbody tr:last-child>*{border:0}th:first-child,td:first-child{text-align:left}
+thead th{color:var(--soft);font-weight:500;font-size:12px}
+tbody th{font-weight:550}article{scrollbar-color:var(--line) var(--panel)}
+@media screen and (max-width:1060px){article tr>:first-child{position:sticky;left:0;background:var(--panel);z-index:1}}tbody tr:hover{background:#90caff0a}
+.matrix th:first-child{width:58%}.matrix td,.matrix th{padding:5px 6px}.matrix thead th:first-child{font-size:15px;color:var(--ink);font-weight:bold}
+.matrix td,.matrix th:not(:first-child){text-align:center;width:21%}
+.matrix+.matrix{margin-top:12px}.pass{font-size:13px;font-weight:600}
+.bar{display:inline-block;width:70px;height:6px;border-radius:4px;background:var(--line);margin-right:8px;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.overall{color:var(--green)}
+summary{cursor:pointer;padding:12px 0}footer{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+#empty{padding:22px 0;color:var(--green)}
+.plot{margin:9px 0 16px}.plot:last-child{margin-bottom:4px}
+.series{display:grid;grid-template-columns:105px 1fr 86px;align-items:center;gap:12px;margin:6px 0;font-size:14px}
+.series b{text-align:right}.series span{color:var(--soft)}
+.track{height:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--green)}
+.series:nth-of-type(2) i{background:var(--blue)}
+.series:nth-of-type(3) i{background:#edbc74}
+#metric{width:auto;margin:0}
+.chart-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:5px}
+.chart-head strong{text-align:right;color:var(--green);font-size:13px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.card,article{padding:10px}.bar{width:40px}}
+@media(max-width:550px){.cards{grid-template-columns:repeat(2,1fr)}.card:first-child{grid-column:span 2}.card strong{font-size:24px}main{padding:16px 12px}.matrix{font-size:13px}.matrix td,.matrix th{padding:5px 2px}}
+@media print{
+ @page{size:letter landscape;margin:9mm}
+ :root{color-scheme:light;--bg:white;--panel:white;--ink:#142c40;--soft:#39566a;--green:#086958;--blue:#195788;--line:#cfdae1}
+ main{padding:0}details{display:none}.card,article{padding:6px;overflow:visible}
+ .row{margin:10px 0 5px}h1{font-size:23px}header{padding-top:4px}.card strong{font-size:19px}.cards{margin-top:8px}
+ table,.chart-head strong,.matrix,.matrix thead th:first-child,.pass,small,p,thead th{font-size:11px}
+ td,th,.matrix td,.matrix th{padding:3px}.bar{width:35px}.grid{grid-template-columns:1fr 1fr}
+ article,.cards,.row{break-inside:avoid}.row{break-after:avoid}#visual{break-before:page}
+ .series,.plot,#metric{font-size:11px;margin:2px 0}.track{height:7px}#metric{appearance:none;padding:0;border:none}
+ #individual{break-before:page}
+}
+</style>
+<main>
+<header><div><div class="brand">Drydock &nbsp; / &nbsp; User acceptance testing</div><h1>UAT dashboard</h1></div><small id="stamp"></small></header>
+<noscript>Enable JavaScript to calculate the dashboard from its embedded data.</noscript>
+<div id="cards" class="cards" aria-live="polite"></div>
+<p id="empty" hidden>No successful runs recorded.</p>
+<div class="row"><h2>Project coverage</h2><p>Select a project to view its evidence</p></div>
+<div class="grid" id="coverage"></div>
+<section id="visual">
+<div class="row"><h2>Provider comparison</h2>
+<select aria-label="Metric" id="metric">
+<option value="minutes">Average Run Minutes</option>
+<option value="calls">Average Model Calls</option>
+<option value="repairs">Average Repairs</option>
+<option value="output">Average Output Tokens</option>
+<option value="llm">Average Model Minutes</option>
+</select></div>
+<div class="grid" id="charts"></div>
+</section>
+<div id="comparisons"></div>
+<div id="individual"></div>
+<footer>Each successful run counts once. Parentheses show sample counts.
+<details><summary>Measurement details</summary>
+<p>Size uses each project's median Manifest story count across successful runs. Unknown sizes still count overall.
+Run minutes use recorded elapsed time. LLM minutes sum model calls. Repairs include build retries and diagnosis.
+Hover over an average for its sample count. Provider groups can include multiple models and versions.</p></details></footer>
+</main>
+<script>
+"use strict";
+const data = {"projects":[{"id":"CommonMark","name":"CommonMark","type":"Core projects","size":"Large","site":"https://webcloudstudio.github.io/drydock-example-commonmark/"},{"id":"CsvStat","name":"CsvStat","type":"Core projects","size":"Medium","site":"https://webcloudstudio.github.io/drydock-example-csvstat/"},{"id":"CsvStat_speckit","name":"CsvStat","type":"GitHub Spec Kit","size":"Small","site":"https://github.com/webcloudstudio/drydock-example-csvstat-speckit/"},{"id":"DrydockStats","name":"DrydockStats","type":"Core projects","size":"Medium","site":"https://webcloudstudio.github.io/drydock-example-drydockstats/"},{"id":"DupFind","name":"DupFind","type":"Core projects","size":"Medium","site":"https://webcloudstudio.github.io/drydock-example-dupfind/"},{"id":"DupFind_speckit","name":"DupFind","type":"GitHub Spec Kit","size":"Small","site":"https://github.com/webcloudstudio/drydock-example-dupfind-speckit/"},{"id":"FxRates","name":"FxRates","type":"Core projects","size":"Large","site":"https://webcloudstudio.github.io/drydock-example-fxrates/"},{"id":"FxRates_RefitSuite","name":"FxRates_RefitSuite","type":"Refit","size":"Large","site":"https://github.com/webcloudstudio/drydock-example-fxrates-refitsuite/"},{"id":"FxRates_RefitTest","name":"FxRates_RefitTest","type":"Refit","size":"Medium","site":"https://github.com/webcloudstudio/drydock-example-fxrates-refittest/"},{"id":"FxRates_speckit","name":"FxRates","type":"GitHub Spec Kit","size":"Small","site":"https://github.com/webcloudstudio/drydock-example-fxrates-speckit/"},{"id":"jq","name":"jq","type":"Core projects","size":"Large","site":"https://webcloudstudio.github.io/drydock-example-jq/"},{"id":"LayersTesting","name":"LayersTesting","type":"Core projects","size":"Large","site":"https://webcloudstudio.github.io/drydock-example-layerstesting/"},{"id":"Quakes","name":"Quakes","type":"Core projects","size":"Medium","site":"https://webcloudstudio.github.io/drydock-example-quakes/"},{"id":"ReadingList","name":"ReadingList","type":"Core projects","size":"Small","site":"https://webcloudstudio.github.io/drydock-example-readinglist/"},{"id":"ReadingList_speckit","name":"ReadingList","type":"GitHub Spec Kit","size":"Small","site":"https://github.com/webcloudstudio/drydock-example-readinglist-speckit/"},{"id":"Toml","name":"Toml","type":"Core projects","size":"Small","site":"https://webcloudstudio.github.io/drydock-example-toml/"},{"id":"WordCount_speckit","name":"WordCount","type":"GitHub Spec Kit","size":"Small","site":"https://github.com/webcloudstudio/drydock-example-wordcount-speckit/"}],"runs":[{"id":"CommonMark","provider":"Codex","size":"Large","type":"Core projects","stories":9,"minutes":3.8135833333333333,"calls":25,"repairs":3,"output":147678,"llm":75.47155,"resumed":true},{"id":"CommonMark","provider":"Claude","size":"Large","type":"Core projects","stories":24,"minutes":216.14241666666666,"calls":40,"repairs":0,"output":873646,"llm":155.33025,"resumed":false},{"id":"CommonMark","provider":"Codex","size":"Large","type":"Core projects","stories":21,"minutes":51.05945,"calls":54,"repairs":23,"output":174072,"llm":73.93568333333333,"resumed":true},{"id":"CommonMark","provider":"Claude","size":"Large","type":"Core projects","stories":28,"minutes":107.08556666666667,"calls":35,"repairs":0,"output":902725,"llm":79.47038333333333,"resumed":false},{"id":"CsvStat","provider":"Codex","size":"Medium","type":"Core projects","stories":12,"minutes":11.02405,"calls":18,"repairs":1,"output":43388,"llm":6.473216666666667,"resumed":false},{"id":"CsvStat","provider":"Claude","size":"Medium","type":"Core projects","stories":25,"minutes":56.50295,"calls":22,"repairs":0,"output":224135,"llm":21.814633333333333,"resumed":false},{"id":"CsvStat_speckit","provider":"Codex","size":"Small","type":"GitHub Spec Kit","stories":1,"minutes":1.9053,"calls":3,"repairs":0,"output":4291,"llm":1.6644666666666668,"resumed":false},{"id":"DrydockStats","provider":"Codex","size":"Medium","type":"Core projects","stories":3,"minutes":10.224766666666667,"calls":13,"repairs":2,"output":25207,"llm":6.1134,"resumed":false},{"id":"DrydockStats","provider":"Claude","size":"Medium","type":"Core projects","stories":20,"minutes":43.78371666666666,"calls":21,"repairs":0,"output":212527,"llm":20.419233333333334,"resumed":false},{"id":"DupFind","provider":"Codex","size":"Medium","type":"Core projects","stories":9,"minutes":9.842233333333333,"calls":9,"repairs":0,"output":21443,"llm":5.171316666666667,"resumed":false},{"id":"DupFind","provider":"Claude","size":"Medium","type":"Core projects","stories":12,"minutes":20.6793,"calls":11,"repairs":0,"output":109062,"llm":10.576183333333333,"resumed":false},{"id":"DupFind_speckit","provider":"Codex","size":"Small","type":"GitHub Spec Kit","stories":1,"minutes":4.821633333333334,"calls":4,"repairs":0,"output":11993,"llm":4.06205,"resumed":false},{"id":"FxRates","provider":"Claude","size":"Large","type":"Core projects","stories":30,"minutes":172.32248333333334,"calls":32,"repairs":2,"output":358035,"llm":80.37298333333334,"resumed":false},{"id":"FxRates","provider":"Codex","size":"Large","type":"Core projects","stories":14,"minutes":52.468133333333334,"calls":20,"repairs":1,"output":49951,"llm":21.36925,"resumed":false},{"id":"FxRates_RefitSuite","provider":"Codex","size":"Large","type":"Refit","stories":23,"minutes":19.38515,"calls":20,"repairs":2,"output":41018,"llm":16.133566666666667,"resumed":true},{"id":"FxRates_RefitSuite","provider":"Claude","size":"Large","type":"Refit","stories":23,"minutes":13.97215,"calls":20,"repairs":2,"output":114366,"llm":10.8037,"resumed":true},{"id":"FxRates_RefitTest","provider":"Codex","size":"Medium","type":"Refit","stories":16,"minutes":5.24645,"calls":4,"repairs":0,"output":12152,"llm":4.525816666666667,"resumed":true},{"id":"FxRates_speckit","provider":"Claude","size":"Small","type":"GitHub Spec Kit","stories":4,"minutes":6.941666666666666,"calls":7,"repairs":0,"output":74915,"llm":5.5896333333333335,"resumed":false},{"id":"jq","provider":"Codex","size":"Large","type":"Core projects","stories":44,"minutes":6.730966666666666,"calls":189,"repairs":30,"output":null,"llm":null,"resumed":true},{"id":"jq","provider":"Codex","size":"Large","type":"Core projects","stories":25,"minutes":74.72426666666667,"calls":61,"repairs":10,"output":394419,"llm":123.3395,"resumed":true},{"id":"LayersTesting","provider":"Codex","size":"Large","type":"Core projects","stories":16,"minutes":43.38741666666667,"calls":36,"repairs":6,"output":131259,"llm":29.519183333333334,"resumed":false},{"id":"LayersTesting","provider":"Claude","size":"Large","type":"Core projects","stories":25,"minutes":77.46783333333333,"calls":26,"repairs":1,"output":326964,"llm":50.84035,"resumed":false},{"id":"Quakes","provider":"Codex","size":"Medium","type":"Core projects","stories":7,"minutes":7.28515,"calls":10,"repairs":0,"output":22554,"llm":4.117816666666666,"resumed":false},{"id":"Quakes","provider":"Claude","size":"Medium","type":"Core projects","stories":17,"minutes":32.7036,"calls":15,"repairs":0,"output":199489,"llm":21.3603,"resumed":false},{"id":"ReadingList","provider":"Codex","size":"Small","type":"Core projects","stories":12,"minutes":27.513766666666665,"calls":17,"repairs":0,"output":56892,"llm":23.028283333333334,"resumed":false},{"id":"ReadingList","provider":"Claude","size":"Small","type":"Core projects","stories":7,"minutes":16.19145,"calls":13,"repairs":0,"output":96304,"llm":10.1475,"resumed":false},{"id":"ReadingList","provider":"Claude","size":"Small","type":"Core projects","stories":14,"minutes":39.348016666666666,"calls":22,"repairs":0,"output":200624,"llm":23.98665,"resumed":false},{"id":"ReadingList","provider":"Claude","size":"Small","type":"Core projects","stories":9,"minutes":26.917016666666665,"calls":13,"repairs":0,"output":113314,"llm":17.87125,"resumed":false},{"id":"ReadingList","provider":"Codex","size":"Small","type":"Core projects","stories":9,"minutes":14.622183333333334,"calls":15,"repairs":1,"output":57073,"llm":10.063216666666667,"resumed":false},{"id":"ReadingList","provider":"Claude","size":"Small","type":"Core projects","stories":8,"minutes":8.139083333333334,"calls":13,"repairs":0,"output":100544,"llm":7.3087333333333335,"resumed":false},{"id":"ReadingList_speckit","provider":"Codex","size":"Small","type":"GitHub Spec Kit","stories":3,"minutes":11.933666666666667,"calls":10,"repairs":3,"output":25740,"llm":9.803516666666667,"resumed":false},{"id":"Toml","provider":"Codex","size":"Small","type":"Core projects","stories":10,"minutes":48.2995,"calls":21,"repairs":1,"output":90116,"llm":37.3326,"resumed":false},{"id":"Toml","provider":"Claude","size":"Small","type":"Core projects","stories":10,"minutes":51.73141666666667,"calls":23,"repairs":0,"output":332318,"llm":40.9229,"resumed":false},{"id":"Toml","provider":"Codex","size":"Small","type":"Core projects","stories":10,"minutes":19.55815,"calls":18,"repairs":0,"output":86312,"llm":15.800783333333333,"resumed":false},{"id":"Toml","provider":"Claude","size":"Small","type":"Core projects","stories":10,"minutes":20.5745,"calls":18,"repairs":0,"output":251665,"llm":19.406566666666667,"resumed":false},{"id":"WordCount_speckit","provider":"Claude","size":"Small","type":"GitHub Spec Kit","stories":1,"minutes":1.7690166666666667,"calls":3,"repairs":0,"output":17448,"llm":1.3835833333333334,"resumed":false}],"groups":["Core projects","GitHub Spec Kit","Refit"],"date":"2026-12-23"};
+const byId = id => document.getElementById(id);
+const unique = values => [...new Set(values)].sort();
+const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const providers = unique(["Claude","Codex",...data.runs.map(r=>r.provider)]);
+const sizes = ["Small","Medium","Large","Unknown"];
+byId("stamp").textContent = "Snapshot · "+data.date;
+byId("metric").onchange=()=>drawCharts(data.runs);
+function project(p,full=false){
+ const text=esc(full?p.id:p.name);
+ return p.site?'<a target="_blank" rel="noopener noreferrer" href="'+esc(p.site)+'">'+text+'</a>':text;
+}
+function table(head,body,cls=""){
+ return '<table class="'+cls+'"><thead><tr>'+head.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+function coverage(rows){
+ const sections=data.groups.map(group=>{
+  const kits=data.projects.filter(p=>p.type===group);
+  if(!kits.length)return "";
+  return table([group,...providers],kits.map(p=>'<tr><th scope="row">'+project(p)+'</th>'+providers.map(v=>
+   '<td class="pass">'+(rows.some(r=>r.id===p.id&&r.provider===v)?"Pass":"")+'</td>').join("")+'</tr>').join(""),"matrix");
+ });
+ byId("coverage").innerHTML=[sections[0],sections.slice(1).join("")].filter(Boolean).map(t=>"<article>"+t+"</article>").join("");
+}
+function mean(rows,key){
+ const values=rows.map(r=>r[key]).filter(Number.isFinite);
+ return {n:values.length,value:values.length?values.reduce((a,b)=>a+b,0)/values.length:null};
+}
+const fmt=(n,precision=1)=>n===null?"—":n.toLocaleString("en-US",{maximumFractionDigits:precision,minimumFractionDigits:precision});
+function bar(value,max){
+ if(value===null)return "";
+ return '<span class="bar"><i style="width:'+(max?100*value/max:0)+'%"></i></span>';
+}
+function comparison(title,subtitle,groups,overall){
+ const populated=groups.filter(([,rs])=>rs.length);
+ if(!populated.length)return "";
+ if(overall)populated.push(["Overall",overall]);
+ const max=Math.max(...populated.map(([,rs])=>mean(rs,"minutes").value||0));
+ const body=populated.map(([name,rs])=>{
+  let cells='<td>'+rs.length+'</td>';
+  for(const key of ["minutes","stories","calls","repairs","output","llm"]){
+   const {value,n}=mean(rs,key);
+   const text=fmt(value,key==="output"?0:1);
+   cells+='<td title="'+n+' of '+rs.length+' runs">'+(key==="minutes"?bar(value,max):"")+text+
+     (n&&n<rs.length?'<small> ('+n+')</small>':"")+'</td>';
+  }
+  return '<tr class="'+(name==="Overall"?"overall":"")+'"><th scope="row">'+name+'</th>'+cells+'</tr>';
+ }).join("");
+ return '<div class="row"><h2>'+title+'</h2><p>'+subtitle+'</p></div><article>'+
+ table(["Group","Runs","Avg min","Stories","Calls","Repairs","Output tokens","LLM min"],body)+'</article>';
+}
+function drawCharts(rows){
+ const metric=byId("metric");
+ const key=metric.value;
+ const heading=esc(metric.selectedOptions[0].textContent);
+ const series=providers.filter(v=>rows.some(r=>r.provider===v));
+ const panels=[["By size","size",sizes],["By project type","type",data.groups]];
+ const plots=panels.map(([title,field,keys])=>({
+  title, groups:keys.filter(k=>rows.some(r=>r[field]===k)).map(k=>({
+   label:k, bars:series.map(v=>{
+    const sample=rows.filter(r=>r[field]===k&&r.provider===v);
+    const point=mean(sample,key);
+    return {...point,provider:v};
+   })
+  }))
+ }));
+ const max=Math.max(0,...plots.flatMap(p=>p.groups.flatMap(g=>g.bars.map(b=>b.value||0))));
+ function line({provider,value,n}){
+  const text=fmt(value,key==="output"?0:1);
+  return '<div class="series"><span>'+esc(provider)+' ('+n+')</span><div class="track"><i style="width:'+
+   (max&&value?100*value/max:0)+'%"></i></div><b>'+text+'</b></div>';
+ }
+ byId("visual").hidden=!rows.length;
+ byId("charts").innerHTML=plots.map(p=>'<article><div class="chart-head"><small>'+p.title+'</small><strong>'+heading+'</strong></div>'+
+  p.groups.map(g=>'<div class="plot"><b>'+esc(g.label)+'</b>'+g.bars.map(line).join("")+'</div>').join("")+'</article>').join("");
+}
+function render(){
+ const rows=data.runs;
+ const avg=key=>fmt(mean(rows,key).value);
+ const projects=unique(rows.map(r=>r.id)).length;
+ byId("empty").hidden=!!rows.length;
+ byId("cards").innerHTML=[
+  ["Successful Runs",rows.length,projects+" project"+(projects===1?"":"s")],
+  ["Avg Run Minutes",avg("minutes"),rows.filter(r=>r.resumed).length+" resumed runs"],
+  ["Avg Model Calls Per Run",avg("calls"),avg("repairs")+" repairs per run"]
+ ].map(([label,value,note])=>'<div class="card"><small>'+label+'</small><strong>'+value+'</strong><small>'+note+'</small></div>').join("");
+ coverage(rows);
+ drawCharts(rows);
+ const group=(key,values)=>values.map(v=>[esc(v),rows.filter(r=>r[key]===v)]);
+ byId("comparisons").innerHTML=
+  comparison("Project size","Median stories · Small ≤ 10 · Medium > 10 to 20 · Large > 20",group("size",sizes),rows)+
+  comparison("Project type","Per-run averages · Sample counts in parentheses",group("type",data.groups))+
+  comparison("Provider","Per-run averages",group("provider",providers));
+ byId("individual").innerHTML=comparison("Individual projects","Per-run averages",
+  data.projects.map(p=>[project(p,true),rows.filter(r=>r.id===p.id)]));
+}
+render();
+</script>
+</html>

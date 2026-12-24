@@ -6,7 +6,8 @@
     "refit": "Refit",
     "commands": "CLI Reference",
     "fullcommands": "Full CLI Reference",
-    "testing": "GA Release UAT Test Results"
+    "testing": "GA Release UAT Test Results",
+    "dashboard": "UAT Dashboard"
   },
   "nav": [
     {

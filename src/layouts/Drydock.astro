@@ -62,9 +62,6 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
     </div>
     <p>Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna. <strong>Import</strong> notes, screenshots, specifications, or GitHub Spec Kit projects. <strong>Analyze</strong> uses questionnaires to identify gaps in your requirements and organizes the work into Agile features and stories. <strong>Plan</strong> maps dependencies between build steps in a graph database. It generates story descriptions and acceptance criteria independently. <strong>Build</strong> uses a test-first, self-correcting process to guarantee step quality. <strong>Diagnose</strong> identifies the root cause of build failures and repairs defective acceptance criteria. <strong>QuarterDeck</strong> provides a simple web interface for controlling and reviewing the build. <strong>Refit</strong> converts notes, revised specifications, and tickets into conformed change tickets for incremental builds. Drydock is available under the MIT License.</p>
     <nav class="docs" aria-label="Drydock documentation">
-      <a href="/installation/">Installation guide</a>
-      <a href="/project-docs/drydock/HOWTO_QUICK_START.html">Quick Start</a>
-      <a href="/project-docs/drydock/HOWTO_SETUP_POSTGRES.html">PostgreSQL setup</a>
       <a href="/project-docs/drydock/index_sections/introduction.html" target="_blank" rel="noopener">Drydock Specification</a>
       <a href="/project-docs/drydock/Drydock_Specification.pdf" target="_blank" rel="noopener">Specification PDF</a>
       <a href="/project-docs/drydock/KNOWN_LIMITATIONS.pdf" target="_blank" rel="noopener">Limitations and known issues</a>
@@ -101,6 +98,23 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
 
   </div>
 </div>}
+{!section && <section class="guides" id="guides" aria-labelledby="guides-title">
+  <h2 id="guides-title">How-To Guides</h2>
+  <div class="guide-cards">
+    <div>
+      <a class="guide" href="/installation/"><strong>Install Drydock</strong><span>Install the command, connect your Claude or Codex CLI and choose a model.</span></a>
+      <a class="pdf" href="/project-docs/drydock/HOWTO_USER_INSTALLATION.pdf" aria-label="Install Drydock (PDF)">PDF</a>
+    </div>
+    <div>
+      <a class="guide" href="/project-docs/drydock/HOWTO_QUICK_START.html"><strong>Build your first app</strong><span>Take the ReadingList example from a specification to a working application.</span></a>
+      <a class="pdf" href="/project-docs/drydock/HOWTO_QUICK_START.pdf" aria-label="Build your first app (PDF)">PDF</a>
+    </div>
+    <div>
+      <a class="guide" href="/project-docs/drydock/HOWTO_SETUP_POSTGRES.html"><strong>Set up PostgreSQL</strong><span>Run a server, set the connection string and build an application that uses it.</span></a>
+      <a class="pdf" href="/project-docs/drydock/HOWTO_SETUP_POSTGRES.pdf" aria-label="Set up PostgreSQL (PDF)">PDF</a>
+    </div>
+  </div>
+</section>}
 <div class="panels">
   {(!section || section === "workflow") && <Panel name={section ? undefined : "drydock"} id="workflow">
     <Heading><span>{sections.workflow}</span></Heading>
@@ -256,6 +270,17 @@ drydock score release ReadingList</pre>
       </div>
     </div>
   </Panel>}
+  {(!section || section === "dashboard") && <Panel name={section ? undefined : "drydock"} id="dashboard">
+    <Heading><span>{sections.dashboard}</span></Heading>
+    <div class="inside">
+      <nav class="docs" aria-label="UAT Dashboard documents">
+        <a href="/testing/drydock_uat_publish.html">Open full screen</a>
+        <a href="/testing/drydock_uat_publish.pdf">PDF</a>
+        <a href="/testing/drydock_uat_publish.md">Project descriptions and run records (Markdown)</a>
+      </nav>
+      <iframe class="dashboard" loading="lazy" src="/testing/drydock_uat_publish.html" title={sections.dashboard}></iframe>
+    </div>
+  </Panel>}
 </div>
 
 </div>
@@ -365,9 +390,21 @@ drydock score release ReadingList</pre>
     details[open] summary::after {content:'−'}
     details[open],details:hover {border-color:#448775}
     .inside {padding:8px 22px 22px;overflow-wrap:anywhere}
+    .dashboard {display:block;width:100%;height:85vh;min-height:480px;margin-top:12px;border:1px solid var(--border);border-radius:9px;background:var(--studio-code)}
     .kits {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .kits a {display:block;border:1px solid #357564;padding:9px 12px;border-radius:9px;background:#163039;color:#77e9c9}
     .kits span {display:block;color:#d0d9e7;font-size:.9rem;margin-top:5px}
+    .guides {margin-top:16px;border:1px solid #245e54;border-radius:13px;background:var(--surface);padding:clamp(14px,1.6vw,22px);scroll-margin-top:85px}
+    .guides h2 {font-size:1.35rem;margin:0 0 12px;color:var(--text)}
+    .guide-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .guide-cards div {display:flex;border:1px solid #357564;border-radius:9px;background:#163039}
+    .guide-cards div:hover {border-color:var(--green);background:#214251}
+    .guide-cards a:hover {text-decoration:none}
+    .guide {flex:1;padding:14px 16px;color:#77e9c9}
+    .guide strong {display:block;font-size:1.08rem}
+    .guide span {display:block;color:#d0d9e7;font-size:.92rem;line-height:1.45;margin-top:5px}
+    .pdf {padding:14px 16px;font-size:.85rem;font-weight:600;color:#aed5ff}
+    @media(max-width:850px) {.guide-cards {grid-template-columns:minmax(0,1fr)}}
     .launch :focus-visible {outline:3px solid #ffc767;outline-offset:2px}
     @media(max-width:950px) {
       .intro {grid-template-columns:minmax(0,1fr)}

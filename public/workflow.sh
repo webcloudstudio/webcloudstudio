@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+## Run the Builder
 # Script  bash workflow.sh ./specs MyApp
 # Arg 1 - specifications directory
 # Arg 2 - project name
@@ -10,6 +11,7 @@ app=${2:-MyApp}
 # On restart, skip completed stages.
 drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 
+## What the Builder Does
 # init - create the project workspace.
 # import - copy your notes, images and specifications into blueprint/sources/.
 #> drydock init "$app"
@@ -58,8 +60,12 @@ drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 # Record build status at the end of the build loop.
 #> drydock build status "$app"
 
-# Check that every build step is complete.
-drydock status "$app" --check
+## Score the Working Application
+# score ac - rerun all programmatic acceptance criteria against the finished code.
+#   Write the results to SOUNDINGS.md. Stop on a failed criterion.
+drydock score ac "$app"
 
-# LLM score the working application against SEA_TRIALS.md.
+# score release - run the full acceptance gate if configured.
+#   Have the LLM score the application against SEA_TRIALS.md.
+#   Record the release verdict in SCORECARD.md.
 drydock score release "$app"

@@ -102,12 +102,18 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
   </div>
   {workflow.split('\n\n').map((block, index) => {
     const lines = block.split('\n');
-    const commands = lines.filter(line => !line.startsWith('# ')).map(line => line.replace(/^#> /, ''));
+    const heading = lines.find(line => line.startsWith('## '))?.slice(3);
+    const commands = lines.filter(line => !line.startsWith('# ') && !line.startsWith('## ')).map(line => line.replace(/^#> /, ''));
     const note = lines.filter(line => line.startsWith('# ')).map(line => line.slice(2)).join('\n');
-    return <div class="step">
-      <Code code={commands.join('\n')} lang="bash" theme="github-dark" />
-      <p style="white-space:pre-wrap"><b>{String(index+1).padStart(2,'0')}</b>{note}</p>
-    </div>
+    return <>
+      {heading && <h3 style="color:#77dfc1;margin:1.4em 0 .5em">{heading}</h3>}
+      {heading && lines.some(line => line.startsWith('#> ')) &&
+        <p>The builder runs these commands for you. Do not run them a second time.</p>}
+      <div class="step">
+        <Code code={commands.join('\n')} lang="bash" theme="github-dark" />
+        <p style="white-space:pre-wrap"><b>{String(index+1).padStart(2,'0')}</b>{note}</p>
+      </div>
+    </>
   })}
   <textarea id="script-source" hidden>{workflow}</textarea>
 </div>

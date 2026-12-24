@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-## Run the Builder
 # Script  bash workflow.sh ./specs MyApp
 # Arg 1 - specifications directory
 # Arg 2 - project name
@@ -7,11 +6,12 @@ set -euo pipefail
 inputs=${1:?Supply the directory containing your specifications}
 app=${2:-MyApp}
 
+## Run the Builder
 # run builder - run the steps below for a new project.
 # On restart, skip completed stages.
 drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 
-## What the Builder Does
+## What 'drydock run builder' Does
 # init - create the project workspace.
 # import - copy your notes, images and specifications into blueprint/sources/.
 #> drydock init "$app"

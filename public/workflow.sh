@@ -6,7 +6,7 @@ set -euo pipefail
 inputs=${1:?Supply the directory containing your specifications}
 app=${2:-MyApp}
 
-## Run the Builder
+## Wrapper Command To Run The Below Complete workflow
 # run builder - run the steps below for a new project.
 # On restart, skip completed stages.
 drydock run builder "$app" --indir "$inputs" --max-build-passes 3

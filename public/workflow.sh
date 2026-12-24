@@ -1,32 +1,31 @@
 #!/usr/bin/env bash
-# Script  bash workflow.sh ./specs MyApp
-# Arg 1 - specifications directory
-# Arg 2 - project name
+# Script Header 
 set -euo pipefail
 inputs=${1:?Supply the directory containing your specifications}
 app=${2:-MyApp}
 
-## Wrapper Command To Run The Below Complete workflow
-# run builder - run the steps below for a new project.
-# On restart, skip completed stages.
+## Workflow Wrapper Command 
+# drydock run builder - run the steps below for a new project.
+# - on restart it will skip completed stages.
 drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 
 ## What 'drydock run builder' Does
-# init - create the project workspace.
-# import - copy your notes, images and specifications into blueprint/sources/.
+# drydock init - create the project workspace.
+# drydock import - copy input notes, images and specifications into workspace
 #> drydock init "$app"
 #> drydock import "$app" "$inputs" --format markdown
 
-# analyze - decompose requirements into stories in ANALYSIS.md.
-#   Record success criteria in SEA_TRIALS.md.
-#   If BLOCKERS.md exists, resolve the issue before continuing.
+# drydock analyze - decompose requirements into stories 
+#   Output in ANALYSIS.md.
+#   Project success criteria in SEA_TRIALS.md.
+#   If BLOCKERS.md exists, must be resolved the issue before continuing.
+#   Questionaires on Unclear 
 #> drydock analyze "$app"
 
-# plan - create Blueprints, acceptance criteria and the build graph (MANIFEST.md).
+# drydock plan - create Blueprints, acceptance criteria and the build graph (MANIFEST.md).
 #> drydock plan "$app"
 
-# Pretest the acceptance criteria. If verification fails, repair the
-# failed criteria once. Stop if they still cannot run.
+# Pretest AC. Repair failed criteria Stop if not repairable. 
 #> if ! drydock plan verify "$app"; then
 #>     drydock plan repair "$app" || true
 #>     drydock plan verify "$app" || exit 1
@@ -35,8 +34,8 @@ drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 # Record build status before the first build pass.
 #> drydock build status "$app"
 
-# Loop up to 3 times while there is buildable work.
-# If Build fails, Diagnose adds or repairs acceptance criteria.
+# Loop while there is buildable work (3x max).
+#   - On Error, Diagnose to adds acceptance criteria.
 #> attempt=0
 #> while drydock status "$app" --ready; do
 #>     if (( attempt >= 3 )); then
@@ -52,17 +51,14 @@ drydock run builder "$app" --indir "$inputs" --max-build-passes 3
 #> drydock build status "$app"
 
 ## Final Build Validation
-# No buildable work can mean the project is complete or blocked.
-# Check that every step in MANIFEST.md is complete before scoring.
+# Check that steps in MANIFEST.are is complete 
 # Exit 1 (incomplete) or 2 (blocked) stops the driver script.
 drydock status "$app" --check
 
-# Run all programmatic acceptance criteria against the finished code.
-# Write the results to SOUNDINGS.md. A failed AC exits 1 and stops
-# the driver script before release scoring. UNVERIFIED alone does not.
+# Run acceptance criteria against the finished code.
+# Exit 1 if fail to stop the driver script.
 drydock score ac "$app"
 
-# Run the full acceptance gate if configured. Have the LLM score
-# the application against SEA_TRIALS.md. Write the verdict to SCORECARD.md.
-# A failed release or grading error exits 1.
+# Run LLM score of Project Acceptance criteria
+# Exit 1 if fail to stop the driver script.
 drydock score release "$app"

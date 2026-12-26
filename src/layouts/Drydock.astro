@@ -1,7 +1,7 @@
 ---
 import { Code } from 'astro:components';
 import Layout from '../layouts/Layout.astro';
-import {rigging, features, workflow, sections} from '../config/launch.json';
+import {quarterdeck, rigging, features, workflow, sections} from '../config/launch.json';
 const {section} = Astro.props as {section?: keyof typeof sections};
 const Panel = section ? 'article' : 'details';
 const Heading = section ? 'h1' : 'summary';
@@ -43,10 +43,7 @@ const gaResults = [
     ['FxRates_RefitTest', 'Pass', 'Pass'],
   ]],
 ] as const;
-const images = [
-  ['quarterdeck', 'QuickStart_Analysis_Screen.png', 'QuarterDeck analysis'],
-  ['stack', 'Quickstart_TechStack.png', 'Rigging · Technology standards']
-];
+const stackImage = '/project-docs/drydock/' + 'Quickstart_TechStack.png';
 const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server'],['stack','Rigging']];
 ---
 <Layout title={section ? sections[section]+' | Drydock' : 'Drydock 1.0 — Software from Scratch Using Haiku/Luna | Web Cloud Studio'} description="Drydock is open-source tooling that builds working, tested software with low-end models such as Haiku and Luna." image="/project-docs/drydock/drydock_logo.png">
@@ -85,15 +82,31 @@ const tabs = [['features','Features'],['quarterdeck','The Quarterdeck Web Server
       <footer><button class="previous">← Previous</button><span>{i+1} / {features.length}</span><button class="next">Next →</button></footer>
     </div>)}
   </div>
-  {images.map(([id, file, caption]) => (
-    <div role="tabpanel" id={'panel-'+id} aria-labelledby={id} tabindex="0">
-      {id === 'stack' && <p>{rigging}</p>}
-      <a class="screen" href={'/project-docs/drydock/'+file}>
-        <img src={'/project-docs/drydock/'+file} alt={caption} />
-        <span>{caption} ↗</span>
-      </a>
+  <div role="tabpanel" id="panel-quarterdeck" aria-labelledby="quarterdeck" tabindex="0">
+    <div class="gallery" role="group" aria-roledescription="carousel" aria-label="QuarterDeck screenshots">
+      <div class="slides">
+        {quarterdeck.map(([file, caption], i) => (
+          <a class="screen" hidden={i !== 0} href={'/images/quarterdeck/'+file}>
+            <img src={'/images/quarterdeck/'+file} alt={'QuarterDeck '+caption} loading="lazy" />
+            <span>{caption} ↗</span>
+          </a>
+        ))}
+      </div>
+      <div class="controls">
+        <button type="button" data-prev aria-label="Previous screenshot">←</button>
+        <span data-position>1 / {quarterdeck.length}</span>
+        <button type="button" data-next aria-label="Next screenshot">→</button>
+        <button type="button" data-play>Pause</button>
+      </div>
     </div>
-  ))}
+  </div>
+  <div role="tabpanel" id="panel-stack" aria-labelledby="stack" tabindex="0">
+    <p>{rigging}</p>
+    <a class="screen" href={stackImage}>
+      <img src={stackImage} alt="Rigging · Technology standards" />
+      <span>Rigging · Technology standards ↗</span>
+    </a>
+  </div>
 </div>
 
   </div>
@@ -313,7 +326,13 @@ drydock score release ReadingList</pre>
     @media(max-width:480px) {.launch .copy p {text-align:left}}
     .copy strong {color:var(--green)}
     details[open] summary {background:#1c3341;border-radius:12px 12px 0 0;margin-bottom:8px}
-    .screen {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;height:100%;text-align:center;font-size:.88rem}
+    .gallery {display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;gap:6px}
+    .gallery .controls {display:flex;align-items:center;justify-content:center;gap:8px;color:#add0df;font-size:.87rem;font-variant-numeric:tabular-nums}
+    .gallery .controls button {display:grid;place-items:center;min-width:40px;min-height:36px;border:1px solid #406475;border-radius:7px;color:var(--green);background:#163344}
+    .gallery .controls button:hover {background:#214251}
+    .gallery .controls [data-play] {min-width:68px}
+    .gallery .controls [data-position] {min-width:48px;text-align:center}
+    .screen:not([hidden]) {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;height:100%;text-align:center;font-size:.88rem}
     .launch .screen img {height:100%;object-fit:contain;min-height:0}
     [role=tabpanel]:not(#panel-features) {height:clamp(230px,50vw,25rem);overflow:hidden}
     #panel-stack:not([hidden]) {display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;height:auto;min-height:25rem;max-height:none}
@@ -447,6 +466,42 @@ drydock score release ReadingList</pre>
       reader.querySelector<HTMLButtonElement>('.previous')!.onclick = () => showTopic((i+readers.length-1)%readers.length);
       reader.querySelector<HTMLButtonElement>('.next')!.onclick = () => showTopic((i+1)%readers.length);
     });
+    const gallery = document.querySelector<HTMLElement>('#panel-quarterdeck')!;
+    const slides = Array.from(gallery.querySelectorAll<HTMLElement>('.screen'));
+    const position = gallery.querySelector<HTMLElement>('[data-position]')!;
+    const play = gallery.querySelector<HTMLButtonElement>('[data-play]')!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !motion.matches;
+    let current = 0;
+    let timer: number | undefined;
+    function advance(step: number) {
+      slides[current].hidden = true;
+      current = (current + step + slides.length) % slides.length;
+      slides[current].hidden = false;
+      position.textContent = (current + 1) + ' / ' + slides.length;
+    }
+    function schedule() {
+      window.clearInterval(timer);
+      play.textContent = playing ? 'Pause' : 'Play';
+      if (playing && !gallery.hidden && !document.hidden && !gallery.querySelector('.screen:is(:hover,:focus)')) {
+        timer = window.setInterval(() => advance(1), 6000);
+      }
+    }
+    function browse(step: number) {
+      playing = false;
+      advance(step);
+      schedule();
+    }
+    gallery.querySelector<HTMLButtonElement>('[data-prev]')!.onclick = () => browse(-1);
+    gallery.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => browse(1);
+    play.onclick = () => { playing = !playing; schedule(); };
+    for (const slide of slides) {
+      for (const event of ['mouseenter', 'mouseleave', 'focus', 'blur']) {
+        slide.addEventListener(event, schedule);
+      }
+    }
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', () => { playing = !motion.matches; schedule(); });
     function selectTab(active: HTMLAnchorElement) {
       for (const tab of tabs) {
         const selected = tab === active;
@@ -454,6 +509,7 @@ drydock score release ReadingList</pre>
         tab.tabIndex = selected ? 0 : -1;
         document.getElementById('panel-' + tab.id)!.hidden = !selected;
       }
+      schedule();
     }
     function navigate() {
       const aliases: Record<string,string> = {'#cli':'commands','#plan':'workflow','#build':'workflow'};

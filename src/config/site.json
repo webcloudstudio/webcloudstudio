@@ -49,6 +49,32 @@
     "testing": "GA Release UAT Test Results",
     "dashboard": "UAT Dashboard"
   },
+  "quarterdeck": [
+    [
+      "QD_Commanders_Chair.png",
+      "Commander's Chair"
+    ],
+    [
+      "QD_1.png",
+      "Compass"
+    ],
+    [
+      "QD_2.png",
+      "Decisions"
+    ],
+    [
+      "QD_Tech_Stac.png",
+      "Technology Stack"
+    ],
+    [
+      "QuickStart_Analysis_Screen.png",
+      "Analysis"
+    ],
+    [
+      "QD_refit.png",
+      "Refit"
+    ]
+  ],
   "rigging": "Rigging defines the branding, technology standards and business rules Drydock follows when building your application.",
   "features": [
     {
